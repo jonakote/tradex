@@ -66,6 +66,13 @@ type WatchConfig struct {
 	RSI2TrendFilterBars int   `json:"rsi2_trend_filter_bars,omitempty"`
 	RSI2StrengthExitBps int64 `json:"rsi2_strength_exit_bps,omitempty"`
 
+	// Stochastic %K config, added 2026-11-28 for STOCHASTICOVERNIGHT.
+	StochLookback        int   `json:"stoch_lookback,omitempty"`
+	StochHold            int   `json:"stoch_hold,omitempty"`
+	StochLongBelowBps    int64 `json:"stoch_long_below_bps,omitempty"`
+	StochShortAboveBps   int64 `json:"stoch_short_above_bps,omitempty"`
+	StochStrengthExitBps int64 `json:"stoch_strength_exit_bps,omitempty"`
+
 	// Breakout parameters (used only when "breakout" is enabled). A
 	// trend-following Donchian channel signal, deliberately the opposite
 	// structural bet from IBS/RSI2 -- see
@@ -211,6 +218,23 @@ func buildDetectors(cfg WatchConfig) ([]scan.Detector, error) {
 			// too is harmless and lets a config name it in "strategies"
 			// for clarity without buildDetectors rejecting it as
 			// unknown; it adds nothing to the detector list.
+		case "stochasticovernight":
+			// A real scan.Detector (unlike mondaygap/confluence), and
+			// its symbols (CHFJPY/EURCAD/GBPAUD/EURNZD/USDCHF/GBPCAD)
+			// don't collide with any existing strategy's stats map, so
+			// no wrapper type is needed (contrast rsi2overnight above).
+			// Name() reports "STOCHASTIC"; execute.go's dispatch maps
+			// that to execution.MeasuredStochasticOvernightStats.
+			lookback := cfg.StochLookback
+			if lookback < 1 {
+				lookback = 14
+			}
+			long := cfg.StochLongBelowBps
+			if long == 0 && cfg.StochShortAboveBps == 0 {
+				long = 2000 // %K <= 20
+			}
+			out = append(out, scan.Stochastic{Lookback: lookback, HoldBars: cfg.StochHold, LongBelowBps: long,
+				ShortAboveBps: cfg.StochShortAboveBps, StrengthExitBps: cfg.StochStrengthExitBps})
 		default:
 			return nil, fmt.Errorf("unknown strategy %q", name)
 		}

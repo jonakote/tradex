@@ -73,6 +73,11 @@ var marginFactorPct = map[string]float64{
 	// /api/v1/markets for all 14 on 2026-11-17 (identical across all).
 	"AAPL": 20, "MSFT": 20, "TSLA": 20, "NVDA": 20, "AMZN": 20, "META": 20,
 	"GOOGL": 20, "JPM": 20, "JNJ": 20, "XOM": 20, "WMT": 20, "V": 20, "KO": 20,
+	// CHFJPY/EURCAD/USDCHF/GBPCAD: marginFactor 3.333333%; GBPAUD/EURNZD: 5%.
+	// Verified live via GET /api/v1/markets/{epic} on 2026-11-28, added for
+	// the new STOCHASTICOVERNIGHT strategy.
+	"CHFJPY": 3.333333, "EURCAD": 3.333333, "USDCHF": 3.333333, "GBPCAD": 3.333333,
+	"GBPAUD": 5, "EURNZD": 5,
 }
 
 type openTrade struct {
@@ -579,11 +584,11 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 					}
 				}
 			}
-			var ibsSetup, rsi2Setup, breakoutSetup, rsi2OvernightSetup scan.Setup
-			var ibsOK, rsi2OK, breakoutOK, rsi2OvernightOK bool
+			var ibsSetup, rsi2Setup, breakoutSetup, rsi2OvernightSetup, stochSetup scan.Setup
+			var ibsOK, rsi2OK, breakoutOK, rsi2OvernightOK, stochOK bool
 			for _, det := range detectors {
 				name := strings.ToUpper(det.Name())
-				if (name != "IBS" && name != "RSI2" && name != "BREAKOUT" && name != "RSI2OVERNIGHT") || len(window) < det.RequiredBars() {
+				if (name != "IBS" && name != "RSI2" && name != "BREAKOUT" && name != "RSI2OVERNIGHT" && name != "STOCHASTIC") || len(window) < det.RequiredBars() {
 					continue
 				}
 				if s, ok := det.Detect(spec, window, spreadTicks); ok {
@@ -596,6 +601,8 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 						breakoutSetup, breakoutOK = s, true
 					case "RSI2OVERNIGHT":
 						rsi2OvernightSetup, rsi2OvernightOK = s, true
+					case "STOCHASTIC":
+						stochSetup, stochOK = s, true
 					}
 				}
 			}
@@ -657,6 +664,8 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 				setup, found, matchedStrategy = mondayGapSetup, true, "MONDAYGAP"
 			case rsi2OvernightOK:
 				setup, found, matchedStrategy = rsi2OvernightSetup, true, "RSI2OVERNIGHT"
+			case stochOK:
+				setup, found, matchedStrategy = stochSetup, true, "STOCHASTIC"
 			}
 			if !found {
 				continue
@@ -744,6 +753,19 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 				}
 				// setup.HoldExitRule is already "rsi2_strength_above"
 				// from the wrapped detector itself, same as plain RSI2.
+			case "STOCHASTIC":
+				s, haveStats := execution.MeasuredStochasticOvernightStats[symbol]
+				if !haveStats {
+					continue
+				}
+				stats = s
+				var ok bool
+				riskPct, ok = execution.StochasticOvernightRiskPct(symbol)
+				if !ok {
+					continue
+				}
+				// setup.HoldExitRule is already "stoch_strength_above"
+				// from the Stochastic detector itself.
 			default:
 				continue
 			}
@@ -957,7 +979,8 @@ func tradeableSymbols(all []string) []string {
 		_, inBreakout := execution.MeasuredBreakoutStats[s]
 		_, inMondayGap := execution.MeasuredMondayGapStats[s]
 		_, inRSI2Overnight := execution.MeasuredRSI2OvernightStats[s]
-		if inIBS || inRSI2 || inConfluence || inBreakout || inMondayGap || inRSI2Overnight {
+		_, inStochOvernight := execution.MeasuredStochasticOvernightStats[s]
+		if inIBS || inRSI2 || inConfluence || inBreakout || inMondayGap || inRSI2Overnight || inStochOvernight {
 			out = append(out, s)
 		}
 	}

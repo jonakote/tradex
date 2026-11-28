@@ -283,6 +283,12 @@ func MinDealSize(symbol string) float64 {
 		// skipped (see risk.go's SizeToStop), producing an unrounded
 		// size with no broker-minimum-lot floor applied at all.
 		return 100
+	case "CHFJPY", "EURCAD", "GBPAUD", "EURNZD", "USDCHF", "GBPCAD":
+		// Verified live via GET /api/v1/markets/{epic} dealingRules
+		// on 2026-11-28, added for the new STOCHASTICOVERNIGHT
+		// strategy -- all 6 showed the same 100 POINTS minDealSize as
+		// every other FX pair above.
+		return 100
 	case "MSFT", "META":
 		return 0.01
 	case "AAPL", "TSLA", "NVDA", "AMZN", "GOOGL", "JPM", "JNJ", "XOM", "WMT", "V", "KO":

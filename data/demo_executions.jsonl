@@ -497,3 +497,36 @@
 {"at":"2026-11-28T11:32:24Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
 {"at":"2026-11-28T11:33:04Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
 {"at":"2026-11-28T11:33:05Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T11:56:37Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-28T11:57:12Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T11:57:14Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T12:56:43Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-28T12:57:20Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T12:57:22Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T13:56:48Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-28T13:57:34Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T13:57:35Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T14:56:43Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-28T14:57:20Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T14:57:21Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T15:56:43Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-28T15:57:20Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T15:57:22Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T16:56:44Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-28T16:57:28Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T16:57:29Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T17:56:43Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-28T17:57:20Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T17:57:22Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T18:56:43Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-28T18:57:21Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T18:57:23Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T19:56:46Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-28T19:57:27Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T19:57:28Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T20:56:43Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-28T20:57:23Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T20:57:24Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T21:56:49Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-28T21:57:39Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T21:57:40Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}

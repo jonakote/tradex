@@ -54,3 +54,6 @@ check_and_restart "docs/examples_watch_forward_intraday_rsi2_v1.json" "data/exec
 # Added 2026-11-28: second intraday strategy, overnight session (21-01
 # UTC), EURJPY/EURGBP/USDCAD.
 check_and_restart "docs/examples_watch_forward_intraday_rsi2_overnight_v1.json" "data/execute_examples_watch_forward_intraday_rsi2_overnight_v1.log"
+# Added 2026-11-28: third intraday mechanism, Stochastic %K, same
+# overnight session (21-01 UTC), CHFJPY/EURCAD/GBPAUD/EURNZD/USDCHF/GBPCAD.
+check_and_restart "docs/examples_watch_forward_intraday_stochastic_overnight_v1.json" "data/execute_examples_watch_forward_intraday_stochastic_overnight_v1.log"

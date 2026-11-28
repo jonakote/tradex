@@ -328,6 +328,71 @@ func (c RSI2) Detect(_ instrument.Spec, window []domain.Candle, _ int64) (Setup,
 	return Setup{}, false
 }
 
+// Stochastic is the raw %K Stochastic Oscillator mean-reversion detector,
+// same shape as RSI2 above but built on features.StochasticKBps (N-bar
+// high/low range) instead of RSI2's close-to-close moves. Long only in its
+// first deployment (STOCHASTICOVERNIGHT, 2026-11-28) -- short side wired
+// here for symmetry but not yet measured or enabled by any config.
+type Stochastic struct {
+	Lookback        int
+	HoldBars        int
+	LongBelowBps    int64
+	ShortAboveBps   int64
+	StrengthExitBps int64
+}
+
+func (c Stochastic) Name() string    { return "STOCHASTIC" }
+func (c Stochastic) Spec() string    { return features.MeanReversionSpecVersion }
+func (c Stochastic) Validated() bool { return false } // see RSI2.Validated's comment -- real confirmation is execution.IsValidated("STOCHASTICOVERNIGHT", symbol)
+func (c Stochastic) RequiredBars() int {
+	if c.Lookback > 1 {
+		return c.Lookback
+	}
+	return 14
+}
+
+func (c Stochastic) Detect(_ instrument.Spec, window []domain.Candle, _ int64) (Setup, bool) {
+	if len(window) == 0 {
+		return Setup{}, false
+	}
+	last := window[len(window)-1]
+	lookback := c.Lookback
+	if lookback < 1 {
+		lookback = 14
+	}
+	k, ok := features.StochasticKBps(window, lookback)
+	if !ok {
+		return Setup{}, false
+	}
+	hold := c.HoldBars
+	if hold < 1 {
+		hold = 1
+	}
+	switch {
+	case c.LongBelowBps > 0 && k <= c.LongBelowBps:
+		setup := Setup{Side: "buy", EntryType: "MARKET", Entry: last.Close, HoldBars: hold,
+			DetectedAt: last.CloseTime,
+			Reason:     fmt.Sprintf("Stochastic %%K %d bps (oversold, %d-bar lookback); mean-reversion long, exit in up to %d bars", k, lookback, hold),
+			Diagnostics: map[string]any{"stoch_k_bps": k, "lookback": lookback, "hold_bars": hold}}
+		if c.StrengthExitBps > 0 {
+			setup.HoldExitRule = "stoch_strength_above"
+			setup.HoldExitThresholdBps = c.StrengthExitBps
+		}
+		return setup, true
+	case c.ShortAboveBps > 0 && k >= c.ShortAboveBps:
+		setup := Setup{Side: "sell", EntryType: "MARKET", Entry: last.Close, HoldBars: hold,
+			DetectedAt: last.CloseTime,
+			Reason:     fmt.Sprintf("Stochastic %%K %d bps (overbought, %d-bar lookback); mean-reversion short, exit in up to %d bars", k, lookback, hold),
+			Diagnostics: map[string]any{"stoch_k_bps": k, "lookback": lookback, "hold_bars": hold}}
+		if c.StrengthExitBps > 0 {
+			setup.HoldExitRule = "stoch_strength_below"
+			setup.HoldExitThresholdBps = 10000 - c.StrengthExitBps
+		}
+		return setup, true
+	}
+	return Setup{}, false
+}
+
 // Breakout is a trend-following Donchian-channel breakout: long when price
 // closes above the highest high of the preceding EntryWindow bars, exit
 // when it closes below the lowest low of the preceding ExitWindow bars

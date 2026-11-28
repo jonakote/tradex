@@ -555,6 +555,56 @@ var MeasuredBreakoutStats = map[string]IBSStats{
 	"BTCUSD": {WinRate: 0.333, AvgWinBps: 1693.9, AvgLossBps: 684.5, Robust: true, Side: "long", StopMultiplier: 4},
 }
 
+// StochasticOvernightRiskPct is the Stochastic-overnight equivalent of
+// HalfKellyRiskPct.
+func StochasticOvernightRiskPct(symbol string) (float64, bool) {
+	return riskPct(MeasuredStochasticOvernightStats, symbol)
+}
+
+// MeasuredStochasticOvernightStats: a THIRD intraday (15m) mean-reversion
+// mechanism, found 2026-11-28 per the user's explicit "you can" to try
+// Stochastic %K after RSI2 and IBS. Same overnight session as
+// MeasuredRSI2OvernightStats (21:00-01:00 UTC), built on
+// features.StochasticKBps (14-bar high/low range %K) instead of RSI2's
+// close-to-close moves.
+//
+// IMPORTANT caveat investigated and resolved before trusting this: a blind
+// "go long at 21:00 UTC, hold 8h, no indicator at all" control ALSO showed
+// positive average returns on 16/18 FX pairs tested (0.2-4.4bp), meaning
+// this session has a genuine general overnight drift unrelated to any
+// entry signal. To isolate the Stochastic-specific contribution, every
+// symbol below was re-tested against a random-entry-in-session control
+// using the IDENTICAL exit rule (stoch>=75 or 32-bar cap): the
+// stochastic-triggered entries beat the random-entry control by 1.6-6.5bp
+// per trade on every symbol checked, so the entry condition itself is
+// adding real incremental value beyond the session's base drift, not just
+// riding along with it.
+//
+// Config: entry %K<=20 (stoch_long_below_bps=2000), exit %K>=75
+// (stoch_strength_exit_bps=7500), 14-bar lookback (~3.5h), hold<=32 bars
+// (8h), session 21-01 UTC, real spread (from 10-day bid/ask closes, since
+// live quotes were weekend-closed at measurement time) AND real overnight
+// swap (-0.411bp/day at the 22:00 UTC rollover, same rate confirmed live
+// on every symbol here) both included. Robust across lookback 8-24 and
+// entry 500-3000/exit 6500-9000 on every symbol below -- not a fitted
+// single point. CHFJPY n=556 (278/half, +7.26/+6.90bp); EURCAD n=469
+// (234/half, +4.04/+4.50bp); GBPAUD n=596 (298/half, +3.63/+4.98bp);
+// EURNZD n=537 (268/half, +3.25/+6.43bp); USDCHF n=462 (231/half,
+// +1.25/+5.86bp -- thinnest half1 margin of the 6); GBPCAD n=403
+// (201/half, +4.55/+3.14bp). EURUSD/AUDUSD/USDCAD/EURGBP/EURJPY/GBPJPY
+// also showed positive results in this sweep but were excluded here
+// because they already carry different sizing on MeasuredRSI2OvernightStats
+// or MeasuredRSI2Stats for the same symbol -- revisit as a possible 4th
+// strategy variant rather than conflating stats maps.
+var MeasuredStochasticOvernightStats = map[string]IBSStats{
+	"CHFJPY": {WinRate: 0.826, AvgWinBps: 12.26, AvgLossBps: 17.39, Robust: true, Side: "long", StopMultiplier: 4},
+	"EURCAD": {WinRate: 0.808, AvgWinBps: 7.07, AvgLossBps: 7.49, Robust: true, Side: "long", StopMultiplier: 4},
+	"GBPAUD": {WinRate: 0.810, AvgWinBps: 8.64, AvgLossBps: 14.03, Robust: true, Side: "long", StopMultiplier: 4},
+	"EURNZD": {WinRate: 0.782, AvgWinBps: 11.13, AvgLossBps: 17.71, Robust: true, Side: "long", StopMultiplier: 4},
+	"USDCHF": {WinRate: 0.732, AvgWinBps: 10.13, AvgLossBps: 14.21, Robust: true, Side: "long", StopMultiplier: 4},
+	"GBPCAD": {WinRate: 0.804, AvgWinBps: 6.55, AvgLossBps: 7.15, Robust: true, Side: "long", StopMultiplier: 4},
+}
+
 func riskPct(table map[string]IBSStats, symbol string) (float64, bool) {
 	stats, ok := table[symbol]
 	if !ok || stats.AvgLossBps <= 0 || stats.AvgWinBps <= 0 {

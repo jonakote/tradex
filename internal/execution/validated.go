@@ -40,6 +40,9 @@ func IsValidated(strategy, symbol string) bool {
 	case "RSI2OVERNIGHT":
 		s, ok := MeasuredRSI2OvernightStats[symbol]
 		return ok && s.Robust
+	case "STOCHASTIC":
+		s, ok := MeasuredStochasticOvernightStats[symbol]
+		return ok && s.Robust
 	}
 	return false
 }
