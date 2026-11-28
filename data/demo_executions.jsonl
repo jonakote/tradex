@@ -530,3 +530,4 @@
 {"at":"2026-11-28T21:56:49Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
 {"at":"2026-11-28T21:57:39Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
 {"at":"2026-11-28T21:57:40Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-28T22:25:23Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
