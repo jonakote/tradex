@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math/rand"
 	"net/http"
 	"net/url"
 	"sort"
@@ -643,43 +644,67 @@ func (c *Capital) session(ctx context.Context, force bool) (string, string, erro
 		return c.cst, c.security, nil
 	}
 
-	body, err := json.Marshal(map[string]string{
-		"identifier": c.config.Identifier,
-		"password":   c.config.Password,
-	})
-	if err != nil {
-		return "", "", err
-	}
-	request, err := http.NewRequestWithContext(ctx, http.MethodPost,
-		c.config.baseURL()+capitalPathSession, bytes.NewReader(body))
-	if err != nil {
-		return "", "", err
-	}
-	request.Header.Set("Content-Type", "application/json")
-	request.Header.Set("X-CAP-API-KEY", c.config.APIKey)
+	// Retry with jittered backoff on 429 only -- same root cause and
+	// fix as broker.Client.login (internal/broker/capital.go): 14
+	// concurrent `tradex execute` processes each poll this feed on
+	// their own schedule and each cache their own session
+	// independently, and Capital.com rate-limits the /session
+	// endpoint. Added 2026-11-30 after the broker-side hourly
+	// AccountSummary check was observed colliding on this same
+	// endpoint ~250 times across 42 distinct minutes; this feed client
+	// re-logs in far more often (every poll, not just hourly) so it is
+	// likely the larger contributor.
+	var lastErr error
+	for attempt := 0; attempt < 3; attempt++ {
+		if attempt > 0 {
+			backoff := time.Duration(500*(1<<attempt)) * time.Millisecond
+			jitter := time.Duration(rand.Int63n(int64(backoff) / 2))
+			time.Sleep(backoff + jitter)
+		}
+		body, err := json.Marshal(map[string]string{
+			"identifier": c.config.Identifier,
+			"password":   c.config.Password,
+		})
+		if err != nil {
+			return "", "", err
+		}
+		request, err := http.NewRequestWithContext(ctx, http.MethodPost,
+			c.config.baseURL()+capitalPathSession, bytes.NewReader(body))
+		if err != nil {
+			return "", "", err
+		}
+		request.Header.Set("Content-Type", "application/json")
+		request.Header.Set("X-CAP-API-KEY", c.config.APIKey)
 
-	response, err := c.client.Do(request)
-	if err != nil {
-		return "", "", err
+		response, err := c.client.Do(request)
+		if err != nil {
+			return "", "", err
+		}
+		payload, err := io.ReadAll(io.LimitReader(response.Body, 1<<20))
+		response.Body.Close()
+		if err != nil {
+			return "", "", err
+		}
+		if response.StatusCode == http.StatusTooManyRequests {
+			lastErr = fmt.Errorf("feed: capital.com session failed: status %d: %s",
+				response.StatusCode, capitalErrorCode(payload))
+			continue
+		}
+		if response.StatusCode != http.StatusOK {
+			// The venue's errorCode is safe to surface; the credentials are
+			// never echoed.
+			return "", "", fmt.Errorf("feed: capital.com session failed: status %d: %s",
+				response.StatusCode, capitalErrorCode(payload))
+		}
+		cst := response.Header.Get("CST")
+		security := response.Header.Get("X-SECURITY-TOKEN")
+		if cst == "" || security == "" {
+			return "", "", errors.New("feed: capital.com session returned no CST/X-SECURITY-TOKEN")
+		}
+		c.cst, c.security, c.authAt = cst, security, c.now().UTC()
+		return cst, security, nil
 	}
-	defer response.Body.Close()
-	payload, err := io.ReadAll(io.LimitReader(response.Body, 1<<20))
-	if err != nil {
-		return "", "", err
-	}
-	if response.StatusCode != http.StatusOK {
-		// The venue's errorCode is safe to surface; the credentials are
-		// never echoed.
-		return "", "", fmt.Errorf("feed: capital.com session failed: status %d: %s",
-			response.StatusCode, capitalErrorCode(payload))
-	}
-	cst := response.Header.Get("CST")
-	security := response.Header.Get("X-SECURITY-TOKEN")
-	if cst == "" || security == "" {
-		return "", "", errors.New("feed: capital.com session returned no CST/X-SECURITY-TOKEN")
-	}
-	c.cst, c.security, c.authAt = cst, security, c.now().UTC()
-	return cst, security, nil
+	return "", "", lastErr
 }
 
 func (c *Capital) get(ctx context.Context, path string, query url.Values,

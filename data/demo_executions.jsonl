@@ -740,3 +740,12 @@
 {"at":"2026-11-30T08:24:12Z","deal_id":"00000000-7752-9f9b-049e-1b1a0055311e","entry":27012,"event":"entry","margin_pct":0.9948616225455543,"risk_pct":1,"side":"sell","size":0.007,"stop":28278.6,"symbol":"US100"}
 {"at":"2026-11-30T08:24:14Z","corrected_stop":1407.19,"deal_id":"00000000-7752-9fab-049e-1b1a0055311e","event":"stop_amended","fill_price":1334.38,"original_stop":1427.55,"symbol":"PLATINUM"}
 {"at":"2026-11-30T08:24:14Z","deal_id":"00000000-7752-9fab-049e-1b1a0055311e","entry":1334.38,"event":"entry","margin_pct":1.7139348154088019,"risk_pct":1,"side":"sell","size":0.12,"stop":1407.19,"symbol":"PLATINUM"}
+{"at":"2026-11-30T08:24:47Z","deal_id":"00000000-7752-9fab-049e-1b1a0055311e","entry":1334.38,"event":"close","exit":1338.24,"pnl":-0.46319999999998795,"reason":"strategy_exit","side":"sell","size":0.12,"symbol":"PLATINUM"}
+{"at":"2026-11-30T08:24:48Z","deal_id":"00000000-7752-9f9b-049e-1b1a0055311e","entry":27012,"event":"close","exit":26996.1,"pnl":0.11130000000001018,"reason":"strategy_exit","side":"sell","size":0.007,"symbol":"US100"}
+{"at":"2026-11-30T09:24:17Z","corrected_stop":28212.7,"deal_id":"00000000-7753-263b-049e-1b1a0055311e","event":"stop_amended","fill_price":26949,"original_stop":28203.3,"symbol":"US100"}
+{"at":"2026-11-30T09:24:17Z","deal_id":"00000000-7753-263b-049e-1b1a0055311e","entry":26949,"event":"entry","margin_pct":0.9953131927291152,"risk_pct":1,"side":"sell","size":0.007,"stop":28212.7,"symbol":"US100"}
+{"at":"2026-11-30T09:24:19Z","corrected_stop":1409.04,"deal_id":"00000000-7753-264b-049e-1b1a0055311e","event":"stop_amended","fill_price":1336.13,"original_stop":1427.55,"symbol":"PLATINUM"}
+{"at":"2026-11-30T09:24:19Z","deal_id":"00000000-7753-264b-049e-1b1a0055311e","entry":1336.13,"event":"entry","margin_pct":1.7147127747165747,"risk_pct":1,"side":"sell","size":0.12,"stop":1409.04,"symbol":"PLATINUM"}
+{"at":"2026-11-30T09:24:56Z","deal_id":"00000000-7753-263b-049e-1b1a0055311e","entry":26949,"event":"close","exit":26946.1,"pnl":0.02030000000001019,"reason":"strategy_exit","side":"sell","size":0.007,"symbol":"US100"}
+{"at":"2026-11-30T09:25:00Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-30T09:39:51Z","deal_id":"00000000-7753-264b-049e-1b1a0055311e","entry":1336.13,"event":"close","exit":1335.77,"pnl":0.043200000000015275,"reason":"strategy_exit","side":"sell","size":0.12,"symbol":"PLATINUM"}

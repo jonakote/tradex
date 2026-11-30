@@ -15,6 +15,7 @@ import (
 	"fmt"
 	"io"
 	"math"
+	"math/rand"
 	"net/http"
 	"net/url"
 	"strings"
@@ -79,26 +80,56 @@ func (c *Client) login() error {
 	if c.cst != "" && time.Since(c.authAt) < 8*time.Minute {
 		return nil
 	}
-	body, _ := json.Marshal(map[string]string{"identifier": c.cfg.Identifier, "password": c.cfg.Password})
-	req, _ := http.NewRequest("POST", c.cfg.BaseURL+"/api/v1/session", bytes.NewReader(body))
-	req.Header.Set("X-CAP-API-KEY", c.cfg.APIKey)
-	req.Header.Set("Content-Type", "application/json")
-	resp, err := c.http.Do(req)
-	if err != nil {
-		return fmt.Errorf("broker: login: %w", err)
+	// Retry with jittered backoff on 429 only. Root cause (found
+	// 2026-11-30): this project runs 14 concurrent `tradex execute`
+	// processes, each with its own in-memory session cache and its own
+	// 8-minute re-login timer; Capital.com rate-limits the /session
+	// endpoint, and 14 independent processes occasionally collide on it
+	// within the same minute. Before this fix, a single collision
+	// surfaced as a flat login failure with no recovery, which was
+	// silently dropping the hourly hard-daily-loss-cap check
+	// (AccountSummary) on whichever process lost the race -- observed
+	// ~250 times across 42 distinct minutes in the execute logs. A
+	// short retry loop is cheap and self-heals the vast majority of
+	// collisions without needing a shared cross-process session (which
+	// would require IPC this project doesn't have).
+	var lastErr error
+	for attempt := 0; attempt < 3; attempt++ {
+		if attempt > 0 {
+			backoff := time.Duration(500*(1<<attempt)) * time.Millisecond
+			jitter := time.Duration(rand.Int63n(int64(backoff) / 2))
+			time.Sleep(backoff + jitter)
+		}
+		body, _ := json.Marshal(map[string]string{"identifier": c.cfg.Identifier, "password": c.cfg.Password})
+		req, _ := http.NewRequest("POST", c.cfg.BaseURL+"/api/v1/session", bytes.NewReader(body))
+		req.Header.Set("X-CAP-API-KEY", c.cfg.APIKey)
+		req.Header.Set("Content-Type", "application/json")
+		resp, err := c.http.Do(req)
+		if err != nil {
+			lastErr = fmt.Errorf("broker: login: %w", err)
+			continue
+		}
+		if resp.StatusCode == 429 {
+			b, _ := io.ReadAll(resp.Body)
+			resp.Body.Close()
+			lastErr = fmt.Errorf("broker: login: status 429: %s", string(b))
+			continue
+		}
+		if resp.StatusCode != 200 {
+			b, _ := io.ReadAll(resp.Body)
+			resp.Body.Close()
+			return fmt.Errorf("broker: login: status %d: %s", resp.StatusCode, string(b))
+		}
+		c.cst = resp.Header.Get("CST")
+		c.security = resp.Header.Get("X-SECURITY-TOKEN")
+		resp.Body.Close()
+		c.authAt = time.Now()
+		if c.cst == "" || c.security == "" {
+			return fmt.Errorf("broker: login: missing session headers")
+		}
+		return nil
 	}
-	defer resp.Body.Close()
-	if resp.StatusCode != 200 {
-		b, _ := io.ReadAll(resp.Body)
-		return fmt.Errorf("broker: login: status %d: %s", resp.StatusCode, string(b))
-	}
-	c.cst = resp.Header.Get("CST")
-	c.security = resp.Header.Get("X-SECURITY-TOKEN")
-	c.authAt = time.Now()
-	if c.cst == "" || c.security == "" {
-		return fmt.Errorf("broker: login: missing session headers")
-	}
-	return nil
+	return lastErr
 }
 
 // do executes one authenticated request. On a 401/403 it clears the
