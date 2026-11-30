@@ -605,6 +605,59 @@ var MeasuredStochasticOvernightStats = map[string]IBSStats{
 	"GBPCAD": {WinRate: 0.804, AvgWinBps: 6.55, AvgLossBps: 7.15, Robust: true, Side: "long", StopMultiplier: 4},
 }
 
+// StochasticNYRiskPct is the NY/London-overlap-session equivalent of
+// StochasticOvernightRiskPct.
+func StochasticNYRiskPct(symbol string) (float64, bool) {
+	return riskPct(MeasuredStochasticNYStats, symbol)
+}
+
+// MeasuredStochasticNYStats: a FOURTH intraday variant, same Stochastic %K
+// mechanism as STOCHASTICOVERNIGHT but a different session (12:00-16:00
+// UTC, the NY/London liquidity overlap, not the 21:00-01:00 UTC overnight
+// window) and a disjoint symbol set, found 2026-11-29 while broadening the
+// instrument universe further per standing direction to keep finding
+// intraday variations.
+//
+// Discovered after the overnight sweep's first pass flagged EURNZD,
+// GBPAUD, CHFJPY as also strong in THIS session -- all three already
+// carry STOCHASTICOVERNIGHT sizing, so deploying them here too would
+// double up the same symbol under two live processes trading the same
+// mechanism in two time windows with separate stats, confusing the P&L
+// attribution even though it's not technically unsafe (see USDJPY's
+// precedent of running under two unrelated strategies at once). Screened
+// every collision-free candidate instead (USDJPY, NZDJPY, EURAUD, NZDUSD,
+// AUDCAD, AUDCHF, NZDCAD, NZDCHF, CADCHF) plus the two below.
+//
+// USDJPY is the one near-miss worth recording here as a caution: it
+// passed the naive both-halves-robust screen (0.67bp avg) but FAILED the
+// confound check below -- its same-N random-entry-in-session control beat
+// the real signal (1.88bp random vs 0.62bp triggered), meaning the
+// stochastic filter was actively selecting WORSE trades than blind random
+// timing in that window. Correctly rejected despite looking fine on the
+// surface; a reminder that the robust-both-halves check alone is not
+// sufficient and the confound check must run on every candidate before
+// trusting it, not just the ones that look suspiciously strong.
+//
+// CADJPY and AUDNZD both passed every check: robust across lookback 8-24
+// and the full entry(5-20)/exit(65-90) grid (24/24 and 24/24
+// configurations respectively), AND beat a same-N random-entry-in-session
+// control using the identical exit rule by a wide margin (CADJPY 1.14bp
+// triggered vs 0.08bp random; AUDNZD likewise, with its blind
+// no-indicator dumb-test control sitting at -0.03bp, meaning this session
+// has no general drift at all for AUDNZD -- the entire edge is the entry
+// signal, the cleanest confound result found in this whole project).
+//
+// Config: entry %K<=10 (stoch_long_below_bps=1000), exit %K>=75
+// (stoch_strength_exit_bps=7500), 14-bar lookback, hold<=32 bars, session
+// 12-16 UTC, real spread, no swap (this session never crosses the 22:00
+// UTC rollover). CADJPY n=450 (225/half, +1.19/+1.45bp); AUDNZD n=511
+// (255/256, +0.25/+2.04bp -- thinner half1 margin but still clearly
+// positive and the confound check is unambiguous).
+var MeasuredStochasticNYStats = map[string]IBSStats{
+	"CADJPY": {WinRate: 0.638, AvgWinBps: 15.73, AvgLossBps: 24.07, Robust: true, Side: "long", StopMultiplier: 4},
+	"AUDNZD": {WinRate: 0.648, AvgWinBps: 7.20, AvgLossBps: 9.98, Robust: true, Side: "long", StopMultiplier: 4},
+}
+
 func riskPct(table map[string]IBSStats, symbol string) (float64, bool) {
 	stats, ok := table[symbol]
 	if !ok || stats.AvgLossBps <= 0 || stats.AvgWinBps <= 0 {

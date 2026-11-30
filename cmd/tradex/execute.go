@@ -78,6 +78,8 @@ var marginFactorPct = map[string]float64{
 	// the new STOCHASTICOVERNIGHT strategy.
 	"CHFJPY": 3.333333, "EURCAD": 3.333333, "USDCHF": 3.333333, "GBPCAD": 3.333333,
 	"GBPAUD": 5, "EURNZD": 5,
+	// CADJPY/AUDNZD: added for STOCHASTICNY. Verified live 2026-11-29.
+	"CADJPY": 3.333333, "AUDNZD": 5,
 }
 
 type openTrade struct {
@@ -584,11 +586,11 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 					}
 				}
 			}
-			var ibsSetup, rsi2Setup, breakoutSetup, rsi2OvernightSetup, stochSetup scan.Setup
-			var ibsOK, rsi2OK, breakoutOK, rsi2OvernightOK, stochOK bool
+			var ibsSetup, rsi2Setup, breakoutSetup, rsi2OvernightSetup, stochSetup, stochNYSetup scan.Setup
+			var ibsOK, rsi2OK, breakoutOK, rsi2OvernightOK, stochOK, stochNYOK bool
 			for _, det := range detectors {
 				name := strings.ToUpper(det.Name())
-				if (name != "IBS" && name != "RSI2" && name != "BREAKOUT" && name != "RSI2OVERNIGHT" && name != "STOCHASTIC") || len(window) < det.RequiredBars() {
+				if (name != "IBS" && name != "RSI2" && name != "BREAKOUT" && name != "RSI2OVERNIGHT" && name != "STOCHASTIC" && name != "STOCHASTICNY") || len(window) < det.RequiredBars() {
 					continue
 				}
 				if s, ok := det.Detect(spec, window, spreadTicks); ok {
@@ -603,6 +605,8 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 						rsi2OvernightSetup, rsi2OvernightOK = s, true
 					case "STOCHASTIC":
 						stochSetup, stochOK = s, true
+					case "STOCHASTICNY":
+						stochNYSetup, stochNYOK = s, true
 					}
 				}
 			}
@@ -666,6 +670,8 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 				setup, found, matchedStrategy = rsi2OvernightSetup, true, "RSI2OVERNIGHT"
 			case stochOK:
 				setup, found, matchedStrategy = stochSetup, true, "STOCHASTIC"
+			case stochNYOK:
+				setup, found, matchedStrategy = stochNYSetup, true, "STOCHASTICNY"
 			}
 			if !found {
 				continue
@@ -766,6 +772,19 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 				}
 				// setup.HoldExitRule is already "stoch_strength_above"
 				// from the Stochastic detector itself.
+			case "STOCHASTICNY":
+				s, haveStats := execution.MeasuredStochasticNYStats[symbol]
+				if !haveStats {
+					continue
+				}
+				stats = s
+				var ok bool
+				riskPct, ok = execution.StochasticNYRiskPct(symbol)
+				if !ok {
+					continue
+				}
+				// setup.HoldExitRule is already "stoch_strength_above"
+				// from the wrapped Stochastic detector itself.
 			default:
 				continue
 			}
@@ -980,7 +999,8 @@ func tradeableSymbols(all []string) []string {
 		_, inMondayGap := execution.MeasuredMondayGapStats[s]
 		_, inRSI2Overnight := execution.MeasuredRSI2OvernightStats[s]
 		_, inStochOvernight := execution.MeasuredStochasticOvernightStats[s]
-		if inIBS || inRSI2 || inConfluence || inBreakout || inMondayGap || inRSI2Overnight || inStochOvernight {
+		_, inStochNY := execution.MeasuredStochasticNYStats[s]
+		if inIBS || inRSI2 || inConfluence || inBreakout || inMondayGap || inRSI2Overnight || inStochOvernight || inStochNY {
 			out = append(out, s)
 		}
 	}

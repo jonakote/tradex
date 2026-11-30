@@ -1,0 +1,20 @@
+{
+  "capital": {
+    "symbols": ["CADJPY", "AUDNZD"],
+    "interval": "15m"
+  },
+  "strategies": ["stochasticny"],
+  "stoch_lookback": 14,
+  "stoch_long_below_bps": 1000,
+  "stoch_strength_exit_bps": 7500,
+  "stoch_hold": 32,
+  "session_start_hour_utc": 12,
+  "session_end_hour_utc": 16,
+  "max_spread_bps": 5.0,
+  "poll_interval": "15m",
+  "journal": "data/forward_signals_intraday_stochastic_ny_v1.jsonl",
+  "desktop": false,
+  "telegram": true,
+  "symbol_cooldown": "4h",
+  "group_cooldown": "4h"
+}

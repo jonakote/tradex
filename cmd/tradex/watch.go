@@ -39,6 +39,26 @@ func (d rsi2OvernightDetector) Detect(spec instrument.Spec, window []domain.Cand
 	return d.inner.Detect(spec, window, spreadTicks)
 }
 
+// stochasticNYDetector wraps scan.Stochastic the same way
+// rsi2OvernightDetector wraps scan.RSI2 above -- reports "STOCHASTICNY"
+// instead of "STOCHASTIC" so execute.go's stats lookup routes to
+// execution.MeasuredStochasticNYStats (12-16 UTC NY/London overlap
+// session, CADJPY/AUDNZD) instead of MeasuredStochasticOvernightStats
+// (21-01 UTC overnight session, CHFJPY/EURCAD/GBPAUD/EURNZD/USDCHF/
+// GBPCAD). Neither symbol set overlaps today, but the wrapper exists so a
+// future overlap is a stats-routing non-issue instead of a silent bug.
+type stochasticNYDetector struct {
+	inner scan.Stochastic
+}
+
+func (d stochasticNYDetector) Name() string      { return "STOCHASTICNY" }
+func (d stochasticNYDetector) Spec() string      { return d.inner.Spec() }
+func (d stochasticNYDetector) Validated() bool   { return d.inner.Validated() }
+func (d stochasticNYDetector) RequiredBars() int { return d.inner.RequiredBars() }
+func (d stochasticNYDetector) Detect(spec instrument.Spec, window []domain.Candle, spreadTicks int64) (scan.Setup, bool) {
+	return d.inner.Detect(spec, window, spreadTicks)
+}
+
 // WatchConfig configures the multi-strategy background monitor. Every enabled
 // strategy is run against every instrument on each poll, and each setup is
 // delivered as a signal tagged with the strategy that produced it.
@@ -235,6 +255,25 @@ func buildDetectors(cfg WatchConfig) ([]scan.Detector, error) {
 			}
 			out = append(out, scan.Stochastic{Lookback: lookback, HoldBars: cfg.StochHold, LongBelowBps: long,
 				ShortAboveBps: cfg.StochShortAboveBps, StrengthExitBps: cfg.StochStrengthExitBps})
+		case "stochasticny":
+			// Same mechanism as stochasticovernight above, different
+			// session (12:00-16:00 UTC NY/London overlap) and a
+			// disjoint symbol set (CADJPY/AUDNZD) -- but DOES need the
+			// wrapper (contrast stochasticovernight's comment) because
+			// both cases build a scan.Stochastic, and without a
+			// distinct Name() execute.go couldn't tell which stats map
+			// to use if a future config ever listed both strategies
+			// together. Added 2026-11-29.
+			lookbackNY := cfg.StochLookback
+			if lookbackNY < 1 {
+				lookbackNY = 14
+			}
+			longNY := cfg.StochLongBelowBps
+			if longNY == 0 && cfg.StochShortAboveBps == 0 {
+				longNY = 1000 // %K <= 10
+			}
+			out = append(out, stochasticNYDetector{inner: scan.Stochastic{Lookback: lookbackNY, HoldBars: cfg.StochHold, LongBelowBps: longNY,
+				ShortAboveBps: cfg.StochShortAboveBps, StrengthExitBps: cfg.StochStrengthExitBps}})
 		default:
 			return nil, fmt.Errorf("unknown strategy %q", name)
 		}

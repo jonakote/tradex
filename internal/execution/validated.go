@@ -43,6 +43,9 @@ func IsValidated(strategy, symbol string) bool {
 	case "STOCHASTIC":
 		s, ok := MeasuredStochasticOvernightStats[symbol]
 		return ok && s.Robust
+	case "STOCHASTICNY":
+		s, ok := MeasuredStochasticNYStats[symbol]
+		return ok && s.Robust
 	}
 	return false
 }

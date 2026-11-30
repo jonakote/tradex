@@ -289,6 +289,12 @@ func MinDealSize(symbol string) float64 {
 		// strategy -- all 6 showed the same 100 POINTS minDealSize as
 		// every other FX pair above.
 		return 100
+	case "CADJPY", "AUDNZD":
+		// Verified live via GET /api/v1/markets/{epic} dealingRules
+		// on 2026-11-29, added for the new STOCHASTICNY strategy
+		// (12-16 UTC NY/London overlap session) -- same 100 POINTS
+		// minDealSize as every other FX pair above.
+		return 100
 	case "MSFT", "META":
 		return 0.01
 	case "AAPL", "TSLA", "NVDA", "AMZN", "GOOGL", "JPM", "JNJ", "XOM", "WMT", "V", "KO":
