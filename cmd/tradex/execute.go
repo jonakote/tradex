@@ -84,6 +84,7 @@ var marginFactorPct = map[string]float64{
 
 type openTrade struct {
 	Symbol               string    `json:"symbol"`
+	Strategy             string    `json:"strategy"`
 	DealID               string    `json:"deal_id"`
 	Side                 string    `json:"side"` // "buy"/"sell"
 	EntryPrice           float64   `json:"entry_price"`
@@ -285,7 +286,7 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 		}
 		pnl := sign * (exitPrice - t.EntryPrice) * t.Size
 		risk.RecordClose(pnl)
-		logExec(map[string]any{"event": "close", "symbol": symbol, "deal_id": t.DealID, "side": t.Side,
+		logExec(map[string]any{"event": "close", "symbol": symbol, "strategy": t.Strategy, "deal_id": t.DealID, "side": t.Side,
 			"entry": t.EntryPrice, "exit": exitPrice, "size": t.Size, "pnl": pnl, "reason": reason})
 		delete(trades.Trades, symbol)
 	}
@@ -362,7 +363,7 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 					marginPct = p.Size * p.Level * marginFactor / 100 / reconcileBalance * 100
 				}
 				trades.Trades[symbol] = openTrade{
-					Symbol: symbol, DealID: p.DealID, Side: side, EntryPrice: p.Level, Size: p.Size,
+					Symbol: symbol, Strategy: "UNKNOWN", DealID: p.DealID, Side: side, EntryPrice: p.Level, Size: p.Size,
 					MarginPct: marginPct,
 					// HoldExitRule deliberately left empty here: which
 					// strategy actually fired this position is lost
@@ -418,7 +419,7 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 				}
 				pnl := sign * (exitPrice - t.EntryPrice) * t.Size
 				risk.RecordClose(pnl)
-				logExec(map[string]any{"event": "close", "symbol": symbol, "deal_id": t.DealID, "side": t.Side,
+				logExec(map[string]any{"event": "close", "symbol": symbol, "strategy": t.Strategy, "deal_id": t.DealID, "side": t.Side,
 					"entry": t.EntryPrice, "exit": exitPrice, "size": t.Size, "pnl": pnl, "reason": "broker_closed_externally"})
 				delete(trades.Trades, symbol)
 			}
@@ -882,7 +883,7 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 			}
 			hold := t_holdBars(setup)
 			trades.Trades[symbol] = openTrade{
-				Symbol: symbol, DealID: dealID, Side: setup.Side, EntryPrice: entryPrice,
+				Symbol: symbol, Strategy: matchedStrategy, DealID: dealID, Side: setup.Side, EntryPrice: entryPrice,
 				Size: size, MarginPct: thisMarginPct, HoldExitRule: setup.HoldExitRule,
 				HoldExitThresholdBps: setup.HoldExitThresholdBps, MaxHoldBars: hold,
 				LastBarSeen: window[len(window)-1].CloseTime, OpenedAt: time.Now().UTC(),
@@ -890,7 +891,7 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 			committedMarginPct += thisMarginPct
 			sig := buildStrategySignal(detectorFor(matchedStrategy, detectors), setup, spec, source.Interval(), spreadTicks, time.Now().UTC())
 			delivery.Send(ctx, sig)
-			logExec(map[string]any{"event": "entry", "symbol": symbol, "deal_id": dealID, "side": setup.Side,
+			logExec(map[string]any{"event": "entry", "symbol": symbol, "strategy": matchedStrategy, "deal_id": dealID, "side": setup.Side,
 				"entry": entryPrice, "size": size, "risk_pct": riskPct, "stop": stopLevel, "margin_pct": thisMarginPct})
 		}
 		saveOpenTrades(openTradesPath, trades)
