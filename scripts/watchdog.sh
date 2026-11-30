@@ -57,3 +57,6 @@ check_and_restart "docs/examples_watch_forward_intraday_rsi2_overnight_v1.json" 
 # Added 2026-11-28: third intraday mechanism, Stochastic %K, same
 # overnight session (21-01 UTC), CHFJPY/EURCAD/GBPAUD/EURNZD/USDCHF/GBPCAD.
 check_and_restart "docs/examples_watch_forward_intraday_stochastic_overnight_v1.json" "data/execute_examples_watch_forward_intraday_stochastic_overnight_v1.log"
+# Added 2026-11-29: fourth intraday variant, Stochastic %K, NY/London
+# overlap session (12-16 UTC), CADJPY/AUDNZD.
+check_and_restart "docs/examples_watch_forward_intraday_stochastic_ny_v1.json" "data/execute_examples_watch_forward_intraday_stochastic_ny_v1.log"
