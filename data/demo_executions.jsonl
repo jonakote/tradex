@@ -546,3 +546,142 @@
 {"at":"2026-11-29T01:26:09Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
 {"at":"2026-11-29T01:26:10Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
 {"at":"2026-11-29T01:26:11Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T02:25:28Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-29T02:26:08Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T02:26:09Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T02:26:11Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T03:25:28Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-29T03:26:09Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T03:26:10Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T03:26:11Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T04:25:28Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-29T04:26:09Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T04:26:10Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T04:26:11Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T05:25:28Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-29T05:26:09Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T05:26:10Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T05:26:11Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T06:25:28Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-29T06:26:09Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T06:26:10Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T06:26:11Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T07:25:28Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-29T07:26:09Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T07:26:10Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T07:26:11Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T08:25:28Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-29T08:26:09Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T08:26:11Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T08:26:12Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T09:25:28Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-29T09:26:09Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T09:26:10Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T09:26:11Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T10:25:28Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-29T10:26:09Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T10:26:10Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T10:26:11Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T11:25:28Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-29T11:26:09Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T11:26:10Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T11:26:12Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T12:25:28Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-29T12:26:10Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T12:26:11Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T12:26:12Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T13:25:28Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-29T13:26:09Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T13:26:10Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T13:26:12Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T14:25:33Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-29T14:26:17Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T14:26:19Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T14:26:20Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T15:25:28Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-29T15:26:11Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T15:26:12Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T15:26:13Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T16:25:32Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-29T16:26:40Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T16:26:42Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T16:26:44Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T17:25:31Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-29T17:26:34Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T17:26:36Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T17:26:38Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T17:42:20Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T17:42:20Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T17:56:00Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T17:56:02Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T17:56:04Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T18:11:00Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T18:11:02Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T18:11:04Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T18:25:20Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T18:25:24Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T18:25:28Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T18:25:34Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T18:25:37Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T18:25:41Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T18:25:50Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T18:25:54Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T18:25:58Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T18:26:00Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T18:26:01Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T18:26:02Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T18:26:04Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T18:41:00Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T18:41:02Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T18:41:04Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T19:25:33Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-29T19:26:12Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T19:26:13Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T19:26:14Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T19:56:19Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T20:25:30Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-29T20:26:11Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T20:26:12Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T20:26:13Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T21:25:28Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-29T21:26:11Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T21:26:12Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T21:26:13Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T22:25:28Z","event":"entry_blocked","reason":"max open positions reached","symbol":"US100"}
+{"at":"2026-11-29T22:26:09Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T22:26:10Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T22:26:11Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T22:56:03Z","deal_id":"00000000-76f5-a8cc-049e-1b1a0055311e","entry":1.42146,"event":"close","exit":1.42399,"pnl":1.518000000000086,"reason":"strategy_exit","side":"buy","size":600,"symbol":"USDCAD"}
+{"at":"2026-11-29T22:56:06Z","event":"entry_blocked","max_spread_bps":3,"reason":"real-time spread too wide for this edge","spread_bps":4.127990643221208,"symbol":"EURJPY"}
+{"at":"2026-11-29T22:56:06Z","event":"entry_blocked","max_spread_bps":3,"reason":"real-time spread too wide for this edge","spread_bps":3.1103454876064696,"symbol":"GBPJPY"}
+{"at":"2026-11-29T22:56:07Z","event":"entry_blocked","max_spread_bps":3,"reason":"real-time spread too wide for this edge","spread_bps":3.594148725874277,"symbol":"EURGBP"}
+{"at":"2026-11-29T22:56:07Z","event":"entry_blocked","max_spread_bps":3,"reason":"real-time spread too wide for this edge","spread_bps":4.914004914004914,"symbol":"USDCAD"}
+{"at":"2026-11-29T23:11:06Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"EURGBP"}
+{"at":"2026-11-29T23:25:28Z","corrected_stop":28073.7,"deal_id":"00000000-774e-68e5-049e-1b1a0055311e","event":"stop_amended","fill_price":26816.2,"original_stop":27957.6,"symbol":"US100"}
+{"at":"2026-11-29T23:25:29Z","deal_id":"00000000-774e-68e5-049e-1b1a0055311e","entry":26816.2,"event":"entry","margin_pct":0.9829275859167964,"risk_pct":1,"side":"sell","size":0.007,"stop":28073.7,"symbol":"US100"}
+{"at":"2026-11-29T23:26:10Z","deal_id":"00000000-774e-68e5-049e-1b1a0055311e","entry":26816.2,"event":"close","exit":26747.6,"pnl":0.4802000000000153,"reason":"strategy_exit","side":"sell","size":0.007,"symbol":"US100"}
+{"at":"2026-11-29T23:26:11Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T23:26:12Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T23:26:13Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-29T23:41:03Z","deal_id":"00000000-7703-53ce-049e-1b1a0055311e","entry":3.4868,"event":"close","exit":3.2988,"pnl":-3.7600000000000033,"reason":"strategy_exit","side":"buy","size":20,"symbol":"NATGAS"}
+{"at":"2026-11-29T23:56:06Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"EURGBP"}
+{"at":"2026-11-30T00:25:28Z","corrected_stop":28159.9,"deal_id":"00000000-774e-fb5b-049e-1b1a0055311e","event":"stop_amended","fill_price":26898.6,"original_stop":28203.3,"symbol":"US100"}
+{"at":"2026-11-30T00:25:28Z","deal_id":"00000000-774e-fb5b-049e-1b1a0055311e","entry":26898.6,"event":"entry","margin_pct":0.991628630923585,"risk_pct":1,"side":"sell","size":0.007,"stop":28159.9,"symbol":"US100"}
+{"at":"2026-11-30T00:25:30Z","corrected_stop":1416.08,"deal_id":"00000000-774e-fb6c-049e-1b1a0055311e","event":"stop_amended","fill_price":1342.81,"original_stop":1427.55,"symbol":"PLATINUM"}
+{"at":"2026-11-30T00:25:30Z","deal_id":"00000000-774e-fb6c-049e-1b1a0055311e","entry":1342.81,"event":"entry","margin_pct":1.7083650589992216,"risk_pct":1,"side":"sell","size":0.12,"stop":1416.08,"symbol":"PLATINUM"}
+{"at":"2026-11-30T00:26:09Z","deal_id":"00000000-774e-fb6c-049e-1b1a0055311e","entry":1342.81,"event":"close","exit":1348.76,"pnl":-0.7140000000000054,"reason":"strategy_exit","side":"sell","size":0.12,"symbol":"PLATINUM"}
+{"at":"2026-11-30T00:26:11Z","deal_id":"00000000-774e-fb5b-049e-1b1a0055311e","entry":26898.6,"event":"close","exit":26917.7,"pnl":-0.13370000000001528,"reason":"strategy_exit","side":"sell","size":0.007,"symbol":"US100"}
+{"at":"2026-11-30T00:26:11Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-30T00:26:12Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-30T00:26:13Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-30T01:25:28Z","corrected_stop":28237,"deal_id":"00000000-774f-99df-049e-1b1a0055311e","event":"stop_amended","fill_price":26972.2,"original_stop":28203.3,"symbol":"US100"}
+{"at":"2026-11-30T01:25:28Z","deal_id":"00000000-774f-99df-049e-1b1a0055311e","entry":26972.2,"event":"entry","margin_pct":0.991628630923585,"risk_pct":1,"side":"sell","size":0.007,"stop":28237,"symbol":"US100"}
+{"at":"2026-11-30T01:25:30Z","corrected_stop":1427.27,"deal_id":"00000000-774f-99ef-049e-1b1a0055311e","event":"stop_amended","fill_price":1353.42,"original_stop":1427.55,"symbol":"PLATINUM"}
+{"at":"2026-11-30T01:25:30Z","deal_id":"00000000-774f-99ef-049e-1b1a0055311e","entry":1353.42,"event":"entry","margin_pct":1.7083650589992216,"risk_pct":1,"side":"sell","size":0.12,"stop":1427.27,"symbol":"PLATINUM"}
+{"at":"2026-11-30T01:26:08Z","deal_id":"00000000-774f-99ef-049e-1b1a0055311e","entry":1353.42,"event":"close","exit":1344.21,"pnl":1.1052000000000044,"reason":"strategy_exit","side":"sell","size":0.12,"symbol":"PLATINUM"}
+{"at":"2026-11-30T01:26:10Z","deal_id":"00000000-7703-57c8-049e-1b1a0055311e","entry":359.1,"event":"close","exit":358.96,"pnl":-0.056000000000017286,"reason":"strategy_exit","side":"buy","size":0.4,"symbol":"AAPL"}
+{"at":"2026-11-30T01:26:11Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-30T01:26:12Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-30T01:26:13Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-11-30T01:41:03Z","deal_id":"00000000-774f-99df-049e-1b1a0055311e","entry":26972.2,"event":"close","exit":26965.6,"pnl":0.04620000000001528,"reason":"strategy_exit","side":"sell","size":0.007,"symbol":"US100"}
+{"at":"2026-11-30T01:56:02Z","deal_id":"00000000-7703-57d3-049e-1b1a0055311e","entry":499.9,"event":"close","exit":495.55,"pnl":-1.6094999999999873,"reason":"strategy_exit","side":"buy","size":0.37,"symbol":"MSFT"}
