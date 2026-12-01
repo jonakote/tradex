@@ -660,7 +660,7 @@ func (c *Capital) session(ctx context.Context, force bool) (string, string, erro
 	if err != nil {
 		return "", "", fmt.Errorf("feed: session rate limiter: %w", err)
 	}
-	for attempt := 0; attempt < 3; attempt++ {
+	for attempt := 0; attempt < 4; attempt++ {
 		if err := limiter.Wait(); err != nil {
 			return "", "", fmt.Errorf("feed: session rate limiter: %w", err)
 		}
@@ -696,6 +696,9 @@ func (c *Capital) session(ctx context.Context, force bool) (string, string, erro
 		if response.StatusCode == http.StatusTooManyRequests {
 			lastErr = fmt.Errorf("feed: capital.com session failed: status %d: %s",
 				response.StatusCode, capitalErrorCode(payload))
+			if delay := sessionlimit.RetryAfter(response.Header.Get("Retry-After"), c.now().UTC()); delay > 0 {
+				time.Sleep(delay)
+			}
 			continue
 		}
 		if response.StatusCode != http.StatusOK {

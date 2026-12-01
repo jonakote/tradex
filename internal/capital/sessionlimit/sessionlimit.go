@@ -5,6 +5,7 @@ package sessionlimit
 import (
 	"fmt"
 	"io"
+	"net/http"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -12,7 +13,23 @@ import (
 	"time"
 )
 
-const MinimumSessionInterval = 1100 * time.Millisecond
+const MinimumSessionInterval = 2 * time.Second
+
+// RetryAfter parses the HTTP Retry-After header as delta-seconds or an HTTP
+// date, returning zero for absent, malformed, or past values.
+func RetryAfter(value string, now time.Time) time.Duration {
+	if seconds, err := strconv.Atoi(value); err == nil {
+		if seconds > 0 {
+			return time.Duration(seconds) * time.Second
+		}
+		return 0
+	}
+	when, err := http.ParseTime(value)
+	if err != nil || !when.After(now) {
+		return 0
+	}
+	return when.Sub(now)
+}
 
 type Limiter struct {
 	path string

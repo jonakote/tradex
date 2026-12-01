@@ -102,7 +102,7 @@ func (c *Client) login() error {
 	if err != nil {
 		return fmt.Errorf("broker: login rate limiter: %w", err)
 	}
-	for attempt := 0; attempt < 3; attempt++ {
+	for attempt := 0; attempt < 4; attempt++ {
 		if err := limiter.Wait(); err != nil {
 			return fmt.Errorf("broker: login rate limiter: %w", err)
 		}
@@ -124,6 +124,9 @@ func (c *Client) login() error {
 			b, _ := io.ReadAll(resp.Body)
 			resp.Body.Close()
 			lastErr = fmt.Errorf("broker: login: status 429: %s", string(b))
+			if delay := sessionlimit.RetryAfter(resp.Header.Get("Retry-After"), time.Now()); delay > 0 {
+				time.Sleep(delay)
+			}
 			continue
 		}
 		if resp.StatusCode != 200 {

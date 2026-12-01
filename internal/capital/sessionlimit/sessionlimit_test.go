@@ -7,6 +7,20 @@ import (
 	"time"
 )
 
+func TestRetryAfterParsesSecondsAndHTTPDate(t *testing.T) {
+	now := time.Date(2026, 12, 1, 8, 0, 0, 0, time.UTC)
+	if got := RetryAfter("3", now); got != 3*time.Second {
+		t.Fatalf("RetryAfter seconds = %s, want 3s", got)
+	}
+	date := "Tue, 01 Dec 2026 08:00:05 GMT"
+	if got := RetryAfter(date, now); got != 5*time.Second {
+		t.Fatalf("RetryAfter date = %s, want 5s", got)
+	}
+	if got := RetryAfter("nonsense", now); got != 0 {
+		t.Fatalf("RetryAfter invalid = %s, want 0", got)
+	}
+}
+
 func TestForAPIKeySharesOneMachineWideLimiter(t *testing.T) {
 	a, err := ForAPIKey("key-a", "https://demo-a.example")
 	if err != nil {
