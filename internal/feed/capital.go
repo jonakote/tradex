@@ -16,6 +16,7 @@ import (
 	"sync"
 	"time"
 
+	"tradex/internal/capital/sessionlimit"
 	"tradex/internal/domain"
 	"tradex/internal/instrument"
 )
@@ -655,7 +656,14 @@ func (c *Capital) session(ctx context.Context, force bool) (string, string, erro
 	// re-logs in far more often (every poll, not just hourly) so it is
 	// likely the larger contributor.
 	var lastErr error
+	limiter, err := sessionlimit.ForAPIKey(c.config.APIKey, c.config.baseURL())
+	if err != nil {
+		return "", "", fmt.Errorf("feed: session rate limiter: %w", err)
+	}
 	for attempt := 0; attempt < 3; attempt++ {
+		if err := limiter.Wait(); err != nil {
+			return "", "", fmt.Errorf("feed: session rate limiter: %w", err)
+		}
 		if attempt > 0 {
 			backoff := time.Duration(500*(1<<attempt)) * time.Millisecond
 			jitter := time.Duration(rand.Int63n(int64(backoff) / 2))

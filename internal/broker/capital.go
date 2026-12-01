@@ -21,6 +21,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"tradex/internal/capital/sessionlimit"
 )
 
 // Config carries the same credentials as feed.CapitalConfig, duplicated
@@ -91,10 +93,19 @@ func (c *Client) login() error {
 	// (AccountSummary) on whichever process lost the race -- observed
 	// ~250 times across 42 distinct minutes in the execute logs. A
 	// short retry loop is cheap and self-heals the vast majority of
-	// collisions without needing a shared cross-process session (which
-	// would require IPC this project doesn't have).
+	// Short 429 retries plus a shared cross-process rate limiter
+	// serialize login requests from both the broker and feed clients;
+	// all execute processes use the same API key, so per-client mutexes
+	// alone do not prevent synchronized re-login collisions.
 	var lastErr error
+	limiter, err := sessionlimit.ForAPIKey(c.cfg.APIKey, c.cfg.BaseURL)
+	if err != nil {
+		return fmt.Errorf("broker: login rate limiter: %w", err)
+	}
 	for attempt := 0; attempt < 3; attempt++ {
+		if err := limiter.Wait(); err != nil {
+			return fmt.Errorf("broker: login rate limiter: %w", err)
+		}
 		if attempt > 0 {
 			backoff := time.Duration(500*(1<<attempt)) * time.Millisecond
 			jitter := time.Duration(rand.Int63n(int64(backoff) / 2))
@@ -199,8 +210,8 @@ func (c *Client) doOnce(method, path string, body any, out any) error {
 
 // Account is the current trading account's balance snapshot.
 type Account struct {
-	Balance   float64
-	Available float64
+	Balance    float64
+	Available  float64
 	ProfitLoss float64
 }
 
