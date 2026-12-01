@@ -2,6 +2,12 @@ package main
 
 import "testing"
 
+func TestAccountEquityIncludesFloatingPnL(t *testing.T) {
+	if got := accountEquity(1000, -125); got != 875 {
+		t.Fatalf("accountEquity(1000, -125) = %v, want 875", got)
+	}
+}
+
 func TestEntrySafetyBlockReason(t *testing.T) {
 	tests := []struct {
 		name                 string

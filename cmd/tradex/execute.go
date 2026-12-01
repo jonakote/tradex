@@ -105,6 +105,10 @@ type openTradesFile struct {
 // entrySafetyBlockReason fails closed when the broker cannot confirm current
 // positions or the hard daily-loss check, or when existing positions cannot
 // be counted against the account's exposure cap.
+func accountEquity(balance, floatingPnL float64) float64 {
+	return balance + floatingPnL
+}
+
 func entrySafetyBlockReason(positionsErr, hardCapErr error, hasOpenPositions, reconcileEquityKnown bool) string {
 	if positionsErr != nil {
 		return "broker_positions_unavailable"
@@ -355,8 +359,8 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 			// which would have blocked legitimate new entries against the
 			// 25% margin cap for no real reason).
 			reconcileBalance := 0.0
-			if acct, err := bro.AccountSummary(); err == nil && acct.Balance > 0 {
-				reconcileBalance = acct.Balance
+			if acct, err := bro.AccountSummary(); err == nil && accountEquity(acct.Balance, acct.ProfitLoss) > 0 {
+				reconcileBalance = accountEquity(acct.Balance, acct.ProfitLoss)
 				reconcileEquityKnown = true
 			} else if err != nil {
 				logExec(map[string]any{"event": "position_margin_check_unavailable", "error": err.Error()})
@@ -538,6 +542,11 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 		acct, err := bro.AccountSummary()
 		if err != nil {
 			fmt.Fprintf(stderr, "%s [execute] account summary: %v\n", time.Now().UTC().Format(time.RFC3339), err)
+			return
+		}
+		equity := accountEquity(acct.Balance, acct.ProfitLoss)
+		if equity <= 0 {
+			logExec(map[string]any{"event": "new_entries_blocked_safety", "reason": "nonpositive_account_equity", "balance": acct.Balance, "floating_pnl": acct.ProfitLoss})
 			return
 		}
 		committedMarginPct := 0.0
@@ -823,7 +832,7 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 			entryPrice := spec.Price(int64(setup.Entry))
 			stopDistPrice := entryPrice * execution.ProtectiveStopBps(stats.AvgLossBps, stats.StopMultiplier) / 10000
 			minDeal := instrument.MinDealSize(symbol)
-			size := execution.SizeToStop(acct.Balance, riskPct, stopDistPrice, minDeal)
+			size := execution.SizeToStop(equity, riskPct, stopDistPrice, minDeal)
 			if size <= 0 {
 				continue
 			}
@@ -847,13 +856,13 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 			// ever converting to a trade -- caught 2026-11-13 when four
 			// straight hours of US100 entry_blocked log lines turned out
 			// to be a real sizing bug, not low signal frequency.
-			thisMarginPct := size * entryPrice * marginFactor / 100 / acct.Balance * 100
+			thisMarginPct := size * entryPrice * marginFactor / 100 / equity * 100
 			if thisMarginPct > 50 {
 				logExec(map[string]any{"event": "entry_blocked", "symbol": symbol, "reason": "margin backstop: computed size too large relative to equity", "margin_pct": thisMarginPct})
 				continue
 			}
 
-			ok, reason := risk.ApproveEntry(acct.Balance, acct.ProfitLoss, len(trades.Trades), committedMarginPct, thisMarginPct)
+			ok, reason := risk.ApproveEntry(equity, acct.ProfitLoss, len(trades.Trades), committedMarginPct, thisMarginPct)
 			if !ok {
 				logExec(map[string]any{"event": "entry_blocked", "symbol": symbol, "reason": reason})
 				continue
