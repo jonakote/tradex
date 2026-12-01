@@ -102,6 +102,22 @@ type openTradesFile struct {
 	Trades map[string]openTrade `json:"trades"` // keyed by symbol
 }
 
+// entrySafetyBlockReason fails closed when the broker cannot confirm current
+// positions or the hard daily-loss check, or when existing positions cannot
+// be counted against the account's exposure cap.
+func entrySafetyBlockReason(positionsErr, hardCapErr error, hasOpenPositions, reconcileEquityKnown bool) string {
+	if positionsErr != nil {
+		return "broker_positions_unavailable"
+	}
+	if hardCapErr != nil {
+		return "hard_daily_loss_check_unavailable"
+	}
+	if hasOpenPositions && !reconcileEquityKnown {
+		return "open_position_margin_unknown"
+	}
+	return ""
+}
+
 func loadOpenTrades(path string) openTradesFile {
 	data, err := os.ReadFile(path)
 	if err != nil {
@@ -318,7 +334,10 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 		// about (e.g. a crash between PlaceOrder succeeding and
 		// saveOpenTrades running), ADOPT it into local state rather than
 		// risk placing a second, duplicate order for the same symbol.
-		if positions, err := bro.OpenPositions(); err == nil {
+		positions, positionsErr := bro.OpenPositions()
+		hasBrokerPositions := len(positions) > 0
+		reconcileEquityKnown := false
+		if positionsErr == nil {
 			byEpic := map[string]broker.Position{}
 			for _, p := range positions {
 				byEpic[p.Epic] = p
@@ -336,8 +355,13 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 			// which would have blocked legitimate new entries against the
 			// 25% margin cap for no real reason).
 			reconcileBalance := 0.0
-			if acct, err := bro.AccountSummary(); err == nil {
+			if acct, err := bro.AccountSummary(); err == nil && acct.Balance > 0 {
 				reconcileBalance = acct.Balance
+				reconcileEquityKnown = true
+			} else if err != nil {
+				logExec(map[string]any{"event": "position_margin_check_unavailable", "error": err.Error()})
+			} else {
+				logExec(map[string]any{"event": "position_margin_check_unavailable", "error": "nonpositive account balance"})
 			}
 			for symbol := range marginFactorPct {
 				if _, tracked := trades.Trades[symbol]; tracked {
@@ -424,6 +448,8 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 				delete(trades.Trades, symbol)
 			}
 			saveOpenTrades(openTradesPath, trades)
+		} else {
+			logExec(map[string]any{"event": "broker_positions_check_failed", "error": positionsErr.Error()})
 		}
 
 		// Daily hard-loss flatten check, before anything else. This is
@@ -501,6 +527,11 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 			}
 		}
 		saveOpenTrades(openTradesPath, trades)
+
+		if reason := entrySafetyBlockReason(positionsErr, acctErr, hasBrokerPositions, reconcileEquityKnown); reason != "" {
+			logExec(map[string]any{"event": "new_entries_blocked_safety", "reason": reason})
+			return
+		}
 
 		// Look for new entries, only on tradeable (measured) symbols with
 		// no position already open.
