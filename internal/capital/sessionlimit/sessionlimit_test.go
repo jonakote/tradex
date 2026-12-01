@@ -7,6 +7,20 @@ import (
 	"time"
 )
 
+func TestForAPIKeySharesOneMachineWideLimiter(t *testing.T) {
+	a, err := ForAPIKey("key-a", "https://demo-a.example")
+	if err != nil {
+		t.Fatal(err)
+	}
+	b, err := ForAPIKey("key-b", "https://demo-b.example")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if a.path != b.path {
+		t.Fatalf("limiter paths differ: %q vs %q", a.path, b.path)
+	}
+}
+
 func TestLimiterSerializesConcurrentCallers(t *testing.T) {
 	limiter := New(t.TempDir()+"/session.lock", 40*time.Millisecond)
 	const callers = 4

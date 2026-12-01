@@ -3,14 +3,11 @@
 package sessionlimit
 
 import (
-	"crypto/sha256"
-	"encoding/hex"
 	"fmt"
 	"io"
 	"os"
 	"path/filepath"
 	"strconv"
-	"strings"
 	"syscall"
 	"time"
 )
@@ -26,15 +23,16 @@ func New(path string, minimumInterval time.Duration) *Limiter {
 	return &Limiter{path: path, min: minimumInterval}
 }
 
-// ForAPIKey returns the shared limiter used by all local processes that use
-// the same API key and base URL. Only a SHA-256 digest is present in the path.
-func ForAPIKey(apiKey, baseURL string) (*Limiter, error) {
+// ForAPIKey returns one machine-wide limiter for Capital.com session calls.
+// A single local queue is intentionally more conservative than the server's
+// per-key limit, and also covers feed/broker clients with slightly different
+// endpoint configuration.
+func ForAPIKey(_, _ string) (*Limiter, error) {
 	cacheDir, err := os.UserCacheDir()
 	if err != nil {
 		return nil, fmt.Errorf("session limit: cache directory: %w", err)
 	}
-	digest := sha256.Sum256([]byte(apiKey + "\x00" + strings.TrimRight(baseURL, "/")))
-	path := filepath.Join(cacheDir, "tradex", "capital-session-"+hex.EncodeToString(digest[:12])+".lock")
+	path := filepath.Join(cacheDir, "tradex", "capital-session-rate.lock")
 	return New(path, MinimumSessionInterval), nil
 }
 
