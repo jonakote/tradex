@@ -899,3 +899,326 @@
 {"at":"2026-12-01T01:13:13Z","deal_id":"00000000-7799-655d-049e-1b1a0055311e","entry":96.06,"event":"close","exit":95.93,"pnl":-0.23399999999999183,"reason":"strategy_exit","side":"buy","size":1.8,"strategy":"IBS","symbol":"KO"}
 {"at":"2026-12-01T01:13:25Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
 {"at":"2026-12-01T01:42:59Z","deal_id":"00000000-7799-637d-049e-1b1a0055311e","entry":27080,"event":"close","exit":27042,"pnl":0.266,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T02:12:20Z","corrected_stop":28383.3,"deal_id":"00000000-7799-e54a-049e-1b1a0055311e","event":"stop_amended","fill_price":27112,"original_stop":28410.3,"symbol":"US100"}
+{"at":"2026-12-01T02:12:21Z","deal_id":"00000000-7799-e54a-049e-1b1a0055311e","entry":27112,"event":"entry","margin_pct":1.0127772327902413,"risk_pct":1,"side":"sell","size":0.007,"stop":28383.3,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T02:12:57Z","deal_id":"00000000-7799-e5e2-049e-1b1a0055311e","entry":95.87,"event":"entry","margin_pct":3.6799948819653263,"risk_pct":1,"side":"buy","size":1.8,"stop":90.76,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T02:13:12Z","deal_id":"00000000-7799-e54a-049e-1b1a0055311e","entry":27112,"event":"close","exit":27056.8,"pnl":0.38640000000000513,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T02:13:26Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T03:12:21Z","corrected_stop":28523.8,"deal_id":"00000000-779a-5d81-049e-1b1a0055311e","event":"stop_amended","fill_price":27246.2,"original_stop":28410.3,"symbol":"US100"}
+{"at":"2026-12-01T03:12:21Z","deal_id":"00000000-779a-5d81-049e-1b1a0055311e","entry":27246.2,"event":"entry","margin_pct":1.014161399162894,"risk_pct":1,"side":"sell","size":0.007,"stop":28523.8,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T03:13:26Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T03:28:00Z","deal_id":"00000000-7799-e5e2-049e-1b1a0055311e","entry":95.87,"event":"close","exit":95.34,"pnl":-0.9540000000000021,"reason":"strategy_exit","side":"buy","size":1.8,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T03:28:02Z","deal_id":"00000000-779a-5d81-049e-1b1a0055311e","entry":27246.2,"event":"close","exit":27239.2,"pnl":0.049,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T04:12:20Z","corrected_stop":28407.4,"deal_id":"00000000-779a-db04-049e-1b1a0055311e","event":"stop_amended","fill_price":27135,"original_stop":28410.3,"symbol":"US100"}
+{"at":"2026-12-01T04:12:21Z","deal_id":"00000000-779a-db04-049e-1b1a0055311e","entry":27135,"event":"entry","margin_pct":1.013263422908288,"risk_pct":1,"side":"sell","size":0.007,"stop":28407.4,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T04:12:57Z","corrected_stop":90.66,"deal_id":"00000000-779a-db96-049e-1b1a0055311e","event":"stop_amended","fill_price":95.76,"original_stop":90.76,"symbol":"KO"}
+{"at":"2026-12-01T04:12:58Z","deal_id":"00000000-779a-db96-049e-1b1a0055311e","entry":95.76,"event":"entry","margin_pct":3.681800725410711,"risk_pct":1,"side":"buy","size":1.8,"stop":90.66,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T04:13:25Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T04:27:59Z","deal_id":"00000000-779a-db04-049e-1b1a0055311e","entry":27135,"event":"close","exit":27130.7,"pnl":0.03009999999999491,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T05:12:21Z","corrected_stop":28361,"deal_id":"00000000-779b-3857-049e-1b1a0055311e","event":"stop_amended","fill_price":27090.7,"original_stop":28410.3,"symbol":"US100"}
+{"at":"2026-12-01T05:12:21Z","deal_id":"00000000-779b-3857-049e-1b1a0055311e","entry":27090.7,"event":"entry","margin_pct":1.0133715285557299,"risk_pct":1,"side":"sell","size":0.007,"stop":28361,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T05:13:06Z","deal_id":"00000000-779b-3857-049e-1b1a0055311e","entry":27090.7,"event":"close","exit":27125,"pnl":-0.2400999999999949,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T05:13:26Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T05:27:59Z","deal_id":"00000000-779a-db96-049e-1b1a0055311e","entry":95.76,"event":"close","exit":95.34,"pnl":-0.7560000000000031,"reason":"strategy_exit","side":"buy","size":1.8,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T06:12:20Z","corrected_stop":28316.5,"deal_id":"00000000-779b-9a28-049e-1b1a0055311e","event":"stop_amended","fill_price":27048.2,"original_stop":28410.3,"symbol":"US100"}
+{"at":"2026-12-01T06:12:21Z","deal_id":"00000000-779b-9a28-049e-1b1a0055311e","entry":27048.2,"event":"entry","margin_pct":1.0137392603660813,"risk_pct":1,"side":"sell","size":0.007,"stop":28316.5,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T06:12:57Z","corrected_stop":90.68,"deal_id":"00000000-779b-9a9d-049e-1b1a0055311e","event":"stop_amended","fill_price":95.78,"original_stop":90.76,"symbol":"KO"}
+{"at":"2026-12-01T06:12:58Z","deal_id":"00000000-779b-9a9d-049e-1b1a0055311e","entry":95.78,"event":"entry","margin_pct":3.6838049290738515,"risk_pct":1,"side":"buy","size":1.8,"stop":90.68,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T06:13:08Z","deal_id":"00000000-779b-9a28-049e-1b1a0055311e","entry":27048.2,"event":"close","exit":27084.2,"pnl":-0.252,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T06:13:25Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T06:42:59Z","deal_id":"00000000-779b-9a9d-049e-1b1a0055311e","entry":95.78,"event":"close","exit":95.61,"pnl":-0.3060000000000031,"reason":"strategy_exit","side":"buy","size":1.8,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T07:12:20Z","corrected_stop":28322.5,"deal_id":"00000000-779c-0113-049e-1b1a0055311e","event":"stop_amended","fill_price":27053.9,"original_stop":28410.3,"symbol":"US100"}
+{"at":"2026-12-01T07:12:23Z","deal_id":"00000000-779c-0113-049e-1b1a0055311e","entry":27053.9,"event":"entry","margin_pct":1.0136635290602123,"risk_pct":1,"side":"sell","size":0.007,"stop":28322.5,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T07:12:57Z","corrected_stop":90.79,"deal_id":"00000000-779c-01bf-049e-1b1a0055311e","event":"stop_amended","fill_price":95.9,"original_stop":90.76,"symbol":"KO"}
+{"at":"2026-12-01T07:12:58Z","deal_id":"00000000-779c-01bf-049e-1b1a0055311e","entry":95.9,"event":"entry","margin_pct":3.683333155462589,"risk_pct":1,"side":"buy","size":1.8,"stop":90.79,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T07:13:25Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T07:27:58Z","deal_id":"00000000-779c-01bf-049e-1b1a0055311e","entry":95.9,"event":"close","exit":95.65,"pnl":-0.45,"reason":"strategy_exit","side":"buy","size":1.8,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T07:28:00Z","deal_id":"00000000-779c-0113-049e-1b1a0055311e","entry":27053.9,"event":"close","exit":27049,"pnl":0.03430000000001019,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T07:47:46Z","corrected_stop":28350.8,"deal_id":"00000000-779c-3e7f-049e-1b1a0055311e","event":"stop_amended","fill_price":27080.9,"original_stop":28410.3,"symbol":"US100"}
+{"at":"2026-12-01T07:47:47Z","deal_id":"00000000-779c-3e7f-049e-1b1a0055311e","entry":27080.9,"event":"entry","margin_pct":1.0133499055808644,"risk_pct":1,"side":"sell","size":0.007,"stop":28350.8,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T07:48:06Z","corrected_stop":90.83,"deal_id":"00000000-779c-3f0d-049e-1b1a0055311e","event":"stop_amended","fill_price":95.94,"original_stop":90.76,"symbol":"KO"}
+{"at":"2026-12-01T07:48:06Z","deal_id":"00000000-779c-3f0d-049e-1b1a0055311e","entry":95.94,"event":"entry","margin_pct":3.682154249927986,"risk_pct":1,"side":"buy","size":1.8,"stop":90.83,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T07:48:11Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T07:48:15Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T07:48:29Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T07:48:41Z","deal_id":"00000000-779c-3f0d-049e-1b1a0055311e","entry":95.94,"event":"close","exit":95.68,"pnl":-0.46799999999998365,"reason":"strategy_exit","side":"buy","size":1.8,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T07:50:18Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T07:50:22Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T07:50:30Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T07:50:34Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T07:50:38Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T07:50:47Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T07:50:51Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T07:50:55Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T07:51:04Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T07:51:08Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T07:51:12Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T07:51:21Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T07:51:25Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T07:51:30Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T07:51:37Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T07:51:41Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T07:51:45Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T07:51:53Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T07:51:57Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T07:52:01Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T07:52:10Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T07:52:14Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T07:52:18Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T07:52:25Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T07:52:30Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T07:52:35Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T07:52:43Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T07:52:48Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T07:52:52Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T07:53:01Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T07:55:31Z","corrected_stop":90.8,"deal_id":"00000000-779c-4b17-049e-1b1a0055311e","event":"stop_amended","fill_price":95.91,"original_stop":90.76,"symbol":"KO"}
+{"at":"2026-12-01T07:55:31Z","deal_id":"00000000-779c-4b17-049e-1b1a0055311e","entry":95.91,"event":"entry","margin_pct":3.683175924443733,"risk_pct":1,"side":"buy","size":1.8,"stop":90.8,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T07:55:47Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T07:55:53Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T07:56:08Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T07:56:13Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T07:56:19Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T07:56:34Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T07:56:39Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T07:56:44Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T07:56:59Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T07:57:04Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T07:57:09Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T07:57:25Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T08:01:23Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T08:01:28Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T08:01:42Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T08:01:47Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T08:01:52Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T08:02:08Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T08:02:14Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T08:02:19Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T08:02:35Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T08:02:39Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T08:02:44Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T08:02:59Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T08:16:46Z","deal_id":"00000000-779c-3e7f-049e-1b1a0055311e","entry":27080.9,"event":"close","exit":27098.5,"pnl":-0.12319999999998982,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T08:46:46Z","deal_id":"00000000-7799-2ad9-049e-1b1a0055311e","entry":2.00583,"event":"close","exit":2.00674,"pnl":0.5460000000001131,"reason":"strategy_exit","side":"buy","size":600,"strategy":"STOCHASTIC","symbol":"EURNZD"}
+{"at":"2026-12-01T08:50:21Z","corrected_stop":28377.5,"deal_id":"00000000-77ed-0a17-049e-1b1a0055311e","event":"stop_amended","fill_price":27106.4,"original_stop":28410.3,"symbol":"US100"}
+{"at":"2026-12-01T08:50:21Z","deal_id":"00000000-77ed-0a17-049e-1b1a0055311e","entry":27106.4,"event":"entry","margin_pct":1.0154516394581823,"risk_pct":1,"side":"sell","size":0.007,"stop":28377.5,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T08:51:13Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T08:51:25Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T08:51:49Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T08:52:01Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T08:52:12Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T08:52:36Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T08:52:49Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T08:53:00Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T08:53:23Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T09:52:01Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T09:52:14Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T09:52:37Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T09:52:49Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T09:53:02Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T09:53:24Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T09:53:33Z","deal_id":"00000000-77ed-0a17-049e-1b1a0055311e","entry":27106.4,"event":"close","exit":27130.2,"pnl":-0.16659999999999492,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T10:36:53Z","deal_id":"00000000-779c-4b17-049e-1b1a0055311e","entry":95.91,"event":"close","exit":94.83,"pnl":-1.943999999999997,"reason":"strategy_exit","side":"buy","size":1.8,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T10:50:26Z","corrected_stop":28514.7,"deal_id":"00000000-77ee-1d9b-049e-1b1a0055311e","event":"stop_amended","fill_price":27237.5,"original_stop":28410.3,"symbol":"US100"}
+{"at":"2026-12-01T10:50:26Z","deal_id":"00000000-77ee-1d9b-049e-1b1a0055311e","entry":27237.5,"event":"entry","margin_pct":1.0159186685776627,"risk_pct":1,"side":"sell","size":0.007,"stop":28514.7,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T10:50:54Z","corrected_stop":89.96,"deal_id":"00000000-77ee-1e3f-049e-1b1a0055311e","event":"stop_amended","fill_price":95.02,"original_stop":90.76,"symbol":"KO"}
+{"at":"2026-12-01T10:50:55Z","deal_id":"00000000-77ee-1e3f-049e-1b1a0055311e","entry":95.02,"event":"entry","margin_pct":3.69164616536528,"risk_pct":1,"side":"buy","size":1.8,"stop":89.96,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T10:52:00Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T10:52:11Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T10:52:35Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T10:52:48Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T10:53:01Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T10:53:24Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T11:06:55Z","deal_id":"00000000-77ee-1e3f-049e-1b1a0055311e","entry":95.02,"event":"close","exit":94.76,"pnl":-0.46799999999998365,"reason":"strategy_exit","side":"buy","size":1.8,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T11:50:54Z","corrected_stop":89.96,"deal_id":"00000000-77ee-b362-049e-1b1a0055311e","event":"stop_amended","fill_price":95.02,"original_stop":90.76,"symbol":"KO"}
+{"at":"2026-12-01T11:50:54Z","deal_id":"00000000-77ee-b362-049e-1b1a0055311e","entry":95.02,"event":"entry","margin_pct":3.6997191432798067,"risk_pct":1,"side":"buy","size":1.8,"stop":89.96,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T11:52:01Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T11:52:13Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T11:52:39Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T11:52:52Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T11:53:03Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T11:53:29Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T12:06:53Z","deal_id":"00000000-77ee-b362-049e-1b1a0055311e","entry":95.02,"event":"close","exit":94.7,"pnl":-0.5759999999999877,"reason":"strategy_exit","side":"buy","size":1.8,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T12:06:54Z","deal_id":"00000000-77ee-1d9b-049e-1b1a0055311e","entry":27237.5,"event":"close","exit":27320.8,"pnl":-0.583099999999995,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T12:50:26Z","corrected_stop":28568,"deal_id":"00000000-77ef-37ba-049e-1b1a0055311e","event":"stop_amended","fill_price":27288.4,"original_stop":28410.3,"symbol":"US100"}
+{"at":"2026-12-01T12:50:26Z","deal_id":"00000000-77ef-37ba-049e-1b1a0055311e","entry":27288.4,"event":"entry","margin_pct":1.0177692769276927,"risk_pct":1,"side":"sell","size":0.007,"stop":28568,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T12:50:55Z","corrected_stop":89.96,"deal_id":"00000000-77ef-3866-049e-1b1a0055311e","event":"stop_amended","fill_price":95.02,"original_stop":90.76,"symbol":"KO"}
+{"at":"2026-12-01T12:50:55Z","deal_id":"00000000-77ef-3866-049e-1b1a0055311e","entry":95.02,"event":"entry","margin_pct":3.698133424769089,"risk_pct":1,"side":"buy","size":1.8,"stop":89.96,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T12:52:01Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T12:52:12Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T12:52:36Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T12:52:48Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T12:53:01Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T12:53:24Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T12:53:34Z","deal_id":"00000000-77ef-3866-049e-1b1a0055311e","entry":95.02,"event":"close","exit":94.65,"pnl":-0.6659999999999826,"reason":"strategy_exit","side":"buy","size":1.8,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T12:53:35Z","deal_id":"00000000-77ef-37ba-049e-1b1a0055311e","entry":27288.4,"event":"close","exit":27288,"pnl":0.0028000000000101863,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T13:50:26Z","corrected_stop":28493.7,"deal_id":"00000000-77ef-d586-049e-1b1a0055311e","event":"stop_amended","fill_price":27217.4,"original_stop":28410.3,"symbol":"US100"}
+{"at":"2026-12-01T13:50:26Z","deal_id":"00000000-77ef-d586-049e-1b1a0055311e","entry":27217.4,"event":"entry","margin_pct":1.0183912852348633,"risk_pct":1,"side":"sell","size":0.007,"stop":28493.7,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T13:50:54Z","corrected_stop":90.14,"deal_id":"00000000-77ef-d68e-049e-1b1a0055311e","event":"stop_amended","fill_price":95.21,"original_stop":90.76,"symbol":"KO"}
+{"at":"2026-12-01T13:50:54Z","deal_id":"00000000-77ef-d68e-049e-1b1a0055311e","entry":95.21,"event":"entry","margin_pct":3.7003141383709837,"risk_pct":1,"side":"buy","size":1.8,"stop":90.14,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T13:52:01Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T13:52:14Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T13:52:36Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T13:52:49Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T13:53:01Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T13:53:24Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T13:53:33Z","deal_id":"00000000-77ef-d68e-049e-1b1a0055311e","entry":95.21,"event":"close","exit":94.93,"pnl":-0.5039999999999765,"reason":"strategy_exit","side":"buy","size":1.8,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T13:53:34Z","deal_id":"00000000-77ef-d586-049e-1b1a0055311e","entry":27217.4,"event":"close","exit":27167.4,"pnl":0.35000000000000003,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T14:50:59Z","corrected_stop":28574.6,"deal_id":"00000000-77f0-9b7f-049e-1b1a0055311e","event":"stop_amended","fill_price":27294.7,"original_stop":28410.3,"symbol":"US100"}
+{"at":"2026-12-01T14:51:00Z","deal_id":"00000000-77f0-9b7f-049e-1b1a0055311e","entry":27294.7,"event":"entry","margin_pct":1.0189921898468008,"risk_pct":1,"side":"sell","size":0.007,"stop":28574.6,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T14:51:26Z","corrected_stop":90.14,"deal_id":"00000000-77f0-9cef-049e-1b1a0055311e","event":"stop_amended","fill_price":95.21,"original_stop":90.76,"symbol":"KO"}
+{"at":"2026-12-01T14:51:26Z","deal_id":"00000000-77f0-9cef-049e-1b1a0055311e","entry":95.21,"event":"entry","margin_pct":3.702735757965884,"risk_pct":1,"side":"buy","size":1.8,"stop":90.14,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T14:52:03Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T14:52:15Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T14:52:38Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T14:52:50Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T14:53:03Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T14:53:27Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T14:53:32Z","deal_id":"00000000-77f0-9cef-049e-1b1a0055311e","entry":95.21,"event":"close","exit":95.2,"pnl":-0.01799999999998363,"reason":"strategy_exit","side":"buy","size":1.8,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T15:21:53Z","deal_id":"00000000-77f0-9b7f-049e-1b1a0055311e","entry":27294.7,"event":"close","exit":27136.8,"pnl":1.1053000000000102,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T15:50:26Z","corrected_stop":28617.3,"deal_id":"00000000-77f1-7dc4-049e-1b1a0055311e","event":"stop_amended","fill_price":27335.5,"original_stop":28410.3,"symbol":"US100"}
+{"at":"2026-12-01T15:50:26Z","deal_id":"00000000-77f1-7dc4-049e-1b1a0055311e","entry":27335.5,"event":"entry","margin_pct":1.0184131238942797,"risk_pct":1,"side":"sell","size":0.007,"stop":28617.3,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T15:50:57Z","corrected_stop":89.79,"deal_id":"00000000-77f1-7e99-049e-1b1a0055311e","event":"stop_amended","fill_price":94.84,"original_stop":90.76,"symbol":"KO"}
+{"at":"2026-12-01T15:50:57Z","deal_id":"00000000-77f1-7e99-049e-1b1a0055311e","entry":94.84,"event":"entry","margin_pct":3.700472836051337,"risk_pct":1,"side":"buy","size":1.8,"stop":89.79,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T15:52:01Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T15:52:14Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T15:52:38Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T15:52:51Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T15:53:01Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T15:53:27Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T15:53:33Z","deal_id":"00000000-77f1-7e99-049e-1b1a0055311e","entry":94.84,"event":"close","exit":94.43,"pnl":-0.7379999999999939,"reason":"strategy_exit","side":"buy","size":1.8,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T16:36:53Z","corrected_stop":1.08316,"deal_id":"00000000-77f2-120a-049e-1b1a0055311e","event":"stop_amended","fill_price":1.08627,"original_stop":1.08318,"symbol":"EURUSD"}
+{"at":"2026-12-01T16:36:54Z","deal_id":"00000000-77f2-120a-049e-1b1a0055311e","entry":1.08627,"event":"entry","margin_pct":11.272639939940742,"risk_pct":1,"side":"buy","size":2900,"stop":1.08316,"strategy":"RSI2","symbol":"EURUSD"}
+{"at":"2026-12-01T16:51:00Z","corrected_stop":89.67,"deal_id":"00000000-77f2-4691-049e-1b1a0055311e","event":"stop_amended","fill_price":94.71,"original_stop":90.76,"symbol":"KO"}
+{"at":"2026-12-01T16:51:02Z","deal_id":"00000000-77f2-4691-049e-1b1a0055311e","entry":94.71,"event":"entry","margin_pct":3.7073097373650574,"risk_pct":1,"side":"buy","size":1.8,"stop":89.67,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T16:52:00Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T16:52:12Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T16:52:47Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T16:52:58Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T16:53:10Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T16:53:36Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T16:53:39Z","deal_id":"00000000-77f1-7dc4-049e-1b1a0055311e","entry":27335.5,"event":"close","exit":27387.7,"pnl":-0.3654000000000051,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T17:15:55Z","corrected_stop":28658.6,"deal_id":"00000000-77f2-8d3f-049e-1b1a0055311e","event":"stop_amended","fill_price":27374.9,"original_stop":28410.3,"symbol":"US100"}
+{"at":"2026-12-01T17:15:56Z","deal_id":"00000000-77f2-8d3f-049e-1b1a0055311e","entry":27374.9,"event":"entry","margin_pct":1.0226566032860311,"risk_pct":1,"side":"sell","size":0.007,"stop":28658.6,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T17:16:50Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T17:17:03Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T17:17:40Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T17:17:52Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T17:18:05Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T17:18:33Z","deal_id":"00000000-77f2-8d3f-049e-1b1a0055311e","entry":27374.9,"event":"close","exit":27376.3,"pnl":-0.00979999999998472,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T17:18:33Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T17:32:44Z","deal_id":"00000000-77f2-120a-049e-1b1a0055311e","entry":1.08627,"event":"close","exit":1.08629,"pnl":0.05799999999973604,"reason":"strategy_exit","side":"buy","size":2900,"strategy":"RSI2","symbol":"EURUSD"}
+{"at":"2026-12-01T17:32:45Z","deal_id":"00000000-77f2-4691-049e-1b1a0055311e","entry":94.71,"event":"close","exit":94.43,"pnl":-0.5039999999999765,"reason":"strategy_exit","side":"buy","size":1.8,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T18:16:00Z","corrected_stop":28720.4,"deal_id":"00000000-77f3-21ca-049e-1b1a0055311e","event":"stop_amended","fill_price":27434,"original_stop":28410.3,"symbol":"US100"}
+{"at":"2026-12-01T18:16:01Z","deal_id":"00000000-77f3-21ca-049e-1b1a0055311e","entry":27434,"event":"entry","margin_pct":1.0212930904711726,"risk_pct":1,"side":"sell","size":0.007,"stop":28720.4,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T18:16:35Z","corrected_stop":89.24,"deal_id":"00000000-77f3-2382-049e-1b1a0055311e","event":"stop_amended","fill_price":94.26,"original_stop":90.76,"symbol":"KO"}
+{"at":"2026-12-01T18:16:35Z","deal_id":"00000000-77f3-2382-049e-1b1a0055311e","entry":94.26,"event":"entry","margin_pct":3.7112563981246507,"risk_pct":1,"side":"buy","size":1.8,"stop":89.24,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T18:17:53Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T18:18:03Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T18:18:27Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T18:32:44Z","deal_id":"00000000-77f3-21ca-049e-1b1a0055311e","entry":27434,"event":"close","exit":27430.6,"pnl":0.023800000000010188,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T18:47:44Z","deal_id":"00000000-77f3-2382-049e-1b1a0055311e","entry":94.26,"event":"close","exit":94.06,"pnl":-0.36000000000000515,"reason":"strategy_exit","side":"buy","size":1.8,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T19:16:00Z","corrected_stop":28760.4,"deal_id":"00000000-77f3-9b98-049e-1b1a0055311e","event":"stop_amended","fill_price":27472.2,"original_stop":28410.3,"symbol":"US100"}
+{"at":"2026-12-01T19:16:01Z","deal_id":"00000000-77f3-9b98-049e-1b1a0055311e","entry":27472.2,"event":"entry","margin_pct":1.0218204703401683,"risk_pct":1,"side":"sell","size":0.007,"stop":28760.4,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T19:16:36Z","corrected_stop":89.25,"deal_id":"00000000-77f3-9cfd-049e-1b1a0055311e","event":"stop_amended","fill_price":94.27,"original_stop":90.76,"symbol":"KO"}
+{"at":"2026-12-01T19:16:36Z","deal_id":"00000000-77f3-9cfd-049e-1b1a0055311e","entry":94.27,"event":"entry","margin_pct":3.7131729569221505,"risk_pct":1,"side":"buy","size":1.8,"stop":89.25,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T19:17:52Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T19:18:04Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T19:18:26Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T19:18:36Z","deal_id":"00000000-77f3-9cfd-049e-1b1a0055311e","entry":94.27,"event":"close","exit":94.06,"pnl":-0.37799999999998873,"reason":"strategy_exit","side":"buy","size":1.8,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T19:18:37Z","deal_id":"00000000-77f3-9b98-049e-1b1a0055311e","entry":27472.2,"event":"close","exit":27474.8,"pnl":-0.018199999999989815,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T19:32:44Z","corrected_stop":1.08289,"deal_id":"00000000-77f3-bac7-049e-1b1a0055311e","event":"stop_amended","fill_price":1.086,"original_stop":1.08261,"symbol":"EURUSD"}
+{"at":"2026-12-01T19:32:44Z","deal_id":"00000000-77f3-bac7-049e-1b1a0055311e","entry":1.086,"event":"entry","margin_pct":11.296557077296653,"risk_pct":1,"side":"buy","size":2900,"stop":1.08289,"strategy":"RSI2","symbol":"EURUSD"}
+{"at":"2026-12-01T20:16:01Z","corrected_stop":28799.5,"deal_id":"00000000-77f4-048a-049e-1b1a0055311e","event":"stop_amended","fill_price":27509.5,"original_stop":28410.3,"symbol":"US100"}
+{"at":"2026-12-01T20:16:01Z","deal_id":"00000000-77f4-048a-049e-1b1a0055311e","entry":27509.5,"event":"entry","margin_pct":1.019593804008287,"risk_pct":1,"side":"sell","size":0.007,"stop":28799.5,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T20:16:36Z","corrected_stop":89.17,"deal_id":"00000000-77f4-0576-049e-1b1a0055311e","event":"stop_amended","fill_price":94.19,"original_stop":90.76,"symbol":"KO"}
+{"at":"2026-12-01T20:16:36Z","deal_id":"00000000-77f4-0576-049e-1b1a0055311e","entry":94.19,"event":"entry","margin_pct":3.7053992248478154,"risk_pct":1,"side":"buy","size":1.8,"stop":89.17,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T20:17:52Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T20:18:04Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T20:18:33Z","deal_id":"00000000-77f4-048a-049e-1b1a0055311e","entry":27509.5,"event":"close","exit":27520,"pnl":-0.0735,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T20:18:33Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T20:18:38Z","deal_id":"00000000-77f4-0576-049e-1b1a0055311e","entry":94.19,"event":"close","exit":93.93,"pnl":-0.46799999999998365,"reason":"strategy_exit","side":"buy","size":1.8,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T20:33:31Z","error":"Get \"https://demo-api-capital.backend-capital.com/api/v1/positions\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T20:33:46Z","error":"Get \"https://demo-api-capital.backend-capital.com/api/v1/accounts\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T20:34:16Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T20:36:34Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T20:37:40Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T20:38:48Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T20:39:58Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T20:40:28Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T20:48:49Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T20:49:57Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T20:50:27Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T21:03:37Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"EURGBP"}
+{"at":"2026-12-01T21:16:01Z","corrected_stop":28781.3,"deal_id":"00000000-77f4-8202-049e-1b1a0055311e","event":"stop_amended","fill_price":27492.1,"original_stop":28410.3,"symbol":"US100"}
+{"at":"2026-12-01T21:16:01Z","deal_id":"00000000-77f4-8202-049e-1b1a0055311e","entry":27492.1,"event":"entry","margin_pct":1.0260259470904043,"risk_pct":1,"side":"sell","size":0.007,"stop":28781.3,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T21:16:37Z","corrected_stop":89.29,"deal_id":"00000000-77f4-826f-049e-1b1a0055311e","event":"stop_amended","fill_price":94.31,"original_stop":90.76,"symbol":"KO"}
+{"at":"2026-12-01T21:16:37Z","deal_id":"00000000-77f4-826f-049e-1b1a0055311e","entry":94.31,"event":"entry","margin_pct":3.728133945449636,"risk_pct":1,"side":"buy","size":1.8,"stop":89.29,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T21:17:52Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T21:18:03Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T21:18:33Z","deal_id":"00000000-77f4-8202-049e-1b1a0055311e","entry":27492.1,"event":"close","exit":27496.3,"pnl":-0.029400000000005092,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T21:18:33Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T21:18:38Z","deal_id":"00000000-77f4-826f-049e-1b1a0055311e","entry":94.31,"event":"close","exit":93.98,"pnl":-0.593999999999997,"reason":"strategy_exit","side":"buy","size":1.8,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T21:18:39Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"EURGBP"}
+{"at":"2026-12-01T21:33:42Z","corrected_stop":1.54536,"deal_id":"00000000-77f4-9380-049e-1b1a0055311e","event":"stop_amended","fill_price":1.55,"original_stop":1.54507,"symbol":"EURCAD"}
+{"at":"2026-12-01T21:33:43Z","deal_id":"00000000-77f4-9380-049e-1b1a0055311e","entry":1.55,"event":"entry","margin_pct":10.602602374977856,"risk_pct":1,"side":"buy","size":1900,"stop":1.54536,"strategy":"STOCHASTIC","symbol":"EURCAD"}
+{"at":"2026-12-01T21:33:45Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"GBPCAD"}
+{"at":"2026-12-01T21:47:44Z","deal_id":"00000000-77f3-bac7-049e-1b1a0055311e","entry":1.086,"event":"close","exit":1.08573,"pnl":-0.7829999999999782,"reason":"strategy_exit","side":"buy","size":2900,"strategy":"RSI2","symbol":"EURUSD"}
+{"at":"2026-12-01T21:48:37Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"USDCAD"}
+{"at":"2026-12-01T22:03:37Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"EURGBP"}
+{"at":"2026-12-01T22:03:37Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"USDCAD"}
+{"at":"2026-12-01T22:16:01Z","corrected_stop":28770.3,"deal_id":"00000000-77f5-b553-049e-1b1a0055311e","event":"stop_amended","fill_price":27481.6,"original_stop":28410.3,"symbol":"US100"}
+{"at":"2026-12-01T22:16:02Z","deal_id":"00000000-77f5-b553-049e-1b1a0055311e","entry":27481.6,"event":"entry","margin_pct":1.026746875945864,"risk_pct":1,"side":"sell","size":0.007,"stop":28770.3,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T22:16:36Z","corrected_stop":89.3,"deal_id":"00000000-77f5-b60b-049e-1b1a0055311e","event":"stop_amended","fill_price":94.32,"original_stop":90.76,"symbol":"KO"}
+{"at":"2026-12-01T22:16:36Z","deal_id":"00000000-77f5-b60b-049e-1b1a0055311e","entry":94.32,"event":"entry","margin_pct":3.731318111053452,"risk_pct":1,"side":"buy","size":1.8,"stop":89.3,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T22:17:51Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T22:18:02Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T22:18:32Z","deal_id":"00000000-77f5-b60b-049e-1b1a0055311e","entry":94.32,"event":"close","exit":94.01,"pnl":-0.5579999999999785,"reason":"strategy_exit","side":"buy","size":1.8,"strategy":"IBS","symbol":"KO"}
+{"at":"2026-12-01T22:18:32Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T22:18:36Z","event":"entry_blocked","max_spread_bps":3,"reason":"real-time spread too wide for this edge","spread_bps":5.382778544473776,"symbol":"EURJPY"}
+{"at":"2026-12-01T22:18:37Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"EURGBP"}
+{"at":"2026-12-01T22:18:38Z","event":"entry_blocked","max_spread_bps":3,"reason":"real-time spread too wide for this edge","spread_bps":4.90419308508775,"symbol":"USDCAD"}
+{"at":"2026-12-01T22:18:42Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":8.143446815657812,"symbol":"GBPAUD"}
+{"at":"2026-12-01T22:18:42Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":12.726519571390783,"symbol":"EURNZD"}
+{"at":"2026-12-01T22:18:43Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":14.289088332546054,"symbol":"USDCHF"}
+{"at":"2026-12-01T22:32:44Z","deal_id":"00000000-77f5-b553-049e-1b1a0055311e","entry":27481.6,"event":"close","exit":27465.2,"pnl":0.11479999999998472,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T22:33:36Z","event":"entry_blocked","max_spread_bps":3,"reason":"real-time spread too wide for this edge","spread_bps":4.523461879813336,"symbol":"EURJPY"}
+{"at":"2026-12-01T22:33:37Z","event":"entry_blocked","max_spread_bps":3,"reason":"real-time spread too wide for this edge","spread_bps":3.596518570024217,"symbol":"EURGBP"}
+{"at":"2026-12-01T22:33:37Z","event":"entry_blocked","max_spread_bps":3,"reason":"real-time spread too wide for this edge","spread_bps":4.904158726600157,"symbol":"USDCAD"}
+{"at":"2026-12-01T22:33:41Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":5.0900946757609695,"symbol":"GBPAUD"}
+{"at":"2026-12-01T22:33:42Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":14.218435074135419,"symbol":"EURNZD"}
+{"at":"2026-12-01T22:33:42Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":10.391450670130483,"symbol":"USDCHF"}
+{"at":"2026-12-01T22:48:36Z","event":"entry_blocked","max_spread_bps":3,"reason":"real-time spread too wide for this edge","spread_bps":3.894259403491089,"symbol":"EURJPY"}
+{"at":"2026-12-01T22:48:37Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"EURGBP"}
+{"at":"2026-12-01T22:48:38Z","event":"entry_blocked","max_spread_bps":3,"reason":"real-time spread too wide for this edge","spread_bps":4.905258437044512,"symbol":"USDCAD"}
+{"at":"2026-12-01T22:48:41Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":5.08747920492875,"symbol":"GBPAUD"}
+{"at":"2026-12-01T22:48:42Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":12.972886666866248,"symbol":"EURNZD"}
+{"at":"2026-12-01T22:48:42Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":9.563051203645765,"symbol":"USDCHF"}
+{"at":"2026-12-01T23:03:37Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"EURGBP"}
+{"at":"2026-12-01T23:03:37Z","event":"entry_blocked","max_spread_bps":3,"reason":"real-time spread too wide for this edge","spread_bps":4.9046054244935995,"symbol":"USDCAD"}
+{"at":"2026-12-01T23:03:43Z","corrected_stop":1.85264,"deal_id":"00000000-77f5-e831-049e-1b1a0055311e","event":"stop_amended","fill_price":1.85795,"original_stop":1.85225,"symbol":"GBPCAD"}
+{"at":"2026-12-01T23:03:44Z","deal_id":"00000000-77f5-e831-049e-1b1a0055311e","entry":1.85795,"event":"entry","margin_pct":11.377677678148649,"risk_pct":1,"side":"buy","size":1700,"stop":1.85264,"strategy":"STOCHASTIC","symbol":"GBPCAD"}
+{"at":"2026-12-01T23:16:04Z","corrected_stop":28744.8,"deal_id":"00000000-77f5-fbab-049e-1b1a0055311e","event":"stop_amended","fill_price":27457.3,"original_stop":28410.3,"symbol":"US100"}
+{"at":"2026-12-01T23:16:05Z","deal_id":"00000000-77f5-fbab-049e-1b1a0055311e","entry":27457.3,"event":"entry","margin_pct":1.024443461754174,"risk_pct":1,"side":"sell","size":0.007,"stop":28744.8,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-01T23:16:38Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"KO"}
+{"at":"2026-12-01T23:17:51Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-01T23:18:04Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-01T23:18:33Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-01T23:47:44Z","deal_id":"00000000-77f5-fbab-049e-1b1a0055311e","entry":27457.3,"event":"close","exit":27444.9,"pnl":0.08679999999998472,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-02T00:16:28Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"AAPL"}
+{"at":"2026-12-02T00:16:29Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"MSFT"}
+{"at":"2026-12-02T00:16:32Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"JNJ"}
+{"at":"2026-12-02T00:16:34Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"V"}
+{"at":"2026-12-02T00:16:35Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"KO"}
+{"at":"2026-12-02T00:17:52Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-02T00:18:04Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-02T00:18:26Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-02T00:33:38Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"USDCAD"}
+{"at":"2026-12-02T01:16:28Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"AAPL"}
+{"at":"2026-12-02T01:16:29Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"MSFT"}
+{"at":"2026-12-02T01:16:32Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"JNJ"}
+{"at":"2026-12-02T01:16:34Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"V"}
+{"at":"2026-12-02T01:16:35Z","event":"entry_blocked","reason":"max total exposure would be exceeded","symbol":"KO"}
+{"at":"2026-12-02T01:17:53Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"broker_positions_check_failed"}
+{"at":"2026-12-02T01:18:05Z","error":"broker: login: status 429: {\"errorCode\":\"error.too-many.requests\"}","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-02T01:18:27Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
