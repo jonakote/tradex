@@ -40,10 +40,11 @@ type Client struct {
 	cfg  Config
 	http *http.Client
 
-	mu       sync.Mutex
-	cst      string
-	security string
-	authAt   time.Time
+	mu             sync.Mutex
+	cst            string
+	security       string
+	authAt         time.Time
+	invalidatedCST string
 }
 
 // NewClient refuses to run against anything that doesn't look like a demo
@@ -82,29 +83,32 @@ func (c *Client) login() error {
 	if c.cst != "" && time.Since(c.authAt) < 8*time.Minute {
 		return nil
 	}
-	// Retry with jittered backoff on 429 only. Root cause (found
-	// 2026-11-30): this project runs 14 concurrent `tradex execute`
-	// processes, each with its own in-memory session cache and its own
-	// 8-minute re-login timer; Capital.com rate-limits the /session
-	// endpoint, and 14 independent processes occasionally collide on it
-	// within the same minute. Before this fix, a single collision
-	// surfaced as a flat login failure with no recovery, which was
-	// silently dropping the hourly hard-daily-loss-cap check
-	// (AccountSummary) on whichever process lost the race -- observed
-	// ~250 times across 42 distinct minutes in the execute logs. A
-	// short retry loop is cheap and self-heals the vast majority of
-	// Short 429 retries plus a shared cross-process rate limiter
-	// serialize login requests from both the broker and feed clients;
-	// all execute processes use the same API key, so per-client mutexes
-	// alone do not prevent synchronized re-login collisions.
-	var lastErr error
+	forceCST := c.invalidatedCST
 	limiter, err := sessionlimit.ForAPIKey(c.cfg.APIKey, c.cfg.BaseURL)
 	if err != nil {
 		return fmt.Errorf("broker: login rate limiter: %w", err)
 	}
+	identity := c.cfg.APIKey + "\x00" + c.cfg.Identifier + "\x00" + c.cfg.Password
+	store, err := sessionlimit.NewSessionStore(identity, c.cfg.BaseURL, "")
+	if err != nil {
+		return fmt.Errorf("broker: session store: %w", err)
+	}
+	tokens, err := store.GetOrCreate(8*time.Minute, forceCST, func() (sessionlimit.SessionTokens, error) {
+		return c.createSession(limiter)
+	})
+	if err != nil {
+		return err
+	}
+	c.cst, c.security, c.authAt = tokens.CST, tokens.Security, tokens.IssuedAt
+	c.invalidatedCST = ""
+	return nil
+}
+
+func (c *Client) createSession(limiter *sessionlimit.Limiter) (sessionlimit.SessionTokens, error) {
+	var lastErr error
 	for attempt := 0; attempt < 4; attempt++ {
 		if err := limiter.Wait(); err != nil {
-			return fmt.Errorf("broker: login rate limiter: %w", err)
+			return sessionlimit.SessionTokens{}, fmt.Errorf("broker: login rate limiter: %w", err)
 		}
 		if attempt > 0 {
 			backoff := time.Duration(500*(1<<attempt)) * time.Millisecond
@@ -132,39 +136,27 @@ func (c *Client) login() error {
 		if resp.StatusCode != 200 {
 			b, _ := io.ReadAll(resp.Body)
 			resp.Body.Close()
-			return fmt.Errorf("broker: login: status %d: %s", resp.StatusCode, string(b))
+			return sessionlimit.SessionTokens{}, fmt.Errorf("broker: login: status %d: %s", resp.StatusCode, string(b))
 		}
-		c.cst = resp.Header.Get("CST")
-		c.security = resp.Header.Get("X-SECURITY-TOKEN")
+		cst, security := resp.Header.Get("CST"), resp.Header.Get("X-SECURITY-TOKEN")
 		resp.Body.Close()
-		c.authAt = time.Now()
-		if c.cst == "" || c.security == "" {
-			return fmt.Errorf("broker: login: missing session headers")
+		if cst == "" || security == "" {
+			return sessionlimit.SessionTokens{}, fmt.Errorf("broker: login: missing session headers")
 		}
-		return nil
+		return sessionlimit.SessionTokens{CST: cst, Security: security}, nil
 	}
-	return lastErr
+	return sessionlimit.SessionTokens{}, lastErr
 }
 
-// do executes one authenticated request. On a 401/403 it clears the
-// cached session and retries ONCE with a fresh login before giving up
-// -- added 2026-11-28. Each of the 10 concurrent `tradex execute`
-// processes caches its own CST/X-SECURITY-TOKEN in memory and only
-// re-logs-in on its own 8-minute timer (see login()); it has no way to
-// know if another process's login just evicted ITS session (Capital.com
-// may invalidate a prior session on a fresh login to the same account).
-// Before this fix, that would surface as a flat request failure with no
-// recovery until this process's own timer happened to expire. Checked
-// the logs across all 10 processes first: no 401/403 has actually
-// occurred yet in ~2 weeks of live running, so this is a dormant
-// structural risk, not something observed causing failures -- but it's
-// a one-line-cheap self-heal, so fixing it now rather than waiting for
-// the first real incident.
+// do executes one authenticated request. On a 401/403 it retries once after
+// invalidating the shared session only if the cache still holds the rejected
+// token; a token refreshed by another process is reused instead.
 func (c *Client) do(method, path string, body any, out any) error {
 	err := c.doOnce(method, path, body, out)
 	if err != nil && isAuthError(err) {
 		c.mu.Lock()
-		c.cst, c.security = "", "" // force a real re-login, not just the 8-minute cache check
+		c.invalidatedCST = c.cst
+		c.cst, c.security = "", "" // refresh the shared session only if this exact token is still current
 		c.mu.Unlock()
 		err = c.doOnce(method, path, body, out)
 	}
