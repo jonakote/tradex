@@ -24,6 +24,7 @@ type Setup struct {
 	Target      domain.Price // 0 when HoldBars drives the exit
 	HoldBars    int          // >0 => time exit; 0 => stop/target exit
 	DetectedAt  time.Time
+	TimeExitAt  time.Time `json:"time_exit_at,omitempty"` // optional absolute time exit for stop/target setups
 	RiskTicks   int64
 	Reward      int64 // reward in ticks (stop/target) or 0
 	Reason      string
@@ -40,6 +41,10 @@ type Setup struct {
 	// threshold), "ibs_strength_below" (exit when IBS <= threshold).
 	HoldExitRule         string `json:"hold_exit_rule,omitempty"`
 	HoldExitThresholdBps int64  `json:"hold_exit_threshold_bps,omitempty"`
+
+	// SkipFillBarExit avoids using an OHLC bar's unknown intrabar path to
+	// exit on the same bar that filled a limit entry.
+	SkipFillBarExit bool `json:"skip_fill_bar_exit,omitempty"`
 }
 
 // StopTarget reports whether the setup exits on a stop/target geometry.

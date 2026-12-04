@@ -30,6 +30,61 @@ func streamBars() []domain.Candle {
 	}
 	return bars
 }
+func TestStreamStopsAtAbsoluteExitTime(t *testing.T) {
+	bars := streamBars()
+	bars[3].Close = 105
+	setup := Setup{
+		Side: "buy", EntryType: "MARKET", Entry: 100, Stop: 80, Target: 120, RiskTicks: 20,
+		DetectedAt: bars[1].CloseTime, TimeExitAt: bars[3].CloseTime,
+	}
+	det := scriptedDetector{setup}
+	spec, _ := instrument.Lookup("EURUSD")
+	stream, err := NewStream("EURUSD", spec, time.Hour, det, DefaultBTParams())
+	if err != nil {
+		t.Fatal(err)
+	}
+	var events []LifecycleEvent
+	for _, bar := range bars {
+		e, err := stream.Advance(bar, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		events = append(events, e...)
+	}
+	if len(events) != 3 || events[2].Kind != LifecycleExit || events[2].ExitReason != "TIME_EXIT" || events[2].Price != 105 || !events[2].At.Equal(bars[3].CloseTime) {
+		t.Fatalf("events: %+v", events)
+	}
+}
+
+func TestStreamAbsoluteExitTimeStillPrioritizesStop(t *testing.T) {
+	bars := streamBars()
+	bars[3].Low = 75
+	setup := Setup{
+		Side: "buy", EntryType: "MARKET", Entry: 100, Stop: 80, Target: 120, RiskTicks: 20,
+		DetectedAt: bars[1].CloseTime, TimeExitAt: bars[3].CloseTime,
+	}
+	spec, _ := instrument.Lookup("EURUSD")
+	stream, err := NewStream("EURUSD", spec, time.Hour, scriptedDetector{setup}, DefaultBTParams())
+	if err != nil {
+		t.Fatal(err)
+	}
+	var exits []LifecycleEvent
+	for _, bar := range bars {
+		events, err := stream.Advance(bar, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, event := range events {
+			if event.Kind == LifecycleExit {
+				exits = append(exits, event)
+			}
+		}
+	}
+	if len(exits) != 1 || exits[0].ExitReason != "STOP_LOSS" || exits[0].Price != 80 {
+		t.Fatalf("stop must precede absolute time exit: %+v", exits)
+	}
+}
+
 func TestStreamTimeExitAndBacktestParity(t *testing.T) {
 	bars := streamBars()
 	bars[3].Close = 105

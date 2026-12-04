@@ -199,6 +199,15 @@ var registry = func() map[string]Spec {
 		specs = append(specs, Spec{Symbol: symbol, Class: ClassIndex,
 			Digits: 2, PriceScale: scaleFor(2), PipSize: 1, Unverified: true})
 	}
+	// Dukascopy USATECH.IDX/USD (US 100 Tech Index) quote precision is three
+	// decimal places; keep it separate from Capital.com's US100 (one decimal).
+	specs = append(specs, Spec{Symbol: "USATECH", Class: ClassIndex,
+		Digits: 3, PriceScale: scaleFor(3), PipSize: 1})
+	// USATECHMID is a research-only midpoint series made by averaging
+	// timestamp-matched three-decimal bid/ask OHLC. Its half-tick grid is
+	// 0.0005; it is not an exchange or broker-tradable quote.
+	specs = append(specs, Spec{Symbol: "USATECHMID", Class: ClassIndex,
+		Digits: 4, PriceScale: 2000, PipSize: 1})
 	// US500/US100/US30: verified against GET /api/v1/markets on 2026-11-10
 	// (tickSize 0.1, pipPosition 0, scalingFactor 1 on all three) while
 	// testing whether IBS mean reversion — documented in the literature on

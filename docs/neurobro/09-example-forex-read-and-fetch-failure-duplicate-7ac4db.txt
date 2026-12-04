@@ -1,0 +1,8 @@
+
+**Expected output:** a technical read with named levels in prose - trend direction, RSI state, nearest support/resistance - with **no** entry/stop/TP block and **no** risk notice. A bullish/bearish bias may be stated, but it stays a read, not a setup.
+
+### 8.9 Edge Case C — Tool Failure on a Required Input
+
+**Mutation:** the price fetch returns empty.
+
+**Correct behaviour:** do not substitute a cached or remembered price. Pull price from a secondary source if available; if nothing is retrievable, drop the trade view entirely and answer with what *is* available - without commenting on the missing feed or implying the lookup succeeded.

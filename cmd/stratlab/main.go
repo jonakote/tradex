@@ -23,25 +23,44 @@ import (
 
 func main() {
 	var (
-		strategy  = flag.String("strategy", "", "continuation | ict | amn | structuretrend | trianglebreakout | ibs (required)")
-		symbol    = flag.String("symbol", "", "instrument symbol (required)")
-		path      = flag.String("candles", "", "CSV candle file (required)")
-		tf        = flag.String("tf", "1h", "candle interval")
-		scaleFlag = flag.Int64("scale", 0, "price scale; 0 resolves from internal/instrument")
-		spread    = flag.Int64("spread-ticks", 0, "spread charged per trade")
-		slippage  = flag.Int64("slippage-ticks", 2, "slippage each side")
-		expiry    = flag.Int("expiry-bars", 8, "unfilled limit lifetime")
-		maxHold   = flag.Int("max-hold-bars", 48, "time-stop for a stalled position")
-		riskUnit  = flag.Int64("risk-unit-ticks", 100, "R unit for hold-exit strategies (IBS)")
-		ibsHold   = flag.Int("ibs-hold", 1, "IBS max hold bars")
-		ibsLong   = flag.Int64("ibs-long-below-bps", 2000, "IBS long threshold")
-		ibsShort  = flag.Int64("ibs-short-above-bps", 0, "IBS short threshold")
-		ibsTrend  = flag.Int("ibs-trend-filter-bars", 0, "IBS SMA trend filter window (0 disables)")
-		ibsExit   = flag.Int64("ibs-strength-exit-bps", 0, "IBS exit-on-strength threshold (0 disables, uses fixed hold)")
+		strategy      = flag.String("strategy", "", "continuation | ict | amn | structuretrend | trianglebreakout | asianrange | sessionopenmomentum | ebp | ibs | vwapbounce | tradewinkvwapbounce (required)")
+		symbol        = flag.String("symbol", "", "instrument symbol (required)")
+		path          = flag.String("candles", "", "CSV candle file (required)")
+		tf            = flag.String("tf", "1h", "candle interval")
+		scaleFlag     = flag.Int64("scale", 0, "price scale; 0 resolves from internal/instrument")
+		spread        = flag.Int64("spread-ticks", 0, "spread charged per trade")
+		slippage      = flag.Int64("slippage-ticks", 2, "slippage each side")
+		costBpsSide   = flag.Int64("cost-bps-per-side", 0, "ad-valorem cost on each fill, in basis points")
+		ebpRetraceBps = flag.Int64("ebp-entry-retracement-bps", 5000, "EBP retracement entry (5000 = 50%)")
+		ebpStopBps    = flag.Int64("ebp-stop-buffer-atr-bps", 2500, "EBP stop buffer as ATR fraction (2500 = 0.25 ATR)")
+		signalFromArg = flag.String("signal-from", "", "include setups detected on/after this UTC date or RFC3339 timestamp")
+		signalToArg   = flag.String("signal-to", "", "exclude setups detected on/after this UTC date or RFC3339 timestamp")
+		expiry        = flag.Int("expiry-bars", 8, "unfilled limit lifetime")
+		maxHold       = flag.Int("max-hold-bars", 48, "time-stop for a stalled position")
+		riskUnit      = flag.Int64("risk-unit-ticks", 100, "R unit for hold-exit strategies (IBS)")
+		ibsHold       = flag.Int("ibs-hold", 1, "IBS max hold bars")
+		ibsLong       = flag.Int64("ibs-long-below-bps", 2000, "IBS long threshold")
+		ibsShort      = flag.Int64("ibs-short-above-bps", 0, "IBS short threshold")
+		ibsTrend      = flag.Int("ibs-trend-filter-bars", 0, "IBS SMA trend filter window (0 disables)")
+		ibsExit       = flag.Int64("ibs-strength-exit-bps", 0, "IBS exit-on-strength threshold (0 disables, uses fixed hold)")
 	)
 	flag.Parse()
 	if *strategy == "" || *symbol == "" || *path == "" {
 		fmt.Fprintln(os.Stderr, "stratlab: -strategy, -symbol and -candles are required")
+		os.Exit(2)
+	}
+	signalFrom, err := parseSignalTime(*signalFromArg)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "stratlab: invalid -signal-from: %v\n", err)
+		os.Exit(2)
+	}
+	signalTo, err := parseSignalTime(*signalToArg)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "stratlab: invalid -signal-to: %v\n", err)
+		os.Exit(2)
+	}
+	if !signalFrom.IsZero() && !signalTo.IsZero() && !signalFrom.Before(signalTo) {
+		fmt.Fprintln(os.Stderr, "stratlab: -signal-from must be before -signal-to")
 		os.Exit(2)
 	}
 	spec, ok := instrument.Lookup(*symbol)
@@ -60,6 +79,9 @@ func main() {
 	}
 
 	det, err := buildDetector(*strategy, *ibsHold, *ibsLong, *ibsShort, *ibsTrend, *ibsExit)
+	if err == nil {
+		det, err = configureEBP(det, *ebpRetraceBps, *ebpStopBps)
+	}
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "stratlab: %v\n", err)
 		os.Exit(1)
@@ -70,16 +92,26 @@ func main() {
 		fmt.Fprintf(os.Stderr, "stratlab: %v\n", err)
 		os.Exit(1)
 	}
+	candles, droppedSessions, err := filterCandlesForStrategy(*strategy, instrument.Normalize(*symbol), candles)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "stratlab: %v\n", err)
+		os.Exit(1)
+	}
+	if strings.EqualFold(*strategy, "tradewinkvwapbounce") || strings.EqualFold(*strategy, "tradewink-vwap-bounce") ||
+		strings.EqualFold(*strategy, "sessionopenmomentum") || strings.EqualFold(*strategy, "session-open-momentum") {
+		fmt.Printf("session filter excluded %d incomplete sessions\n", droppedSessions)
+	}
 
 	params := scan.DefaultBTParams()
-	params.Costs = scan.Costs{SpreadTicks: *spread, SlippageTicks: *slippage}
+	params.Costs = scan.Costs{SpreadTicks: *spread, SlippageTicks: *slippage, NotionalBpsPerSide: *costBpsSide}
 	params.SpreadTicks = *spread
 	params.ExpiryBars = *expiry
 	params.MaxHoldBars = *maxHold
 	params.RiskUnitTicks = *riskUnit
 
+	admit := signalWindowAdmit(signalFrom, signalTo)
 	run := func(c []domain.Candle) (scan.BTResult, error) {
-		r, _, err := scan.Backtest(instrument.Normalize(*symbol), spec, interval, c, det, params)
+		r, _, err := scan.BacktestFiltered(instrument.Normalize(*symbol), spec, interval, c, det, params, admit)
 		return r, err
 	}
 	full, err := run(candles)
@@ -92,9 +124,20 @@ func main() {
 	secondHalf, errB := run(candles[mid:])
 
 	fmt.Printf("stratlab  %s  %s  %s  %s\n", det.Name(), det.Spec(), full.Symbol, *tf)
-	fmt.Printf("candles   %d bars  %s .. %s   costs spread %d + 2x slip %d\n\n",
-		len(candles), full.From.Format("2006-01-02"), full.To.Format("2006-01-02"), *spread, *slippage)
-	hdr := fmt.Sprintf("%-12s %7s %7s %7s %12s %7s %8s", "sample", "armed", "filled", "trades", "expectancy", "win%", "maxDD")
+	fmt.Printf("candles   %d bars  %s .. %s   costs spread %d + 2x slip %d + notional %d bps/side\n",
+		len(candles), full.From.Format("2006-01-02"), full.To.Format("2006-01-02"), *spread, *slippage, *costBpsSide)
+	if !signalFrom.IsZero() || !signalTo.IsZero() {
+		fromText, toText := "unbounded", "unbounded"
+		if !signalFrom.IsZero() {
+			fromText = signalFrom.Format(time.RFC3339)
+		}
+		if !signalTo.IsZero() {
+			toText = signalTo.Format(time.RFC3339)
+		}
+		fmt.Printf("signal window %s .. %s (UTC, end exclusive)\n", fromText, toText)
+	}
+	fmt.Println()
+	hdr := fmt.Sprintf("%-12s %7s %7s %7s %9s %10s %7s %7s %8s %8s", "sample", "armed", "filled", "trades", "W/L", "net R", "exp.R", "PF", "win%", "maxDD")
 	fmt.Println(hdr)
 	fmt.Println(strings.Repeat("-", len(hdr)))
 	row("full", full, nil)
@@ -118,7 +161,44 @@ func main() {
 	}
 }
 
+func filterCandlesForStrategy(strategy, symbol string, candles []domain.Candle) ([]domain.Candle, int, error) {
+	switch strings.ToLower(strategy) {
+	case "tradewinkvwapbounce", "tradewink-vwap-bounce":
+		return features.FilterCompleteTradewinkVWAPSessions(symbol, candles)
+	case "sessionopenmomentum", "session-open-momentum":
+		return features.FilterCompleteSessionOpenMomentumDays(candles)
+	default:
+		return candles, 0, nil
+	}
+}
+
 func rr(bps int64) float64 { return float64(bps) / 10000 }
+
+func parseSignalTime(value string) (time.Time, error) {
+	if value == "" {
+		return time.Time{}, nil
+	}
+	if parsed, err := time.Parse("2006-01-02", value); err == nil {
+		return parsed.UTC(), nil
+	}
+	parsed, err := time.Parse(time.RFC3339, value)
+	if err != nil {
+		return time.Time{}, fmt.Errorf("want YYYY-MM-DD or RFC3339: %w", err)
+	}
+	return parsed.UTC(), nil
+}
+
+func signalWindowAdmit(from, to time.Time) func(scan.Setup) (bool, error) {
+	return func(setup scan.Setup) (bool, error) {
+		if !from.IsZero() && setup.DetectedAt.Before(from) {
+			return false, nil
+		}
+		if !to.IsZero() && !setup.DetectedAt.Before(to) {
+			return false, nil
+		}
+		return true, nil
+	}
+}
 
 func row(label string, r scan.BTResult, err error) {
 	if err != nil {
@@ -129,8 +209,13 @@ func row(label string, r scan.BTResult, err error) {
 	if r.Report.Trades > 0 {
 		win = float64(r.Wins) * 100 / float64(r.Report.Trades)
 	}
-	fmt.Printf("%-12s %7d %7d %7d %+11.3fR %6.1f%% %7.1fR\n",
-		label, r.Armed, r.Filled, r.Report.Trades, rr(r.ExpectancyRBps), win, rr(r.MaxDrawdownRBps))
+	losses := r.Report.Trades - r.Wins
+	pf := fmt.Sprintf("%.2f", r.Report.ProfitFactor)
+	if r.Report.ProfitFactorInfinite {
+		pf = "inf"
+	}
+	fmt.Printf("%-12s %7d %7d %7d %4d/%-4d %+9.3fR %+7.3fR %7s %7.1f%% %7.1fR\n",
+		label, r.Armed, r.Filled, r.Report.Trades, r.Wins, losses, rr(r.NetRBps), rr(r.ExpectancyRBps), pf, win, rr(r.MaxDrawdownRBps))
 }
 
 func buildDetector(name string, ibsHold int, ibsLong, ibsShort int64, ibsTrend int, ibsExit int64) (scan.Detector, error) {
@@ -145,11 +230,35 @@ func buildDetector(name string, ibsHold int, ibsLong, ibsShort int64, ibsTrend i
 		return scan.StructureTrend{Config: features.DefaultStructureTrendConfig()}, nil
 	case "trianglebreakout":
 		return scan.TriangleBreakout{Config: features.DefaultTriangleBreakoutConfig()}, nil
+	case "asianrange", "asian-range":
+		return scan.AsianRangeBreakout{Config: features.DefaultAsianRangeBreakoutConfig()}, nil
+	case "sessionopenmomentum", "session-open-momentum":
+		return scan.SessionOpenMomentum{Config: features.DefaultSessionOpenMomentumConfig()}, nil
+	case "ebp", "ebp-4h":
+		return scan.EBP{Config: features.DefaultEBPConfig()}, nil
 	case "ibs":
 		return scan.IBS{HoldBars: ibsHold, LongBelowBps: ibsLong, ShortAboveBps: ibsShort,
 			TrendFilterBars: ibsTrend, StrengthExitBps: ibsExit}, nil
+	case "vwapbounce", "vwap-bounce":
+		return scan.VWAPBounce{Config: features.DefaultVWAPBounceConfig()}, nil
+	case "tradewinkvwapbounce", "tradewink-vwap-bounce":
+		return scan.TradewinkVWAPBounce{}, nil
 	}
 	return nil, fmt.Errorf("unknown strategy %q", name)
+}
+
+func configureEBP(det scan.Detector, entryRetracementBps, stopBufferATRBps int64) (scan.Detector, error) {
+	ebp, ok := det.(scan.EBP)
+	if !ok {
+		return det, nil
+	}
+	ebp.Config = features.DefaultEBPConfig()
+	ebp.Config.EntryRetracementBps = entryRetracementBps
+	ebp.Config.StopBufferATRBps = stopBufferATRBps
+	if err := ebp.Config.Validate(); err != nil {
+		return nil, err
+	}
+	return ebp, nil
 }
 
 func readCandles(path string, scaleVal int64, symbol string, tf time.Duration) ([]domain.Candle, error) {
@@ -191,9 +300,19 @@ func readCandles(path string, scaleVal int64, symbol string, tf time.Duration) (
 				p[i] = domain.Price(int64(s - 0.5))
 			}
 		}
+		ticks := uint64(1)
+		if len(rec) >= 6 {
+			ticks, err = strconv.ParseUint(strings.TrimSpace(rec[5]), 10, 64)
+			if err != nil {
+				return nil, fmt.Errorf("line %d bad volume/tick count %q", line, rec[5])
+			}
+			if ticks == 0 {
+				continue // zero-volume filler bars are not valid VWAP input
+			}
+		}
 		ot := time.UnixMilli(ms).UTC()
 		c := domain.Candle{Source: "csv", Symbol: symbol, Timeframe: tf,
-			OpenTime: ot, CloseTime: ot.Add(tf), Open: p[0], High: p[1], Low: p[2], Close: p[3], TickCount: 1}
+			OpenTime: ot, CloseTime: ot.Add(tf), Open: p[0], High: p[1], Low: p[2], Close: p[3], TickCount: ticks}
 		if c.Validate() == nil {
 			out = append(out, c)
 		}

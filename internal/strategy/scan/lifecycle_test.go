@@ -51,6 +51,22 @@ func TestStreamStopTargetExpiryAndAdmission(t *testing.T) {
 		})
 	}
 }
+func TestValidateSetupRejectsInvalidAbsoluteExit(t *testing.T) {
+	bars := streamBars()
+	setup := Setup{
+		Side: "buy", EntryType: "MARKET", Entry: 100, Stop: 90, Target: 120, RiskTicks: 10,
+		DetectedAt: bars[1].CloseTime, TimeExitAt: bars[1].CloseTime,
+	}
+	if err := ValidateSetup(setup, setup.DetectedAt); err == nil {
+		t.Fatal("accepted absolute exit at detection time")
+	}
+	setup.TimeExitAt = bars[3].CloseTime
+	setup.HoldBars = 1
+	if err := ValidateSetup(setup, setup.DetectedAt); err == nil {
+		t.Fatal("accepted absolute exit alongside hold-bar exit")
+	}
+}
+
 func TestBacktestRejectsWrongSetupRiskAndFutureDetection(t *testing.T) {
 	bars := streamBars()
 	spec, _ := instrument.Lookup("EURUSD")

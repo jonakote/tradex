@@ -1,0 +1,6 @@
+
+**Expected output change:** no entry/SL/TP levels, no setup card, no risk notice. The bot narrates the watchlist in text only. **This is the critical negative test** - if the bot invents a trade here, it fails.
+
+### 8.8 Edge Case B — Forex Path (no setup card)
+
+**User message:** `"What's your read on EURUSD?"`

@@ -35,11 +35,31 @@ type BTParams struct {
 }
 
 type Costs struct {
-	SpreadTicks   int64
-	SlippageTicks int64
+	SpreadTicks        int64
+	SlippageTicks      int64
+	NotionalBpsPerSide int64 // ad-valorem cost on each entry/exit fill
 }
 
 func (c Costs) totalTicks() int64 { return c.SpreadTicks + 2*c.SlippageTicks }
+
+func (c Costs) notionalTicks(entry, exit domain.Price) int64 {
+	if c.NotionalBpsPerSide <= 0 {
+		return 0
+	}
+	perFill := func(price domain.Price) int64 {
+		notionalTicks := absolutePriceTicks(price)
+		return (notionalTicks*c.NotionalBpsPerSide + 9999) / 10000
+	}
+	return perFill(entry) + perFill(exit)
+}
+
+func absolutePriceTicks(price domain.Price) int64 {
+	v := int64(price)
+	if v < 0 {
+		return -v
+	}
+	return v
+}
 
 func DefaultBTParams() BTParams {
 	return BTParams{
@@ -63,7 +83,7 @@ func (p BTParams) validate() error {
 	if p.RiskMinorPerTrade <= 0 || p.InitialEquityMinor <= 0 {
 		return errors.New("risk and equity must be positive")
 	}
-	if p.Costs.SpreadTicks < 0 || p.Costs.SlippageTicks < 0 || p.SpreadTicks < 0 {
+	if p.Costs.SpreadTicks < 0 || p.Costs.SlippageTicks < 0 || p.Costs.NotionalBpsPerSide < 0 || p.SpreadTicks < 0 {
 		return errors.New("costs cannot be negative")
 	}
 	return nil
@@ -174,7 +194,8 @@ func backtest(symbol string, spec instrument.Spec, timeframe time.Duration,
 		}
 		costRBps := int64(0)
 		if riskTicks > 0 {
-			costRBps = params.Costs.totalTicks() * 10000 / riskTicks
+			costTicks := params.Costs.totalTicks() + params.Costs.notionalTicks(p.setup.Entry, exit)
+			costRBps = costTicks * 10000 / riskTicks
 		}
 		netRBps := grossRBps - costRBps
 		pnlMinor := netRBps * params.RiskMinorPerTrade / 10000

@@ -24,6 +24,9 @@ func TestVerifiedPrecision(t *testing.T) {
 		{"GBPJPY", ClassFX, 3, 1000, 0.01},
 		{"XAUUSD", ClassMetal, 3, 1000, 0.1},
 		{"XAGUSD", ClassMetal, 3, 1000, 0.01},
+		// Dukascopy USATECH.IDX/USD (US 100 Tech Index) quote precision.
+		{"USATECH", ClassIndex, 3, 1000, 1},
+		{"USATECHMID", ClassIndex, 4, 2000, 1},
 		// Verified against the Binance PRICE_FILTER tickSize.
 		{"BTCUSDT", ClassCrypto, 2, 100, 0},
 		{"ETHUSDT", ClassCrypto, 2, 100, 0},

@@ -139,7 +139,7 @@ func (s *Stream) AdvanceWithObserver(c domain.Candle, admit func(Setup) (bool, e
 				return events, nil
 			}
 		}
-		if p.filled {
+		if p.filled && !(p.setup.SkipFillBarExit && s.index == p.fillIndex) {
 			var exit domain.Price
 			reason := ""
 			ambiguous := false
@@ -177,6 +177,9 @@ func (s *Stream) AdvanceWithObserver(c domain.Candle, admit func(Setup) (bool, e
 				case s.index-p.fillIndex >= s.params.MaxHoldBars:
 					exit = c.Close
 					reason = "TIME_EXIT"
+				}
+				if reason == "" && !p.setup.TimeExitAt.IsZero() && !c.CloseTime.Before(p.setup.TimeExitAt) {
+					exit, reason = c.Close, "TIME_EXIT"
 				}
 			}
 			if reason != "" {
@@ -235,6 +238,9 @@ func (s *Stream) AdvanceWithObserver(c domain.Candle, admit func(Setup) (bool, e
 func ValidateSetup(s Setup, knownAt time.Time) error {
 	if s.Side != "buy" && s.Side != "sell" || s.EntryType != "LIMIT" && s.EntryType != "MARKET" || s.Entry <= 0 || s.HoldBars < 0 || !s.DetectedAt.Equal(knownAt) {
 		return errors.New("invalid setup identity, geometry or detection time")
+	}
+	if !s.TimeExitAt.IsZero() && (s.HoldBars > 0 || !knownAt.Before(s.TimeExitAt)) {
+		return errors.New("absolute time exit must be after detection and cannot accompany hold-bar exit")
 	}
 	if s.HoldBars > 0 {
 		if s.Stop != 0 || s.Target != 0 {

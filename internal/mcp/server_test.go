@@ -42,8 +42,76 @@ func TestServeInitializeToolsAndResources(t *testing.T) {
 		t.Fatal(err)
 	}
 	resources := third["result"].(map[string]any)["resources"].([]any)
-	if len(resources) != 10 {
-		t.Fatalf("expected ten resources, got %v", resources)
+	if len(resources) != 13 {
+		t.Fatalf("expected thirteen resources, got %v", resources)
+	}
+	foundAsianRange := false
+	foundSessionOpenMomentum := false
+	foundEBP := false
+	for _, resource := range resources {
+		uri := resource.(map[string]any)["uri"]
+		if uri == "tradex://docs/ASIAN_RANGE_SPEC.md" {
+			foundAsianRange = true
+		}
+		if uri == "tradex://docs/SESSION_OPEN_MOMENTUM_SPEC.md" {
+			foundSessionOpenMomentum = true
+		}
+		if uri == "tradex://docs/EBP_4H_SPEC.md" {
+			foundEBP = true
+		}
+	}
+	if !foundAsianRange {
+		t.Fatal("Asian range specification resource not registered")
+	}
+	if !foundSessionOpenMomentum {
+		t.Fatal("Session Open Momentum specification resource not registered")
+	}
+	if !foundEBP {
+		t.Fatal("EBP 4h specification resource not registered")
+	}
+}
+
+func TestSessionOpenMomentumSpecResourceIsReadable(t *testing.T) {
+	root := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(root, "docs"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "docs", "SESSION_OPEN_MOMENTUM_SPEC.md"), []byte("# SOM\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	server, err := NewServer(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	result, callErr := server.readResource(json.RawMessage(`{"uri":"tradex://docs/SESSION_OPEN_MOMENTUM_SPEC.md"}`))
+	if callErr != nil {
+		t.Fatal(callErr.message)
+	}
+	contents := result["contents"].([]map[string]any)
+	if len(contents) != 1 || contents[0]["text"] != "# SOM\n" {
+		t.Fatalf("unexpected resource contents: %v", result)
+	}
+}
+
+func TestEBPSpecResourceIsReadable(t *testing.T) {
+	root := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(root, "docs"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "docs", "EBP_4H_SPEC.md"), []byte("# EBP\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	server, err := NewServer(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	result, callErr := server.readResource(json.RawMessage(`{"uri":"tradex://docs/EBP_4H_SPEC.md"}`))
+	if callErr != nil {
+		t.Fatal(callErr.message)
+	}
+	contents := result["contents"].([]map[string]any)
+	if len(contents) != 1 || contents[0]["text"] != "# EBP\n" {
+		t.Fatalf("unexpected EBP resource contents: %v", result)
 	}
 }
 
