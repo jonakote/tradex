@@ -1,6 +1,6 @@
 # Structure break + trend — `structuretrend-0.1.0`
 
-Status: **measured, mixed. Does NOT clear the promotion bar. Must not be promoted.**
+Status: **remeasured 2026-12-04, negative/unmeasurable across the board. Does NOT clear the promotion bar. Must not be promoted.** (The original 2026-11-10 table did not reproduce against the fixtures in the repo today — see "Reproducibility failure" below.)
 
 Detector: `internal/features/structuretrend.go`
 Migrated from: `internal/signal/engine.go`'s original ad hoc, never-measured
@@ -52,7 +52,7 @@ sweeping for a better number.
 - `StructureTrend` entries are MARKET, so there is no unfilled-limit rate to
   report — every armed setup fills.
 
-## Measured evidence
+## Measured evidence — REMEASURED 2026-12-04 (original table below was not reproducible)
 
 CSV fixtures in `data/*.csv` (`open_time_ms,open,high,low,close,volume`).
 FX costs: 7-tick spread + 2-tick slippage each side (matching
@@ -61,13 +61,29 @@ FX costs: 7-tick spread + 2-tick slippage each side (matching
 tick spread is representative of a percentage taker fee, so the spread was
 set to a round-trip-equivalent of ~0.2% of the sample's median close,
 expressed in that instrument's ticks — BTCUSDT 7760 ticks (median
-~$38,797, tick 0.01), ETHUSDT 380 ticks (median ~$1,903.78, tick 0.01).
-Default `-slippage-ticks 2`, `-expiry-bars 8`, `-max-hold-bars 48`
-(irrelevant here since entries are MARKET and exits are stop/target, not
-hold-based) were left at `cmd/stratlab`'s defaults; the config in
-`DefaultStructureTrendConfig()` was fixed BEFORE any of these runs and was
-not adjusted afterward except for the zero/negative-price defect above,
-which was a bug fix, not a tune.
+~$38,797, tick 0.01), ETHUSDT 380 ticks (median ~$1,903.78, tick 0.01); the
+2026-12-04 remeasurement recomputed both medians against the current CSVs
+and got the same values, so crypto costs are unchanged. Default
+`-slippage-ticks 2` was left at `cmd/stratlab`'s default; the config in
+`DefaultStructureTrendConfig()` is unchanged since the original 2026-11-10
+measurement (confirmed by diff against commit `035e5a5`).
+
+**Reproducibility failure found before this remeasurement**: checking out
+commit `035e5a5` (where the table below was originally published) and
+re-running it against the CSV fixtures present today produced trade counts
+3-5x lower than the published table on every single cell (e.g. EURUSD 1h:
+296 trades vs. the claimed 1012; BTCUSDT 4h: 53 trades vs. the claimed 286),
+with at least one verdict flip (EURUSD 1h negative → positive). The
+detector/config code is byte-identical at that commit, and the crypto
+median-close checks above show the price series itself hasn't moved — so the
+discrepancy lives in the CSV fixtures (row count/continuity), not in logic
+or genuine price history. The data files are gitignored, so the exact
+historical content used for the original run cannot be recovered or
+diffed. **The original table immediately below is retracted as unverifiable
+and replaced with the table following it, measured fresh against the data
+in the repo today.**
+
+### Original table (2026-11-10) — retracted, does not reproduce
 
 | Instrument | TF | Trades | Full | First half | Second half | Win% | Max DD | Verdict |
 | ---------- | -- | ------ | -------- | ---------- | ----------- | ---- | ------ | ------- |
@@ -86,7 +102,36 @@ which was a bug fix, not a tune.
 | BTCUSDT    | 1d | 58     | +0.353 R | +0.454 R   | +0.272 R    | 55.2 | 4.3 R   | **both halves positive** |
 | ETHUSDT    | 1d | 57     | +0.553 R | +0.538 R   | +0.534 R    | 59.6 | 3.8 R   | **both halves positive** |
 
-## Verdict
+### Remeasured table (2026-12-04) — current, reproducible against today's `data/*.csv`
+
+| Instrument | TF | Trades | Full | First half | Second half | Win% | Max DD | Verdict |
+| ---------- | -- | ------ | -------- | ---------- | ----------- | ---- | ------ | ------- |
+| EURUSD     | 1h | 296    | +0.177 R | +0.068 R   | +0.269 R    | 29.7 | 28.3 R  | **both halves positive** |
+| GBPUSD     | 1h | 348    | −0.095 R | −0.021 R   | −0.168 R    | 22.4 | 63.2 R  | negative |
+| AUDUSD     | 1h | 262    | +0.011 R | −0.168 R   | +0.180 R    | 24.8 | 33.1 R  | not robust (sign flips) |
+| XAUUSD     | 1h | 237    | −0.190 R | −0.235 R   | −0.157 R    | 24.5 | 47.7 R  | negative |
+| BTCUSDT    | 1h | 200    | −0.109 R | −0.277 R   | −0.035 R    | 28.0 | 35.7 R  | negative |
+| ETHUSDT    | 1h | 220    | +0.002 R | +0.276 R   | −0.137 R    | 32.3 | 32.5 R  | not robust (sign flips) |
+| EURUSD     | 4h | 78     | +0.018 R | −0.050 R   | +0.102 R    | 28.2 | 7.9 R   | not robust (sign flips) |
+| XAUUSD     | 4h | 63     | −0.353 R | −0.490 R   | −0.313 R    | 20.6 | 29.7 R  | negative |
+| BTCUSDT    | 4h | 53     | −0.218 R | −0.423 R   | −0.121 R    | 26.4 | 23.2 R  | negative |
+| ETHUSDT    | 4h | 55     | −0.303 R | −1.037 R   | −0.029 R    | 16.4 | 30.3 R  | negative |
+| EURUSD     | 1d | 15     | −0.697 R | −0.294 R   | −1.050 R    | 6.7  | 12.5 R  | not measurable (<30 trades) |
+| XAUUSD     | 1d | 19     | +0.298 R | −0.502 R   | +0.764 R    | 31.6 | 8.9 R   | not measurable (<30 trades) |
+| BTCUSDT    | 1d | 16     | +0.061 R | +0.521 R   | −0.149 R    | 37.5 | 3.7 R   | not measurable (<30 trades) |
+| ETHUSDT    | 1d | 9      | +0.906 R | +0.299 R   | +1.366 R    | 55.6 | 2.3 R   | not measurable (<30 trades) |
+
+Produced with, e.g.:
+`go run ./cmd/stratlab -strategy structuretrend -symbol EURUSD -candles data/EURUSD_h1.csv -tf 1h -spread-ticks 7 -slippage-ticks 2`
+(file/flag pattern repeated per row above; XAUUSD uses `-spread-ticks 500
+-slippage-ticks 100`, BTCUSDT `-spread-ticks 7760`, ETHUSDT
+`-spread-ticks 380`).
+
+## Verdict (superseded by the 2026-12-04 remeasurement)
+
+The verdict below described the 2026-11-10 table, which has since been
+retracted as unreproducible (see the "Reproducibility failure" note above).
+It is kept for history; the current verdict follows it.
 
 **Lead with the number: 1h is negative on every instrument tested (EURUSD
 −0.059 R, GBPUSD −0.077 R, AUDUSD −0.100 R, BTCUSDT −0.081 R, ETHUSDT
@@ -98,49 +143,54 @@ lesson.**
 Four cells DO clear "positive in both halves" on this sample: BTCUSDT 4h
 (+0.114 R / +0.169 R, 286 trades), ETHUSDT 4h (+0.027 R / +0.023 R, 293
 trades), XAUUSD 1d (+0.288 R / +0.083 R, 74 trades) and BTCUSDT/ETHUSDT 1d
-(+0.454/+0.272 R and +0.538/+0.534 R, 58 and 57 trades). That is exactly
-the promotion skill's bar language ("both halves positive on ≥2
-instruments at ≥30 trades net of cost") stated per-cell, and on its face
-four different instruments clear it. It must NOT be read as a green light
-for promotion for three reasons, stated plainly rather than hedged away:
+(+0.454/+0.272 R and +0.538/+0.534 R, 58 and 57 trades). [Retracted: none
+of these counts reproduce against the CSV fixtures now in the repo.]
 
-1. **The daily and crypto-4h cells are small samples by the skill's own
-   floor language.** 57-293 trades is not nothing, but it is an order of
-   magnitude below the FX 1h sample sizes (1000+) that are unambiguously
-   negative on the SAME detector and SAME default config. A detector that
-   loses on >4,000 pooled FX/crypto 1h trades and wins on four thinner
-   crypto/metal daily-and-4h cells is the classic small-sample-survivor
-   pattern the skill warns against (see CRT's BTCUSDT +0.234 R cell that
-   dropped to +0.043 R out of sample).
-2. **This has not been cost-sanity-checked for crypto the way the skill
-   requires.** The crypto spread used here (a fixed-tick approximation of
-   a ~0.2% round-trip fee at the SAMPLE'S median price) is the same
-   known-fragile approximation `CONTINUATION_SPEC.md` already documented
-   manufacturing a fake edge on BTC/ETH 4h break_close — a fixed tick cost
-   silently shrinks as a share of risk when price has ranged 10-20x across
-   the sample, which it has here (BTC $3,800 to $112,000+ across this
-   fixture). The BTCUSDT/ETHUSDT 4h and 1d "positive" cells are exactly the
-   configuration this known defect would manufacture.
-3. **No holdout has been taken.** This is the full available sample split
-   in half by time, not a post-measurement out-of-sample window.
+### Current verdict (2026-12-04 remeasurement)
 
-**Verdict: does not clear the promotion bar.** The large, unambiguous
-1h/1d-FX samples are negative. The positive cells are small, concentrated
-in crypto (the one instrument class with a known cost-measurement defect
-in this codebase), and have not been cost- or holdout-checked. `Validated()`
-is hardcoded `false` in this change regardless, as required: promotion is a
-deliberate operator decision after further scrutiny (a percentage-fee cost
-model for crypto, then a genuine holdout), not something this migration
-grants automatically.
+The remeasured table shows a different, and overall weaker, picture:
+
+- **1h**: only EURUSD is positive in both halves (+0.068 R / +0.269 R, 296
+  trades). GBPUSD, XAUUSD and BTCUSDT 1h are negative. AUDUSD and ETHUSDT
+  1h flip sign between halves (not robust). That is **one** instrument
+  clearing "both halves positive," not the "≥2 instruments at ≥30 trades"
+  the promotion skill requires — EURUSD alone does not clear the bar.
+- **4h**: every instrument is negative (XAUUSD, BTCUSDT, ETHUSDT) or flips
+  sign (EURUSD). None of the four 4h "positive" cells from the retracted
+  table survive remeasurement; the BTCUSDT/ETHUSDT 4h cells that were
+  claimed as "both halves positive" are now both clearly negative
+  (−0.218 R / −0.303 R).
+- **1d**: every instrument has fewer than 30 trades (9-19), so none of the
+  four daily cells are statistically measurable, in either direction. The
+  prior claim of "both halves positive" on XAUUSD/BTCUSDT/ETHUSDT 1d was
+  never a credible sample size and still isn't.
+
+**Verdict: does not clear the promotion bar — more decisively than before.**
+Not one cell today meets "both halves positive on ≥2 instruments at ≥30
+trades net of cost." `Validated()` remains hardcoded `false`. The detector
+and its live monitor-only wiring stay as documentation/paper-trail code;
+nothing here changes what is enabled in any live execute config (StructureTrend
+was never enabled live).
 
 ## Open questions, in the order worth testing
 
-1. **Add a percentage-fee cost model for crypto to `cmd/stratlab`** before
+1. **Find out why the CSV fixtures no longer reproduce the 2026-11-10 trade
+   counts** (3-5x fewer trades on every cell at the identical commit/config).
+   Likely candidates: a fixture refresh that deduplicated or gap-filled bars,
+   or the original run having used different/larger files that were since
+   overwritten. Until this is understood, treat ANY backtest number recorded
+   before 2026-12-04 against these fixtures as unverified, not just this
+   detector's.
+2. **Add a percentage-fee cost model for crypto to `cmd/stratlab`** before
    trusting any crypto cell on this detector — the fixed-tick cost
    approximation is the same defect `CONTINUATION_SPEC.md` already caught
-   once.
-2. **Re-run the four positive cells against a genuine post-measurement
-   holdout**, not a mid-sample split, before considering promotion.
-3. **1h FX is unambiguously negative and large-sample; do not re-sweep its
-   parameters.** That result is settled, matching `Continuation`'s own
-   1h-FX conclusion.
+   once. Moot for promotion right now since every crypto cell is negative or
+   unmeasurable, but still needed before re-testing crypto at all.
+3. **A genuine post-measurement holdout is not yet meaningful here** — there
+   is currently no cell that clears the in-sample promotion bar to hold out
+   against. If investigation of (1) changes the in-sample picture again,
+   re-run a true forward holdout (new bars arriving after this remeasurement
+   freeze) before considering promotion, not another mid-sample split.
+4. **1h FX is not uniformly negative under the new numbers** (EURUSD flips
+   positive) — unlike the 2026-11-10 table, this is no longer "settled."
+   Any future FX re-sweep should account for this.
