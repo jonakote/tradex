@@ -134,6 +134,10 @@ type WatchConfig struct {
 	// `tradex execute`; `tradex watch` ignores it. See
 	// execution.MeasuredMondayGapStats for the research behind it.
 	MondayGapEnabled bool `json:"mondaygap_enabled,omitempty"`
+
+	// PauseNewEntries blocks new orders in `tradex execute` while preserving
+	// broker reconciliation and management of already-open positions.
+	PauseNewEntries bool `json:"pause_new_entries,omitempty"`
 }
 
 // watchBlackout is the JSON form of notify.Blackout, durations as strings.

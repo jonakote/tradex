@@ -109,6 +109,10 @@ func accountEquity(balance, floatingPnL float64) float64 {
 	return balance + floatingPnL
 }
 
+func allowNewEntries(cfg WatchConfig) bool {
+	return !cfg.PauseNewEntries
+}
+
 func entrySafetyBlockReason(positionsErr, hardCapErr error, hasOpenPositions, reconcileEquityKnown bool) string {
 	if positionsErr != nil {
 		return "broker_positions_unavailable"
@@ -531,6 +535,14 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 			}
 		}
 		saveOpenTrades(openTradesPath, trades)
+
+		// Existing positions have been reconciled and managed above. A pause
+		// must only suppress new entries; keep this process alive so exits and
+		// broker-side stop reconciliation continue to run.
+		if !allowNewEntries(cfg) {
+			logExec(map[string]any{"event": "new_entries_paused", "reason": "config_pause_new_entries"})
+			return
+		}
 
 		if reason := entrySafetyBlockReason(positionsErr, acctErr, hasBrokerPositions, reconcileEquityKnown); reason != "" {
 			logExec(map[string]any{"event": "new_entries_blocked_safety", "reason": reason})

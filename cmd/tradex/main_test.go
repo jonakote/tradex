@@ -456,6 +456,19 @@ func TestRobustnessCommandWritesVerifiedResult(t *testing.T) {
 	}
 }
 
+func TestPauseNewEntriesConfigDisablesNewEntryGate(t *testing.T) {
+	var cfg WatchConfig
+	if err := json.Unmarshal([]byte(`{"pause_new_entries":true}`), &cfg); err != nil {
+		t.Fatal(err)
+	}
+	if allowNewEntries(cfg) {
+		t.Fatal("pause_new_entries=true must block new entries")
+	}
+	if !allowNewEntries(WatchConfig{}) {
+		t.Fatal("omitted pause_new_entries must preserve existing default behavior")
+	}
+}
+
 func commandShiftEvents(source []replay.Event, shift time.Duration, sequenceOffset uint64) []replay.Event {
 	result := commandCloneEvents(source)
 	for index := range result {
