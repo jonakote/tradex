@@ -475,3 +475,88 @@ config gets no order, by construction.
 - This is demo money. Nothing here has been asked to run on a live
   account, and `internal/broker` cannot be pointed at one without a
   deliberate code change.
+
+## Intraday RSI2 (15m, late session) — deployed 2026-11-28, REJECTED 2026-12-04
+
+The project's first live intraday mean-reversion deployment: EURUSD/USDJPY,
+15m, restricted to 16:00–21:00 UTC (NY afternoon into close) rather than
+the full session, with `rsi2_long_below_bps=250`,
+`rsi2_strength_exit_bps=7500`, 32-bar (8h) max hold, 2bp max-spread gate.
+At deployment, `MeasuredRSI2Stats["EURUSD"/"USDJPY"]` showed EURUSD 236
+trades (65.3% win, both halves positive +1.25/+0.36bp) and USDJPY 200
+trades (67.5% win, +1.57/+0.56bp) — see `docs/examples_watch_forward_intraday_rsi2_v1.json`.
+
+**What went wrong**: that measurement used an exploratory Python RSI(2)
+implementation with EMA-style smoothing (alpha=1/2), not this project's own
+production `features.RSI2Bps`, which uses only the last two close-to-close
+moves with no carried state. The two equations select a different, mostly
+non-overlapping set of signal bars (Jaccard overlap of only ~0.10-0.12
+between the EMA and raw signal sets on the same data) — they are
+genuinely different signals, not a rounding difference.
+
+**Remeasured 2026-12-04** on the real production equation, same live
+config, real Capital.com bid/ask 15m history (2024-01-01 22:00 through
+2026-12-04, 2022–2023 unavailable from this feed), next-bar ask entry,
+bid-side exit, stop-first intrabar resolution, and a concrete non-circular
+fixed protective stop (30bp EURUSD / 40bp USDJPY, chosen well above any
+observed average loss so it rarely binds):
+
+| Symbol | Sample | Win% | Avg win | Avg loss | Mean/trade | PF | Chronological halves |
+|---|---|---|---|---|---|---|---|
+| EURUSD | 1,743 | 57.3% | 3.65bp | 5.82bp | −0.318bp | 0.868 | −0.385bp / −0.250bp (both negative) |
+| USDJPY | 1,684 | 60.5% | 4.17bp | 6.69bp | −0.071bp | 0.972 | 2024 −0.462bp; 2025-latest +0.137bp but its own 2nd half −0.173bp |
+
+Neither clears the project's half-Kelly admission test
+(`p - (1-p)/b > 0`) on the real numbers. **Decision: rejected, not merely
+paused.** `EURUSD`/`USDJPY` were removed outright from
+`MeasuredRSI2Stats` (not left as `Robust: false`) so `RSI2RiskPct` and
+`IsValidated("RSI2", ...)` both now correctly refuse these symbols;
+`pause_new_entries` was also set on the live config as a second,
+independent safeguard; the running executor was rebuilt and restarted on
+the corrected binary. Existing open-position management/reconciliation
+kept running throughout — only new entries were blocked. Full numeric
+detail and the separate (also negative) fixed-target-overlay test are in
+`docs/take-profit-targets/README.md`. A real edge here would need a new
+signal or parameter set measured positive on the production equation
+across both halves — not a reversion to the EMA-based numbers.
+
+## Daily RSI2 FX crosses — independent remeasurement (2026-12-05)
+
+USDCAD/AUDJPY/EURJPY/EURGBP were already excluded from live trading on
+2026-11-26 for a capital-concentration reason (thin edge vs stronger
+instruments), not because they were disproven — see the commit note under
+"Breadth round 5" / `MeasuredRSI2Stats`'s comment. A fresh, independent
+Dukascopy daily mid dataset (2021-01-03 to 2025-12-31, audited: 0
+duplicate/nonincreasing timestamps, 0 invalid OHLC, no gaps >4 days) was
+pulled to sanity-check whether that cut was leaving good edges on the
+table or correctly deprioritizing weak ones.
+
+Remeasured with `cmd/rsi2v2` on the production `features.RSI2Bps`
+equation, published-default params (entry RSI2≤10, exit≥70, 200-day trend
+filter, 10-day max hold), 2bp generic cost, REAL current Capital.com
+overnight swap pulled live via `GET /api/v1/markets/{epic}` (not the
+original measurement's swap — rates drift with interest-rate
+differentials, so this is today's real rate, not a reproduction), split
+at 2024-01-01:
+
+| Symbol | Sample | Win% | Drift-adjusted edge (pre-2024 / post-2024) | Verdict |
+|---|---|---|---|---|
+| USDCAD | 111 | 64.9% | +2.29bp / +6.79bp | both halves positive — confirms again |
+| AUDJPY | 94 | 68.1% | +12.24bp / +1.18bp | both halves positive — confirms, thinning |
+| EURGBP | 67 | 64.2% | +4.47bp / +4.08bp | both halves positive — confirms again |
+| EURJPY | 115 | 68.7% | **−6.70bp / +2.70bp** | **sign-flips — does NOT confirm on this independent cut** |
+
+USDCAD/AUDJPY/EURGBP held up on fresh, independently-sourced data with a
+different (shorter, no-historical-swap-reconstruction) method — the
+2026-11-26 decision to deprioritize them for capital concentration looks
+sound; they were never disproven, just thin. **EURJPY is the one
+exception**: it flips sign on this cut, the same disqualifying pattern
+used to reject other candidates throughout this document. It remains
+excluded from every live config; this finding is a second, independent
+reason not to re-add it without a full fresh remeasurement, on top of the
+pre-existing concentration rationale. See `internal/execution/sizing.go`'s
+`MeasuredRSI2Stats["EURJPY"]` comment for the same note in code.
+
+No live config or stats entry was changed by this check beyond that
+comment — none of these four symbols are in any currently running
+`tradex execute` process.

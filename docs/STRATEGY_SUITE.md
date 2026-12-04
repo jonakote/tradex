@@ -11,16 +11,17 @@ same detectors, so nothing is measured one way and traded another.
 ## Architecture
 
 - `internal/strategy/scan/scan.go` — `Setup` (strategy-agnostic signal:
-  side, entry, stop/target OR hold horizon) and the `Detector` interface
+  side, entry, stop/target OR hold horizon, with an optional absolute time exit)
+  and the `Detector` interface
   (`Name`, `Spec`, `Validated`, `RequiredBars`, `Detect`).
-- `internal/strategy/scan/detectors.go` — adapters wrapping the pure detectors
-  in `internal/features`.
+- `internal/strategy/scan/detectors.go` and `asian_range.go` — adapters wrapping
+  pure detectors in `internal/features`.
 - `internal/strategy/scan/backtest.go` — one deterministic backtest for every
   detector. Signal knowable only at the confirming bar's close; a bar spanning
   both stop and target resolves to the STOP; costs charged per trade; results
   in R; full sample + both halves. Validated equivalent to `contlab` on
   continuation (EURUSD 1h: −0.172R, 199 trades, identical).
-- `cmd/stratlab` — `-strategy {continuation|ict|amn|structuretrend|trianglebreakout|ibs}` measurement CLI.
+- `cmd/stratlab` — `-strategy {continuation|ict|amn|structuretrend|trianglebreakout|asianrange|ibs}` measurement CLI.
 - `cmd/tradex watch` — runs every enabled strategy against every instrument;
   each signal carries `Strategy` + `SpecVersion` + a `Validated` flag.
 - Gate (`internal/notify/gate.go`) dedupe and symbol-cooldown keys include the
@@ -41,9 +42,14 @@ All strategies are currently UNVALIDATED. Measured net expectancy per trade
 | Continuation      | −0.172R   | −0.090R    | —        | —        | negative |
 | ICT (FVG) v0.1    | −0.047R   | +0.003R*   | −0.151R  | −0.182R  | no edge |
 | AMN (Adeel) v0.1  | −0.113R   | −0.184R    | −0.473R  | −0.343R  | negative |
-| IBS (mean rev.)   | signal-vs-drift test below — correctly signed on XAU/ETH only |
+| IBS (mean rev.)   | — | signal-vs-drift details below | — | — | instrument-specific |
+| AsianRangeBreakout | — | −0.157R (627 trades; both halves negative) | — | — | negative; reject |
 
 `*` XAUUSD ICT is not robust: halves disagree (−0.020 / +0.016R).
+
+### EBP 4h research adaptation — negative on Gold, FX and crypto
+
+This is a separately specified 4h execution adaptation, not an exact retest of the underdocumented video rules. EBP-specific baseline costs are XAU 500+100 ticks, FX 7+2 ticks, and crypto 10 bps per side plus 2 ticks of slippage (the generic crypto cost above applies to other listed runs). With these assumed costs, 2022–2024 / 2025–latest net expectancy was: XAUUSD −0.228/−0.233R; EURUSD −0.274/−0.232R; GBPUSD −0.253/−0.173R; AUDUSD −0.244/−0.177R; BTCUSDT −0.356/−0.448R; ETHUSDT −0.249/−0.294R. Each period included hundreds of completed trades. All nine predeclared entry/stop combinations were negative per instrument in both periods; doubled Gold/FX costs and 15/20 bps-per-side crypto fees worsened the baseline. **Do not tune or promote this adaptation further on these data.** The earlier above-control opposite-extreme event-touch rates were not completed-trade win rates. Gold/FX source/quote side and historical bid/ask remain unverified; crypto has missing-hour intervals, no funding/market impact is modelled, and the 2025+ window ends October for Gold/FX and early November for crypto. 2025+ is not a blind holdout. Full methodology and per-instrument metrics: `docs/EBP_4H_SPEC.md`.
 
 ### v0.2 mechanism-fix round (1h, 2y, EURUSD/XAUUSD/USDJPY exposed data +
 one genuine per-strategy holdout; see each section for detail)
@@ -155,6 +161,24 @@ only 21-24%, in the normal range. Mean MFE before stop (1.2-1.5R) vs target
 dominant mechanism. No fix applied — changing code without a diagnosed
 mechanism would be the parameter-tuning this project forbids. See
 `docs/CONTINUATION_SPEC.md`.
+
+### AsianRangeBreakout — `asian-range-breakout-0.1.0` (XAUUSD H1 proxy)
+
+Inspired by a YouTube report of an Asian-range breakout with a 25–45% ADR14
+range filter.[1] The 15m rule was unavailable locally, so this frozen H1 proxy
+uses NY 19:00–02:00 range bars, the first H1 close outside at 02:00–05:00,
+midpoint stop, one-range measured-move target, one attempt/day, and a noon NY
+exit. The full rule and source limitations are in `docs/ASIAN_RANGE_SPEC.md`.
+
+Shared `cmd/stratlab` run on 49,859 XAUUSD H1 bars, 2018-06-01 through
+2026-10-30: 627 trades, −0.157R/trade after the assumed 0.70 price-unit
+round-trip cost; first/second chronological halves −0.233R / −0.081R. There
+were 305 stop exits, 276 target exits, 46 time exits, and 6 ambiguous stop-first
+bars. Max drawdown was 115.3R. Cost stress at 1.20 and 1.70 price units
+round-trip worsened expectancy to −0.256R and −0.356R. This is a negative
+result; do not promote or enable it in live configs. The constant spread model
+is not historical bid/ask data, and the H1 test does not reproduce the video's
+15m trigger.
 
 ### IBS — `meanrev-0.1.0` (detector) + v0.2 trend filter / exit-on-strength overlay
 
@@ -381,6 +405,19 @@ too (-0.40/-0.42bp/day, margin 3.33%, min deal 100).
 retired `ibs_v2.json` at the moment of the cutover and restarted it
 once before the script update landed — caught and stopped within
 minutes; `scripts/watchdog.sh` is now current.
+
+**Current forward-execution screen** (journal coverage
+`2026-11-13T04:45:43Z`–`2026-12-02T13:34:11Z`): 154 closed trades
+paired by deal ID. Missing strategy labels were attributed only where a
+unique strategy-tagged forward signal matched the same symbol within 120
+seconds. Closed results by ruleset: IBS (1d) 51W/66L; RSI2 (1d) 0W/28L;
+RSI2 (15m late session) 1W/3L; RSI2 Overnight (15m) 0W/1L; Stochastic
+Overnight (15m) 1W/2L; Stochastic NY (15m) 1W/0L. No closed trades were
+recorded for Confluence, Breakout, or MondayGap. Two daily RSI2 positions
+remain open and exit-managed, but no new daily RSI2 entries are enabled;
+one IBS position is also open. One close without a matching entry is
+excluded. The zero-win live-demo variants are retired; research-only
+detectors remain available for testing.
 
 ## Crypto RSI2, re-verified on Capital.com's own feed (2026-11-12)
 
@@ -656,6 +693,12 @@ plain ticker for all 14 (verified via `GET /api/v1/markets`); marginFactor
 confirmed instruments across FX, metals, indices, energy, crypto, and
 US shares. Watchdog covers all seven.
 
+**Stock entries paused (2026-12-03):** `shares_v2` remains supervised so it
+continues reconciling and managing existing positions, but
+`pause_new_entries: true` blocks every new stock order. AMZN and META demo
+positions were open when paused; they were not force-closed. Remove the flag
+only when stock entries should resume.
+
 ## Breadth round 7: AUDCAD, found via a genuinely different model (2026-11-20)
 
 User asked specifically to focus new research on forex/crypto, having
@@ -753,11 +796,11 @@ Position sizing reuses the exact same half-Kelly formula as IBS/RSI2 --
 Kelly only cares about win rate and payoff ratio, not which produced
 them -- so `MeasuredBreakoutStats` slots into the same
 `MeasuredIBSStats`-shaped table and `BreakoutRiskPct` helper as
-everything else. Deployed to BTCUSD alongside its existing RSI2
-config (`docs/examples_watch_forward_daily_rsi2_btc_v2.json`, now
-`strategies: ["rsi2", "breakout"]`) -- the two triggers are nearly
-mutually exclusive (oversold vs. new-high breakout) so real same-day
-conflicts should be rare.
+everything else. Originally deployed to BTCUSD alongside its existing RSI2 config
+(`docs/examples_watch_forward_daily_rsi2_btc_v2.json`). The forward-demo
+screen later found no breakout entry/close in the journal, so `breakout`
+has been removed from that active config; its detector and historical
+backtest results remain research-only.
 
 ## Intraday, finally confirmed: extreme IBS on FX, 15-min bars (2026-11-20)
 
@@ -1174,3 +1217,7 @@ confirmation bar.
 
 **9 background processes now, all real `tradex execute`**: the 8 from
 before plus XRPUSD RSI2.
+
+## Sources
+
+[1] https://www.youtube.com/watch?v=OCNj3jRoogM — Asian Range Breakout Strategy: Don’t Trade Gold Without This Setup

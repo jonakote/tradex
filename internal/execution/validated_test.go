@@ -12,7 +12,8 @@ func TestIsValidated(t *testing.T) {
 		{"IBS", "DE40", false},       // tested and excluded (sign flip)
 		{"IBS", "NOTREAL", false},    // absent entirely
 		{"RSI2", "US500", true},
-		{"RSI2", "EURUSD", true},     // intraday RSI2 (15m, late-session) confirmed 2026-11-28
+		{"RSI2", "EURUSD", false},    // intraday RSI2 (15m, late-session): REJECTED 2026-12-04, remeasured on the production RSI(2) equation and found negative both halves (see sizing.go's comment and docs/take-profit-targets/README.md)
+		{"RSI2", "USDJPY", false},    // same rejection; not a stable edge on the production equation
 		{"RSI2", "GBPUSD", false},    // intraday RSI2 does not confirm on GBPUSD
 		{"CONFLUENCE", "XAUUSD", true},
 		{"CONFLUENCE", "USDCAD", false}, // confluence flips negative on USDCAD

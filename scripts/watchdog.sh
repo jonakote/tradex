@@ -29,31 +29,28 @@ check_and_restart() {
 }
 
 check_and_restart "docs/examples_watch_forward_daily_ibs_longonly_v2.json" "data/execute_longonly_v2.log"
-check_and_restart "docs/examples_watch_forward_daily_rsi2_v2.json" "data/execute_rsi2_v2.log"
+# Daily RSI2 has zero wins in its 28 closed 1d trades (0W/28L); retire
+# the daily RSI2-only processes and remove RSI2 from mixed daily configs.
 check_and_restart "docs/examples_watch_forward_daily_confluence_both_v2.json" "data/execute_confluence_both_v2.log"
 check_and_restart "docs/examples_watch_forward_daily_confluence_longonly_v2.json" "data/execute_confluence_longonly_v2.log"
 check_and_restart "docs/examples_watch_forward_daily_standalone_v2.json" "data/execute_standalone_v2.log"
-check_and_restart "docs/examples_watch_forward_daily_rsi2_btc_v2.json" "data/execute_rsi2_btc_v2.log"
+# Breakout was removed from the BTC config; the daily RSI2-only process
+# is retired because that 1d ruleset recorded 0W/28L.
+# Shares execution remains supervised only to manage/reconcile open positions.
+# pause_new_entries in its config blocks all new stock orders until resumed.
 check_and_restart "docs/examples_watch_forward_daily_shares_v2.json" "data/execute_shares_v2.log"
-# Added 2026-11-25: these two were deployed mid-session (crypto breadth
-# round 8, XRPUSD forward test) and silently missed by this script for
-# days -- both went down in a full outage around 2026-11-25T01:30-20:48Z
-# and never came back because nothing was watching them. Caught only
-# when the user said "too quiet" and a live process count turned up 7/9,
-# not 9/9. Keep this list in sync with the actual deployed process set,
-# not just whatever existed when the script was first written.
+# Originally added for crypto breadth round 8; keep the IBS-only process.
 check_and_restart "docs/examples_watch_forward_daily_crypto_v2.json" "data/execute_crypto_v2.log"
-check_and_restart "docs/examples_watch_forward_xrpusd_rsi2_execute_v1.json" "data/execute_xrpusd_rsi2_v1.log"
-# Added 2026-11-26: MONDAYGAP, the first from-scratch (not literature)
-# strategy this project found, per the user's explicit request to build
-# one from basic price action. See execution.MeasuredMondayGapStats.
-check_and_restart "docs/examples_watch_forward_mondaygap_v1.json" "data/execute_mondaygap_v1.log"
+# XRPUSD daily RSI2 was retired under the zero-win screen; do not restart.
+# Retired at the user's direction after the forward review: no closed
+# trade was recorded for MONDAYGAP, so do not restart its process.
+# The config remains in docs for audit/history.
 # Added 2026-11-28: the first intraday (15m) strategy this project has
 # deployed -- RSI2, late-session (16-21 UTC), EURUSD/USDJPY.
 check_and_restart "docs/examples_watch_forward_intraday_rsi2_v1.json" "data/execute_examples_watch_forward_intraday_rsi2_v1.log"
-# Added 2026-11-28: second intraday strategy, overnight session (21-01
-# UTC), EURJPY/EURGBP/USDCAD.
-check_and_restart "docs/examples_watch_forward_intraday_rsi2_overnight_v1.json" "data/execute_examples_watch_forward_intraday_rsi2_overnight_v1.log"
+# Retired at the user's direction after the forward review: RSI2OVERNIGHT
+# had one closed loss and no wins; do not restart its process. The config
+# remains in docs for audit/history.
 # Added 2026-11-28: third intraday mechanism, Stochastic %K, same
 # overnight session (21-01 UTC), CHFJPY/EURCAD/GBPAUD/EURNZD/USDCHF/GBPCAD.
 check_and_restart "docs/examples_watch_forward_intraday_stochastic_overnight_v1.json" "data/execute_examples_watch_forward_intraday_stochastic_overnight_v1.log"

@@ -16,5 +16,6 @@
   "desktop": false,
   "telegram": true,
   "symbol_cooldown": "4h",
-  "group_cooldown": "4h"
+  "group_cooldown": "4h",
+  "pause_new_entries": true
 }

@@ -24,6 +24,33 @@ import (
 	"tradex/internal/instrument"
 )
 
+type trade struct {
+	entryIdx  int
+	exitIdx   int
+	closeTime time.Time
+	retBps    int64
+	holdBars  int
+	exitKind  string
+	side      string
+}
+
+func selectSequential(candidates []trade) []trade {
+	selected := make([]trade, 0, len(candidates))
+	availableAt := 0
+	for _, candidate := range candidates {
+		if candidate.entryIdx < availableAt {
+			continue
+		}
+		selected = append(selected, candidate)
+		availableAt = candidate.exitIdx + 1
+	}
+	return selected
+}
+
+func tradeInWindow(at, start, end time.Time) bool {
+	return (start.IsZero() || !at.Before(start)) && (end.IsZero() || at.Before(end))
+}
+
 func main() {
 	symbol := flag.String("symbol", "", "instrument symbol")
 	path := flag.String("candles", "", "CSV candle file (open_time_ms,open,high,low,close,volume)")
@@ -37,6 +64,8 @@ func main() {
 	costBps := flag.Int64("cost-bps", 0, "round-trip cost in bps of price (0 = use per-symbol default)")
 	longSwapBps := flag.Float64("long-swap-bps", 0, "overnight financing cost per day held for a LONG, in bps of price (positive = cost, negative = credit)")
 	splitDate := flag.String("split-date", "2023-01-01", "pre/post split for the holdout check")
+	fromDate := flag.String("from-date", "", "include trades closing on/after this UTC date (YYYY-MM-DD)")
+	toDate := flag.String("to-date", "", "exclude trades closing on/after this UTC date (YYYY-MM-DD)")
 	flag.Parse()
 
 	spec, ok := instrument.Lookup(*symbol)
@@ -58,6 +87,23 @@ func main() {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
+	parseOptionalDate := func(value string) time.Time {
+		if value == "" {
+			return time.Time{}
+		}
+		parsed, err := time.Parse("2006-01-02", value)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		return parsed
+	}
+	from := parseOptionalDate(*fromDate)
+	to := parseOptionalDate(*toDate)
+	if !from.IsZero() && !to.IsZero() && !from.Before(to) {
+		fmt.Fprintln(os.Stderr, "from-date must be before to-date")
+		os.Exit(1)
+	}
 
 	baseline := make([]float64, *maxHold+1)
 	for h := 1; h <= *maxHold; h++ {
@@ -72,13 +118,6 @@ func main() {
 		}
 	}
 
-	type trade struct {
-		closeTime time.Time
-		retBps    int64
-		holdBars  int
-		exitKind  string
-		side      string
-	}
 	var trades []trade
 
 	takeLong := *side == "long" || *side == "both"
@@ -145,8 +184,16 @@ func main() {
 		}
 		netBps := grossBps - cost - int64(swapBps+0.5)
 
-		trades = append(trades, trade{closeTime: exit.CloseTime, retBps: netBps, holdBars: holdBars, exitKind: kind, side: sideLabel})
+		trades = append(trades, trade{entryIdx: i, exitIdx: exitIdx, closeTime: exit.CloseTime, retBps: netBps, holdBars: holdBars, exitKind: kind, side: sideLabel})
 	}
+	trades = selectSequential(trades)
+	windowed := trades[:0]
+	for _, t := range trades {
+		if tradeInWindow(t.closeTime, from, to) {
+			windowed = append(windowed, t)
+		}
+	}
+	trades = windowed
 
 	report := func(label string, ts []trade) {
 		if len(ts) == 0 {
@@ -195,8 +242,8 @@ func main() {
 			post = append(post, t)
 		}
 	}
-	fmt.Printf("symbol=%s trend_bars=%d long_below=%dbps short_above=%dbps exit_above=%dbps exit_below=%dbps side=%s max_hold=%d cost=%dbps split=%s\n",
-		*symbol, *trendBars, *longBelow, *shortAbove, *exitAbove, *exitBelow, *side, *maxHold, cost, *splitDate)
+	fmt.Printf("symbol=%s trend_bars=%d long_below=%dbps short_above=%dbps exit_above=%dbps exit_below=%dbps side=%s max_hold=%d cost=%dbps split=%s from=%s to=%s\n",
+		*symbol, *trendBars, *longBelow, *shortAbove, *exitAbove, *exitBelow, *side, *maxHold, cost, *splitDate, *fromDate, *toDate)
 	report("full", trades)
 	report("pre-split", pre)
 	report("post-split", post)

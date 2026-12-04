@@ -213,32 +213,35 @@ var MeasuredRSI2Stats = map[string]IBSStats{
 	"US100":    {WinRate: 0.719, AvgWinBps: 102.27, AvgLossBps: 116.36, Robust: true, Side: "long", StopMultiplier: 4},
 	"US500":    {WinRate: 0.717, AvgWinBps: 81.39, AvgLossBps: 90.83, Robust: true, Side: "long", StopMultiplier: 4},
 	"PLATINUM": {WinRate: 0.712, AvgWinBps: 194.46, AvgLossBps: 171.56, Robust: true, Side: "long", StopMultiplier: 4},
-	// EURUSD/USDJPY: the first INTRADAY (15m) strategy this project has
-	// actually deployed. Found 2026-11-28 improving on the earlier
-	// "RSI2 intraday: real edge, explicitly NOT deployed" finding
-	// (docs/STRATEGY_SUITE.md) -- that one failed on a single-point
-	// entry-threshold optimum (no stable neighborhood) and used the
-	// full 07-21 UTC session. This one is different on both counts:
-	// restricting to the LATE session (16:00-21:00 UTC, NY afternoon
-	// into close) and re-sweeping entry/exit/hold found entry<=2.5
-	// sits in the MIDDLE of a genuine plateau (robust continuously from
-	// entry 2.25 to 3.0, and insensitive to exit 65-90 and hold 16-96)
-	// -- the parameter-insensitivity this project requires before
-	// trusting a threshold, which the earlier attempt explicitly lacked.
-	// EURJPY also looked robust at first pass but was REJECTED once its
-	// REAL live spread (2.35bp, not the 1.3bp assumed) was substituted
-	// in -- flips net negative. GBPUSD/AUDUSD never confirmed in this
-	// session at any threshold tested. 10-year-FX-history-capped data,
-	// ~2.9 years actually available (2024-01-01 to present, Capital.com's
-	// real cap), real live spreads (EURUSD 0.64bp, USDJPY 0.75bp).
-	// EURUSD n=236 (118/half, half1 +1.25bp/half2 +0.36bp); USDJPY
-	// n=200 (100/half, half1 +1.57bp/half2 +0.56bp). Config: entry
-	// RSI2<=2.5 (rsi2_long_below_bps=250), exit RSI2>=75
-	// (rsi2_strength_exit_bps=7500), hold<=32 bars (8h), session hours
-	// 16-21 UTC, 15m interval -- see
-	// docs/examples_watch_forward_intraday_rsi2_v1.json.
-	"EURUSD": {WinRate: 0.653, AvgWinBps: 5.05, AvgLossBps: 7.16, Robust: true, Side: "long", StopMultiplier: 4},
-	"USDJPY": {WinRate: 0.675, AvgWinBps: 6.99, AvgLossBps: 11.24, Robust: true, Side: "long", StopMultiplier: 4},
+	// EURUSD/USDJPY: the first INTRADAY (15m) strategy this project
+	// attempted to deploy. The 2026-11-28 entry below was REJECTED on
+	// 2026-12-04 after a reconciliation found the original measurement
+	// used a non-production RSI(2) equation (EMA smoothing, alpha=1/2)
+	// instead of features.RSI2Bps (raw two-move gain/loss, no state).
+	// Remeasured on the SAME config (entry RSI2<=250bps, strength exit
+	// >=7500bps, 32-bar/8h max hold, 16:00-21:00 UTC session, real
+	// Capital.com bid/ask spread, 2bp max-spread gate, next-bar ask
+	// entry/bid exit, stop-first intrabar resolution) with the actual
+	// production equation and a non-circular fixed protective stop
+	// (30bp EURUSD / 40bp USDJPY, well above any avg-loss seen):
+	//   EURUSD: n=1,743 (2024-01-01..2026-12-04), win 57.3%, avg_win
+	//     3.65bp, avg_loss 5.82bp, mean -0.318bp/trade, PF 0.868, BOTH
+	//     chronological halves negative (-0.385/-0.250bp).
+	//   USDJPY: n=1,684, win 60.5%, avg_win 4.17bp, avg_loss 6.69bp,
+	//     mean -0.071bp/trade, PF 0.972, 2024 strongly negative
+	//     (-0.462bp) and 2025-latest only marginally positive
+	//     (+0.137bp) with its own second half negative -- not a stable
+	//     edge by this project's both-halves bar.
+	// Neither symbol clears the half-Kelly formula's p-(1-p)/b>0 test on
+	// these real numbers, so RSI2RiskPct already returns (0,false) for
+	// both; removed from this table entirely (not just Robust:false)
+	// so no stale AvgWin/AvgLoss figures survive for a future reader.
+	// docs/take-profit-targets/README.md has the full reconciliation
+	// and the separate (also negative) fixed-target overlay test.
+	// `pause_new_entries` was additionally set in
+	// docs/examples_watch_forward_intraday_rsi2_v1.json so the running
+	// executor stops attempting new entries immediately, independent
+	// of this table.
 	// XRPUSD: NOT backtest-confirmed by this project's own bar (only 35
 	// trades / 17 per half, below the 30/half floor) -- Robust: false
 	// is deliberate, not an oversight, so IsValidated() keeps tagging
@@ -277,6 +280,20 @@ var MeasuredRSI2Stats = map[string]IBSStats{
 	"WTI":    {WinRate: 0.573, AvgWinBps: 217.03, AvgLossBps: 196.16, Robust: true, Side: "long", StopMultiplier: 4},
 	"USDCAD": {WinRate: 0.624, AvgWinBps: 29.45, AvgLossBps: 27.35, Robust: true, Side: "long", StopMultiplier: 4},
 	"AUDJPY": {WinRate: 0.626, AvgWinBps: 47.49, AvgLossBps: 63.59, Robust: true, Side: "long", StopMultiplier: 4},
+	// EURJPY: already excluded from live trading since 2026-11-26's
+	// capital-concentration cut (thin edge vs stronger instruments, see
+	// docs/MEANREVERSION_SPEC.md), so this is informational, not a live
+	// change. A 2026-12-05 independent remeasurement on fresh Dukascopy
+	// daily data (2021-2025, not this entry's original sample), same
+	// production RSI2Bps equation, real CURRENT Capital.com swap
+	// (-0.025bp/day long, pulled live), found the drift-adjusted edge
+	// SIGN-FLIPS between halves (pre-2024 -6.70bp, post-2024 +2.70bp) --
+	// the same pattern this project treats as disqualifying elsewhere.
+	// USDCAD/AUDJPY/EURGBP were both-halves-positive on the identical
+	// fresh sample/method, so this looks EURJPY-specific, not a dataset
+	// artifact. Do not re-promote EURJPY to any live config without a
+	// fresh full remeasurement; this entry's numbers are the original,
+	// unverified-since finding and should not be read as current truth.
 	"EURJPY": {WinRate: 0.605, AvgWinBps: 35.88, AvgLossBps: 38.34, Robust: true, Side: "long", StopMultiplier: 4},
 	"EURGBP": {WinRate: 0.573, AvgWinBps: 27.58, AvgLossBps: 26.96, Robust: true, Side: "long", StopMultiplier: 4},
 	"GBPJPY": {WinRate: 0.676, AvgWinBps: 33.21, AvgLossBps: 52.00, Robust: true, Side: "long", StopMultiplier: 4},
@@ -367,27 +384,11 @@ var MeasuredConfluenceStats = map[string]IBSStats{
 	"AUDCAD": {WinRate: 0.686, AvgWinBps: 43.55, AvgLossBps: 21.52, Robust: true, Side: "long", StopMultiplier: 4},
 }
 
-// ConfluenceOnlySymbols: NEITHER IBS nor RSI2 confirms alone here -- only
-// trade when both fire on the same symbol, same day (an individual
-// fallback would have no valid stats entry to use anyway, but these are
-// explicitly excluded from Measured{IBS,RSI2}Stats so the case is
-// unreachable, not merely empty).
-var ConfluenceOnlySymbols = map[string]bool{"XAUUSD": true, "GBPUSD": true, "AUDUSD": true, "WMT": true}
-
-// ConfluenceBoostSymbols: AT LEAST ONE of IBS/RSI2 is already
-// independently confirmed here (not necessarily both -- BRENT/WTI/COPPER
-// and most of the shares below only have RSI2 or IBS alone, not both) --
-// a single-signal day still trades normally at its own confirmed
-// strategy's size; confluence just gets a stronger, separately-measured
-// size on top when both agree, not a gate. A symbol whose OTHER signal
-// isn't independently confirmed simply has no entry in that signal's
-// Measured*Stats table, so firing on it alone safely finds nothing and
-// skips -- no extra check needed here for that.
-var ConfluenceBoostSymbols = map[string]bool{
-	"US100": true, "PLATINUM": true, "BRENT": true, "WTI": true, "COPPER": true,
-	"AAPL": true, "MSFT": true, "NVDA": true, "GOOGL": true, "AMZN": true, "META": true,
-	"AUDCAD": true,
-}
+// Live confluence routing is disabled: the forward execution journal has no
+// closed CONFLUENCE trade with a win. Keep MeasuredConfluenceStats for research,
+// but leave these routing sets empty until confluence records a demo win.
+var ConfluenceOnlySymbols = map[string]bool{}
+var ConfluenceBoostSymbols = map[string]bool{}
 
 const (
 	// MaxRiskPct is a hard ceiling applied after half-Kelly and the
