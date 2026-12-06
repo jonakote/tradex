@@ -13,6 +13,52 @@ project's own promotion rule expects before trusting it in practice.
 Detector: `internal/features/meanreversion.go` (`IBSBps`)
 Harness: `internal/research/mrlab`, `cmd/mrlab`
 
+## Live-instrument coverage audit (2026-12-06)
+
+Checked which of the instruments `tradex execute` is actually running IBS
+live (demo) on right now had ever been through this spec's own validation.
+Live IBS instruments as of 2026-12-06: NATGAS, US100, PLATINUM, XAUUSD,
+GBPUSD, BRENT, WTI, COPPER, J225, SOLUSD, DOGEUSD, plus 13 paused shares.
+Of those, only XAUUSD had ever been tested — the rest were trading live
+with no supporting measurement at all, in either direction.
+
+Tested what local data allowed, using the EXACT live overlay config
+(`ibs_hold: 10`, `ibs_trend_filter_bars: 200`, `ibs_long_below_bps: 2000`,
+cost ~10bp) rather than the v0.1/v0.2 hold-1 tests above — `cmd/stratlab`'s
+R-based IBS backtest needs a per-instrument `-risk-unit-ticks` calibration
+this session didn't have, and guessing produced nonsense R values (e.g.
+XAUUSD -15.341R/trade, maxDD 6805R) on every instrument except one, where
+it happened to look plausible by chance — not trustworthy, so that path
+was abandoned. Used `cmd/mrlab`'s bps-based (scale-invariant) output
+instead, with `-hold 10 -trend-filter-bars 200` as the closest
+approximation mrlab's flags allow (it has no `-strength-exit-bps` flag, so
+this is still not an exact replica of the deployed early-exit rule):
+
+| Instrument | Trades | Full | First half | Second half | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| XAUUSD (live) | 145 | +33bp | +48bp | +25bp | **positive both halves** — live trading has real support, more than the original v0.1 "marginal" read suggested |
+| SOLUSD (live) | 69 | +551bp | +641bp | +88bp | **positive both halves** — kept live |
+| DOGEUSD (live) | 62 | +930bp | +1944bp | -325bp | **not robust, halves disagree wildly** — removed from `docs/examples_watch_forward_daily_crypto_v2.json` and the live process restarted SOLUSD-only |
+| EURUSD (not live) | 108 | +1bp | -3bp | +6bp | not robust |
+| BTCUSDT (not live) | 75 | +6bp | -89bp | +19bp | not robust |
+| ETHUSDT (not live) | 75 | -53bp | +4bp | -70bp | negative — flips from v0.1's "strong, correctly signed" read under this hold=10 overlay; not live so no action needed, but worth remembering before ever adding it |
+
+**Still unvalidated, with no local way to check them:** NATGAS, US100,
+PLATINUM, BRENT, WTI, COPPER, J225. `dukafetch` only covers FX majors/crosses
+and XAUUSD/XAGUSD — no commodity or index coverage — and no Capital.com
+historical-price client exists in this codebase, so there is currently no
+way to backtest these offline. They remain live on pure structural-prior
+trust, not measurement. Building a Capital.com historical-prices fetcher
+(the broker client has no `/api/v1/prices/{epic}` support at all right
+now) is the prerequisite to closing this gap, not something this session
+had time for.
+
+`data/GBPUSD_1d.csv` is still empty — attempted to refetch it via
+`dukafetch`, but the underlying Dukascopy datafeed host timed out from
+this network (confirmed with a direct `curl`, not a tool bug). GBPUSD (live
+in the confluence_longonly config) remains untested; retry the fetch when
+network conditions allow.
+
 ## The idea
 
 Internal Bar Strength is where the close sits inside the bar's own range:

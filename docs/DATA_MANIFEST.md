@@ -10,7 +10,7 @@ is gone. It does NOT let you rerun a lost backtest -- only the
 original file does that. Regenerate after any fetch/refresh and
 commit the diff.
 
-Generated against 37 files in `data/`.
+Generated against 39 files in `data/`.
 
 | file | bytes | rows | date range (UTC) | sha256 |
 |---|---|---|---|---|
@@ -21,6 +21,7 @@ Generated against 37 files in `data/`.
 | `BTCUSDT_1d.csv` | 228,551 | 2867 | 2019-01-01 .. 2026-11-06 | `b9d0827489baeabd` |
 | `BTCUSDT_1h.csv` | 5,381,552 | 68736 | 2019-01-01 .. 2026-11-06 | `70755c8ff9fbc88a` |
 | `BTCUSDT_4h.csv` | 1,356,546 | 17194 | 2019-01-01 .. 2026-11-06 | `3290e5e1fc42de2e` |
+| `DOGEUSDT_1d.csv` | 185,479 | 2712 | 2019-07-05 .. 2026-12-06 | `326845cdc13b01e6` |
 | `ETHUSDT_1d.csv` | 218,163 | 2867 | 2019-01-01 .. 2026-11-06 | `6bee0e02dc62e99c` |
 | `ETHUSDT_1h.csv` | 5,134,202 | 68736 | 2019-01-01 .. 2026-11-06 | `090dc73aa4f8216d` |
 | `ETHUSDT_4h.csv` | 1,294,579 | 17194 | 2019-01-01 .. 2026-11-06 | `4e3783ef3658ac79` |
@@ -43,6 +44,7 @@ Generated against 37 files in `data/`.
 | `GBPJPY_15m_bid_capital_20261204.csv` | 3,705,662 | 72856 | 2024-01-01 .. 2026-12-04 | `744fa1288d331fc5` |
 | `GBPUSD_1d.csv` | 0 | — | — | `**EMPTY FILE**` |
 | `GBPUSD_h1.csv` | 2,688,878 | 52454 | 2018-06-01 .. 2026-10-30 | `db991938d84185f7` |
+| `SOLUSDT_1d.csv` | 164,905 | 2309 | 2020-08-11 .. 2026-12-06 | `760b94d722da5067` |
 | `USDCAD_15m_ask_capital_20261204.csv` | 3,654,759 | 72864 | 2024-01-01 .. 2026-12-04 | `357fe2a4245b530f` |
 | `USDCAD_15m_bid_capital_20261204.csv` | 3,654,759 | 72864 | 2024-01-01 .. 2026-12-04 | `361d8f89c94d16ef` |
 | `USDCAD_d1_duka.csv` | 82,432 | 1563 | 2021-01-03 .. 2025-12-31 | `7f8f1b348c022554` |
