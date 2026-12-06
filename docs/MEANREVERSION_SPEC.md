@@ -59,6 +59,46 @@ this network (confirmed with a direct `curl`, not a tool bug). GBPUSD (live
 in the confluence_longonly config) remains untested; retry the fetch when
 network conditions allow.
 
+## Built the missing fetcher, closed most of the gap (2026-12-06, same session)
+
+`cmd/tradex candles` already existed (`internal/feed/capital.go`'s
+`History()` plus a thin CSV-export wrapper) — no new code was needed,
+just invoking what was already there against NATGAS/US100/PLATINUM/BRENT/
+WTI/COPPER/J225. Two real snags, both resolved: (1) a `to` date in the
+future returns `error.invalid.daterange` from Capital.com, not an
+obviously-future-dated error — easy to misread as a window-size limit;
+stay inside the data vendor's actual last close. (2) COPPER has at least
+two corrupt bars in its 2015 history (`invalid candle OHLC geometry` at
+2015-02-25 and 2015-04-23) that the fetcher correctly refuses to write;
+worked around by starting COPPER's fetch at 2020-01-01 instead of 2015.
+
+Tested all 7 against the same deployed overlay (`-hold 10
+-trend-filter-bars 200`, mrlab bps-based, same caveat as above about not
+exactly replicating the strength-exit rule):
+
+| Instrument | Trades | Full | First half | Second half | Verdict | Action |
+| --- | --- | --- | --- | --- | --- | --- |
+| US100 | 170 | +73bp | +99bp | +36bp | **positive both halves** | kept live (`confluence_both_v2`) |
+| WTI | 109 | +81bp | +33bp | +48bp | **positive both halves** | kept live (`confluence_longonly_v2`) |
+| J225 | 158 | +0bp | -32bp | +22bp | negative, "mean-reversion trap" (49.4% win, 0 net) | **paused** — `examples_watch_forward_daily_standalone_v2.json` is J225-only, so `pause_new_entries: true` on the whole config |
+| NATGAS | 116 | +29bp | -53bp | +41bp | not robust | **paused** — same treatment, `examples_watch_forward_daily_ibs_longonly_v2.json` is NATGAS-only |
+| PLATINUM | 99 | +35bp | -24bp | +85bp | not robust | **removed** from `confluence_both_v2`'s symbol list (US100 kept) |
+| BRENT | 103 | +27bp | +8bp | -32bp | not robust | **removed** from `confluence_longonly_v2`'s symbol list |
+| COPPER | 86 | +14bp | +0bp | +34bp | not robust (shorter 2020-2026 sample too) | **removed** from `confluence_longonly_v2`'s symbol list |
+
+Treated "not robust" here exactly like DOGEUSD above: halves disagreeing
+is the project's own stated bar for rejection, not a judgment call per
+instrument. Caveat carried over from the audit above: this tested the IBS
+long side only, with mrlab's `-hold -trend-filter-bars` approximation of
+the deployed overlay (no `-strength-exit-bps` equivalent), and several of
+these live configs also run RSI2 and/or a short side that were not
+separately tested here.
+
+Net live roster after this pass: XAUUSD, GBPUSD (still untested — data
+fetch blocked, see above), WTI, US100, SOLUSD confirmed/kept; PLATINUM,
+BRENT, COPPER, NATGAS, J225, DOGEUSD removed or paused for lacking
+support under this project's own bar.
+
 ## The idea
 
 Internal Bar Strength is where the close sits inside the bar's own range:

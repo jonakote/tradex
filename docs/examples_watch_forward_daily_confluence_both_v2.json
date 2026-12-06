@@ -1,6 +1,6 @@
 {
   "capital": {
-    "symbols": ["US100", "PLATINUM"],
+    "symbols": ["US100"],
     "interval": "1d"
   },
   "strategies": ["ibs"],
