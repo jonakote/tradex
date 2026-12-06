@@ -37,15 +37,31 @@ more than one instrument. Until then every signal is labelled UNVALIDATED.
 All strategies are currently UNVALIDATED. Measured net expectancy per trade
 (R), realistic cost (FX 7+2 ticks, XAU 500+100, crypto 300+100 on 4h):
 
+**Remeasured 2026-12-05**: the ICT row below was retracted and replaced.
+Checking the original "ICT (FVG) v0.1" EURUSD/XAUUSD/BTC/ETH figures against
+the exact commit that introduced them (`035e5a5`) and the data fixtures
+currently in the repo reproduced a different result on every cell, including
+a sign/verdict flip on EURUSD (claimed −0.047R, actually +0.069R, positive
+both halves). Code is byte-identical at that commit — the published ICT
+numbers were never reproducible from this code+data and are not trustworthy.
+AMN's magnitudes also don't match (doc: −0.113/−0.184/−0.473/−0.343R; actual:
+−0.038/−0.100/−0.114/−0.069R) but the verdict direction (negative on all
+four) happens to be unchanged, so AMN is corrected in place rather than
+flagged as a verdict change. StructureTrend has the same issue — see
+`STRUCTURETREND_SPEC.md` for its full retraction and remeasurement.
+Continuation and TriangleBreakout were independently re-verified and DO
+reproduce exactly; trust those two tables.
+
 | strategy          | EURUSD 1h | XAUUSD 1h  | BTC 4h   | ETH 4h   | verdict |
 |-------------------|-----------|------------|----------|----------|---------|
 | Continuation      | −0.172R   | −0.090R    | —        | —        | negative |
-| ICT (FVG) v0.1    | −0.047R   | +0.003R*   | −0.151R  | −0.182R  | no edge |
-| AMN (Adeel) v0.1  | −0.113R   | −0.184R    | −0.473R  | −0.343R  | negative |
+| ICT (FVG) v0.1 — RETRACTED, see remeasurement below | — | — | — | — | unverifiable |
+| ICT (FVG), remeasured 2026-12-05 (239/218/76/66 trades) | +0.069R (**both halves positive**) | −0.098R | −0.073R | −0.529R | mixed; EURUSD-only positive is not ≥2 instruments, does not clear bar |
+| AMN (Adeel) v0.1, corrected magnitudes (526/419/121/101 trades) | −0.038R | −0.100R | −0.114R | −0.069R | negative |
 | IBS (mean rev.)   | — | signal-vs-drift details below | — | — | instrument-specific |
 | AsianRangeBreakout | — | −0.157R (627 trades; both halves negative) | — | — | negative; reject |
 
-`*` XAUUSD ICT is not robust: halves disagree (−0.020 / +0.016R).
+`*` XAUUSD ICT retracted figure is no longer reported; see remeasured row.
 
 ### EBP 4h research adaptation — negative on Gold, FX and crypto
 
@@ -53,6 +69,13 @@ This is a separately specified 4h execution adaptation, not an exact retest of t
 
 ### v0.2 mechanism-fix round (1h, 2y, EURUSD/XAUUSD/USDJPY exposed data +
 one genuine per-strategy holdout; see each section for detail)
+
+**Not independently reverified in the 2026-12-05 reproducibility audit** —
+this uses a different, shorter 2-year exposed-data window than the v0.1
+full-history tables above, which were checked and found partly
+unreproducible (ICT, StructureTrend). Given that history, treat this table
+too as unverified until someone replays it against the exact window it
+claims to use.
 
 | strategy              | EURUSD    | XAUUSD    | USDJPY    | holdout (fresh instrument) | verdict |
 |-----------------------|-----------|-----------|-----------|------------------------------|---------|
