@@ -42,14 +42,25 @@ type RiskConfig struct {
 	KillSwitchPath string
 }
 
-// DefaultRiskConfig is deliberately conservative: even with 4 live
-// instruments all signalling on the same day, 4 * 2% per-trade cap would
-// be 8% max simultaneous risk — the hard cap sits just above that so a
-// worst-case simultaneous-loss day halts everything, not a slow bleed.
+// DefaultRiskConfig. Per-trade risk is hard-ceilinged at 1% (sizing.go's
+// MaxRiskPct), not the 2% this comment used to assume, so the old
+// MaxOpenPositions: 4 left most of the headroom under HardDailyLossCapPct
+// unused: 4 positions at 1% each is only 4% worst-case simultaneous risk
+// against a 9% hard stop. Widened 2026-12-06 to use that headroom instead
+// of leaving qualified signals blocked for no risk reason: 533 of 617
+// entry_blocked events in data/demo_executions.jsonl (86%) were "max open
+// positions reached" or "max total exposure would be exceeded", not a
+// signal-quality rejection — these are capacity caps on already-vetted
+// setups, not an edge filter, so raising them does not touch win rate.
+// MaxOpenPositions: 8 keeps worst-case simultaneous risk (8%) still under
+// the 9% hard daily stop, which still force-closes everything if actually
+// breached. MaxTotalExposurePct governs committed margin/leverage headroom,
+// not loss risk (stops cap that regardless of position size), so raising
+// it to 45 only relaxes capital efficiency, not risk-of-ruin.
 func DefaultRiskConfig() RiskConfig {
 	return RiskConfig{
-		MaxOpenPositions:    4,
-		MaxTotalExposurePct: 25, // committed margin, not risk — leveraged instruments need headroom
+		MaxOpenPositions:    8,
+		MaxTotalExposurePct: 45, // committed margin, not risk — leveraged instruments need headroom
 		SoftDailyLossCapPct: 5,
 		HardDailyLossCapPct: 9,
 		StatePath:           "data/risk_state.json",
