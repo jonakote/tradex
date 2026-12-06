@@ -1766,3 +1766,101 @@
 {"at":"2026-12-05T00:40:20Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
 {"at":"2026-12-05T00:51:39Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":8.092987250612838,"symbol":"USDCHF"}
 {"at":"2026-12-05T00:55:19Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T09:34:40Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. NATURALGAS is currently closed. Timetable in place: UTC; Mon - 22:00, 23:00 -; Tue - 22:00, 23:00 -; Wed - 22:00, 23:00 -; Thu - 22:00, 23:00 -; Fri - 22:00; Sun 23:00 -.\"}","event":"entry_failed","symbol":"NATGAS"}
+{"at":"2026-12-05T09:34:43Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. PLATINUM is currently closed. Timetable in place: UTC; Mon - 21:59, 23:00 -; Tue - 21:59, 23:00 -; Wed - 21:59, 23:00 -; Thu - 21:59, 23:00 -; Fri - 21:59; Sun 23:00 -.\"}","event":"entry_failed","symbol":"PLATINUM"}
+{"at":"2026-12-05T09:34:51Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T09:34:55Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T09:49:57Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T10:04:57Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T10:19:57Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T10:34:52Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. NATURALGAS is currently closed. Timetable in place: UTC; Mon - 22:00, 23:00 -; Tue - 22:00, 23:00 -; Wed - 22:00, 23:00 -; Thu - 22:00, 23:00 -; Fri - 22:00; Sun 23:00 -.\"}","event":"entry_failed","symbol":"NATGAS"}
+{"at":"2026-12-05T10:35:08Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. PLATINUM is currently closed. Timetable in place: UTC; Mon - 21:59, 23:00 -; Tue - 21:59, 23:00 -; Wed - 21:59, 23:00 -; Thu - 21:59, 23:00 -; Fri - 21:59; Sun 23:00 -.\"}","event":"entry_failed","symbol":"PLATINUM"}
+{"at":"2026-12-05T10:36:00Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T10:36:17Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T10:49:58Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T11:04:59Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T11:19:57Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T11:34:50Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. NATURALGAS is currently closed. Timetable in place: UTC; Mon - 22:00, 23:00 -; Tue - 22:00, 23:00 -; Wed - 22:00, 23:00 -; Thu - 22:00, 23:00 -; Fri - 22:00; Sun 23:00 -.\"}","event":"entry_failed","symbol":"NATGAS"}
+{"at":"2026-12-05T11:35:04Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. PLATINUM is currently closed. Timetable in place: UTC; Mon - 21:59, 23:00 -; Tue - 21:59, 23:00 -; Wed - 21:59, 23:00 -; Thu - 21:59, 23:00 -; Fri - 21:59; Sun 23:00 -.\"}","event":"entry_failed","symbol":"PLATINUM"}
+{"at":"2026-12-05T11:35:50Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T11:36:07Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T11:49:57Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T12:04:57Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T12:19:58Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T12:34:49Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. NATURALGAS is currently closed. Timetable in place: UTC; Mon - 22:00, 23:00 -; Tue - 22:00, 23:00 -; Wed - 22:00, 23:00 -; Thu - 22:00, 23:00 -; Fri - 22:00; Sun 23:00 -.\"}","event":"entry_failed","symbol":"NATGAS"}
+{"at":"2026-12-05T12:34:59Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. PLATINUM is currently closed. Timetable in place: UTC; Mon - 21:59, 23:00 -; Tue - 21:59, 23:00 -; Wed - 21:59, 23:00 -; Thu - 21:59, 23:00 -; Fri - 21:59; Sun 23:00 -.\"}","event":"entry_failed","symbol":"PLATINUM"}
+{"at":"2026-12-05T12:35:52Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T12:36:08Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T12:49:56Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T13:04:57Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T13:19:56Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T13:34:54Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. NATURALGAS is currently closed. Timetable in place: UTC; Mon - 22:00, 23:00 -; Tue - 22:00, 23:00 -; Wed - 22:00, 23:00 -; Thu - 22:00, 23:00 -; Fri - 22:00; Sun 23:00 -.\"}","event":"entry_failed","symbol":"NATGAS"}
+{"at":"2026-12-05T13:35:01Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. PLATINUM is currently closed. Timetable in place: UTC; Mon - 21:59, 23:00 -; Tue - 21:59, 23:00 -; Wed - 21:59, 23:00 -; Thu - 21:59, 23:00 -; Fri - 21:59; Sun 23:00 -.\"}","event":"entry_failed","symbol":"PLATINUM"}
+{"at":"2026-12-05T13:35:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T13:35:56Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T13:49:57Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T14:04:57Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T14:19:57Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T14:34:53Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. NATURALGAS is currently closed. Timetable in place: UTC; Mon - 22:00, 23:00 -; Tue - 22:00, 23:00 -; Wed - 22:00, 23:00 -; Thu - 22:00, 23:00 -; Fri - 22:00; Sun 23:00 -.\"}","event":"entry_failed","symbol":"NATGAS"}
+{"at":"2026-12-05T14:35:06Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. PLATINUM is currently closed. Timetable in place: UTC; Mon - 21:59, 23:00 -; Tue - 21:59, 23:00 -; Wed - 21:59, 23:00 -; Thu - 21:59, 23:00 -; Fri - 21:59; Sun 23:00 -.\"}","event":"entry_failed","symbol":"PLATINUM"}
+{"at":"2026-12-05T14:35:59Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T14:36:19Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T14:49:58Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T15:04:58Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T15:19:56Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T15:34:52Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. NATURALGAS is currently closed. Timetable in place: UTC; Mon - 22:00, 23:00 -; Tue - 22:00, 23:00 -; Wed - 22:00, 23:00 -; Thu - 22:00, 23:00 -; Fri - 22:00; Sun 23:00 -.\"}","event":"entry_failed","symbol":"NATGAS"}
+{"at":"2026-12-05T15:35:09Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. PLATINUM is currently closed. Timetable in place: UTC; Mon - 21:59, 23:00 -; Tue - 21:59, 23:00 -; Wed - 21:59, 23:00 -; Thu - 21:59, 23:00 -; Fri - 21:59; Sun 23:00 -.\"}","event":"entry_failed","symbol":"PLATINUM"}
+{"at":"2026-12-05T15:35:48Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T15:36:07Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T15:49:57Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T16:16:10Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. NATURALGAS is currently closed. Timetable in place: UTC; Mon - 22:00, 23:00 -; Tue - 22:00, 23:00 -; Wed - 22:00, 23:00 -; Thu - 22:00, 23:00 -; Fri - 22:00; Sun 23:00 -.\"}","event":"entry_failed","symbol":"NATGAS"}
+{"at":"2026-12-05T16:16:25Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. PLATINUM is currently closed. Timetable in place: UTC; Mon - 21:59, 23:00 -; Tue - 21:59, 23:00 -; Wed - 21:59, 23:00 -; Thu - 21:59, 23:00 -; Fri - 21:59; Sun 23:00 -.\"}","event":"entry_failed","symbol":"PLATINUM"}
+{"at":"2026-12-05T16:17:03Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T16:17:15Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T16:32:18Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T16:47:17Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T17:02:18Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T17:16:26Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. NATURALGAS is currently closed. Timetable in place: UTC; Mon - 22:00, 23:00 -; Tue - 22:00, 23:00 -; Wed - 22:00, 23:00 -; Thu - 22:00, 23:00 -; Fri - 22:00; Sun 23:00 -.\"}","event":"entry_failed","symbol":"NATGAS"}
+{"at":"2026-12-05T17:16:39Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. PLATINUM is currently closed. Timetable in place: UTC; Mon - 21:59, 23:00 -; Tue - 21:59, 23:00 -; Wed - 21:59, 23:00 -; Thu - 21:59, 23:00 -; Fri - 21:59; Sun 23:00 -.\"}","event":"entry_failed","symbol":"PLATINUM"}
+{"at":"2026-12-05T17:17:38Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T17:17:52Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T17:32:18Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T17:47:19Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T21:49:00Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-05T21:49:12Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-05T21:49:12Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T21:49:26Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-05T21:49:38Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-05T21:49:38Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-05T21:49:53Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-05T21:50:05Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-05T21:50:05Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-05T22:03:11Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. NATURALGAS is currently closed. Timetable in place: UTC; Mon - 22:00, 23:00 -; Tue - 22:00, 23:00 -; Wed - 22:00, 23:00 -; Thu - 22:00, 23:00 -; Fri - 22:00; Sun 23:00 -.\"}","event":"entry_failed","symbol":"NATGAS"}
+{"at":"2026-12-05T22:07:16Z","error":"Get \"https://demo-api-capital.backend-capital.com/api/v1/positions\": net/http: TLS handshake timeout","event":"broker_positions_check_failed"}
+{"at":"2026-12-05T22:07:46Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-05T22:08:08Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T22:08:42Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T22:18:53Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T22:33:58Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T22:48:56Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T23:02:58Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. NATURALGAS is currently closed. Timetable in place: UTC; Mon - 22:00, 23:00 -; Tue - 22:00, 23:00 -; Wed - 22:00, 23:00 -; Thu - 22:00, 23:00 -; Fri - 22:00; Sun 23:00 -.\"}","event":"entry_failed","symbol":"NATGAS"}
+{"at":"2026-12-05T23:03:14Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. PLATINUM is currently closed. Timetable in place: UTC; Mon - 21:59, 23:00 -; Tue - 21:59, 23:00 -; Wed - 21:59, 23:00 -; Thu - 21:59, 23:00 -; Fri - 21:59; Sun 23:00 -.\"}","event":"entry_failed","symbol":"PLATINUM"}
+{"at":"2026-12-05T23:04:00Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T23:04:16Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T23:18:54Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T23:33:55Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-05T23:48:56Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-06T00:02:56Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. NATURALGAS is currently closed. Timetable in place: UTC; Mon - 22:00, 23:00 -; Tue - 22:00, 23:00 -; Wed - 22:00, 23:00 -; Thu - 22:00, 23:00 -; Fri - 22:00; Sun 23:00 -.\"}","event":"entry_failed","symbol":"NATGAS"}
+{"at":"2026-12-06T00:03:11Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. PLATINUM is currently closed. Timetable in place: UTC; Mon - 21:59, 23:00 -; Tue - 21:59, 23:00 -; Wed - 21:59, 23:00 -; Thu - 21:59, 23:00 -; Fri - 21:59; Sun 23:00 -.\"}","event":"entry_failed","symbol":"PLATINUM"}
+{"at":"2026-12-06T00:03:47Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-06T00:04:02Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-06T00:18:55Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-06T00:33:54Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-06T00:48:54Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-06T01:02:54Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. NATURALGAS is currently closed. Timetable in place: UTC; Mon - 22:00, 23:00 -; Tue - 22:00, 23:00 -; Wed - 22:00, 23:00 -; Thu - 22:00, 23:00 -; Fri - 22:00; Sun 23:00 -.\"}","event":"entry_failed","symbol":"NATGAS"}
+{"at":"2026-12-06T01:03:10Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. PLATINUM is currently closed. Timetable in place: UTC; Mon - 21:59, 23:00 -; Tue - 21:59, 23:00 -; Wed - 21:59, 23:00 -; Thu - 21:59, 23:00 -; Fri - 21:59; Sun 23:00 -.\"}","event":"entry_failed","symbol":"PLATINUM"}
+{"at":"2026-12-06T01:03:47Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-06T01:04:00Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-06T01:18:54Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-06T01:33:54Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-06T01:48:55Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
