@@ -1,6 +1,6 @@
 {
   "capital": {
-    "symbols": ["SOLUSD"],
+    "symbols": ["SOLUSD", "ADAUSD", "DOGEUSD"],
     "interval": "1d"
   },
   "strategies": ["ibs"],

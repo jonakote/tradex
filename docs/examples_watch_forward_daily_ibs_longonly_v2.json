@@ -4,7 +4,6 @@
     "interval": "1d"
   },
   "strategies": ["ibs"],
-  "pause_new_entries": true,
   "ibs_hold": 10,
   "ibs_long_below_bps": 2000,
   "ibs_short_above_bps": 0,

@@ -161,6 +161,15 @@ var MeasuredIBSStats = map[string]IBSStats{
 	// entries -- crypto's larger moves need the same room to revert.
 	"SOLUSD":  {WinRate: 0.585, AvgWinBps: 395.13, AvgLossBps: 435.19, Robust: true, Side: "long", StopMultiplier: 4},
 	"DOGEUSD": {WinRate: 0.597, AvgWinBps: 395.42, AvgLossBps: 506.11, Robust: true, Side: "long", StopMultiplier: 4},
+	// ADAUSD was excluded in breadth round 8 for too thin a sample
+	// (14-19 trades/half at the time). Re-measured 2026-12-07 with a
+	// longer Binance-sourced history (cmd/ibsv2, same v0.2 overlay,
+	// split 2023-11-10): 86/75 trades pre/post split, both halves'
+	// drift-adjusted edge positive (+168.02/+50.77bp) -- clears the
+	// >=30-trades/half bar this time. XRPUSD/AVAXUSD were re-checked
+	// the same way and still flip sign post-split (-5.24bp and
+	// -39.14bp respectively) -- correctly stay excluded.
+	"ADAUSD": {WinRate: 0.652, AvgWinBps: 446.02, AvgLossBps: 432.61, Robust: true, Side: "long", StopMultiplier: 4},
 }
 
 // MeasuredRSI2Stats: Connors' 2-period RSI mean-reversion, same v0.2

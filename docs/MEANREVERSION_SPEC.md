@@ -161,6 +161,69 @@ a live `GET /api/v1/markets/{epic}` broker-size verification first, not
 just a backtest. Left untouched this session; a natural next expansion
 target if this one proves out.
 
+## Correction: mrlab gave false negatives, redone with the right tool (2026-12-07, same session)
+
+Found this mid-expansion, cross-checking against `internal/execution/sizing.go`'s
+`MeasuredIBSStats` table (the project's actual production-promotion ledger)
+and noticing it already marked NATGAS, PLATINUM, COPPER, DOGEUSD, US500,
+US30, WTI, and XAUUSD `Robust: true` — directly contradicting several of
+today's `mrlab`-based "not robust" verdicts above (NATGAS, PLATINUM, COPPER,
+DOGEUSD) that had already led to real config changes (pausing NATGAS,
+removing PLATINUM/COPPER/DOGEUSD from live configs).
+
+Root cause: `cmd/mrlab`'s `-hold -trend-filter-bars` flags, used throughout
+this session as an approximation of the deployed overlay, have no
+equivalent of `ibs_strength_exit_bps` (the real exit rule) and force every
+trade to the full hold length. The real tool, `cmd/ibsv2`, confirmed
+average hold is only ~1.7-2.0 bars (the strength exit fires on ~100% of
+trades) — nothing like mrlab's forced 10-bar hold. mrlab was measuring an
+entirely different, much slower-exiting strategy than what's actually
+deployed, and its numbers cannot be trusted for anything with a
+strength-exit rule. `cmd/ibsv2` also reports drift-adjusted edge (mean
+return minus a same-N random-entry baseline), the project's real
+robustness metric, not raw mean return — mrlab reports raw return only.
+
+Redid every symbol touched this session through `cmd/ibsv2 -side long
+-split-date 2023-11-10` (the methodology `MeasuredIBSStats`'s own comments
+cite), reading the drift-adjusted `edge` column, both halves:
+
+| Instrument | Pre-split edge | Post-split edge | Verdict | Correction |
+| --- | --- | --- | --- | --- |
+| NATGAS | +13.71bp | +7.08bp | robust | **restored** — unpaused `ibs_longonly_v2` |
+| PLATINUM | +27.75bp | +79.98bp | robust | **restored** — back in `confluence_both_v2` |
+| COPPER | +15.66bp | +27.40bp | robust | **restored** — back in `confluence_longonly_v2` |
+| DOGEUSD | +488.68bp | +35.97bp | robust | **restored** — back in `crypto_v2` |
+| US100 (both sides) | +15.82bp | +19.77bp | robust | no change, already live |
+| US500 | +1.14bp | +16.45bp | robust (thin pre-split) | no change, already live |
+| US30 | +3.04bp | +11.46bp | robust (thin pre-split) | no change, already live |
+| XAUUSD | -1.25bp | +9.52bp | **not robust by this exact test** — but carries `Robust: true` in `MeasuredIBSStats` from the project's own prior, presumably differently-windowed measurement. Left live, flagged below, not touched on a single re-test. |
+| WTI | +26.61bp | -46.85bp | **not robust by this exact test** — same situation as XAUUSD, carries `Robust: true` in the production ledger already. Left live, flagged below. |
+| SOLUSD | +243.61bp | +78.10bp | robust | no change |
+| ADAUSD | +168.02bp | +50.77bp | robust, clears the >=30-trades/half bar this time (round 8 rejected it only for sample thinness) | **added** to `MeasuredIBSStats`/`crypto_v2`, now actually tradeable (was in the config but not sized before this) |
+| COTTON | +48.94bp | -113.30bp | not robust | **removed** from `confluence_longonly_v2` — today's earlier addition was wrong, mrlab's fault |
+| XRPUSD, AVAXUSD | positive pre-split | negative post-split | not robust | re-confirmed correctly excluded (same verdict mrlab gave, for once) |
+| BRENT, GBPUSD, J225 | — | — | not robust under ibsv2 too | no change — mrlab happened to get these three right |
+
+**Open discrepancy, not resolved, flagged rather than acted on alone:**
+XAUUSD and WTI fail a same-methodology, same-split-date retest done today,
+yet both carry `Robust: true` in `MeasuredIBSStats` from earlier research
+that likely used a different window or split point before more recent data
+existed. Both are currently live. This needs a deliberate re-measurement
+(not a drive-by correction) before touching either — XAUUSD in particular
+is this spec's own flagship instrument. Left exactly as-is pending that.
+
+Net roster after this correction: `confluence_longonly_v2` = [XAUUSD, WTI,
+US500, US30, COPPER], `confluence_both_v2` = [US100, PLATINUM],
+`ibs_longonly_v2` = [NATGAS] (unpaused), `crypto_v2` = [SOLUSD, ADAUSD,
+DOGEUSD], `standalone_v2` = [J225] (still paused). All 9 watchdog processes
+restarted and confirmed via their own banners' `tradeable` line.
+
+Lesson for next time: `cmd/ibsv2`/`cmd/rsi2v2` are the only tools that
+replicate the deployed overlay's exit rule; `mrlab` is a cruder, older
+harness that should not be used to make live promotion/demotion decisions
+on anything with a strength-exit rule, confluence, or swap cost. Use it
+only for the oldest, simplest hold-N-bars v0.1 checks this doc opens with.
+
 ## The idea
 
 Internal Bar Strength is where the close sits inside the bar's own range:

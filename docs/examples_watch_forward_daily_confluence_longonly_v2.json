@@ -1,6 +1,6 @@
 {
   "capital": {
-    "symbols": ["XAUUSD", "WTI", "US500", "US30"],
+    "symbols": ["XAUUSD", "WTI", "US500", "US30", "COPPER"],
     "interval": "1d"
   },
   "strategies": ["ibs"],

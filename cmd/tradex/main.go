@@ -742,6 +742,10 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return runCandles(args[1:], stdout, stderr)
 	}
 
+	if len(args) >= 1 && args[0] == "markets" {
+		return runMarkets(args[1:], stdout, stderr)
+	}
+
 	if len(args) >= 1 && args[0] == "outcomes" {
 		return runOutcomes(args[1:], stdout, stderr)
 	}

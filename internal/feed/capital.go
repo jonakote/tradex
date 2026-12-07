@@ -400,6 +400,20 @@ func (c *Capital) MarketStatus(ctx context.Context, symbol string) (string, erro
 	return response.Snapshot.MarketStatus, nil
 }
 
+// MarketDetails returns the raw GET /api/v1/markets/{epic} payload for
+// manual inspection -- dealingRules.minDealSize and minControlledRiskStopDistance
+// in particular, which must be verified live before any instrument gets a
+// MinDealSize entry in internal/instrument (see that file's comments for
+// the established convention: no entry means the broker-minimum-lot floor
+// in risk.go's SizeToStop is silently skipped).
+func (c *Capital) MarketDetails(ctx context.Context, symbol string) ([]byte, error) {
+	epic, ok := instrument.CapitalEpic(symbol)
+	if !ok {
+		return nil, fmt.Errorf("feed: no verified capital.com epic for %s", symbol)
+	}
+	return c.authed(ctx, capitalPathMarkets+"/"+epic, nil)
+}
+
 // fetch performs one candle request and converts the payload.
 func (c *Capital) fetch(ctx context.Context, symbol string, query url.Values,
 	tolerateEmpty bool) ([]domain.Candle, error) {

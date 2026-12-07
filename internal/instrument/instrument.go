@@ -308,6 +308,29 @@ func MinDealSize(symbol string) float64 {
 		return 0.01
 	case "AAPL", "TSLA", "NVDA", "AMZN", "GOOGL", "JPM", "JNJ", "XOM", "WMT", "V", "KO":
 		return 0.1
+	case "PALLADIUM":
+		// Verified live via GET /api/v1/markets/PALLADIUM dealingRules
+		// on 2026-12-07, added while expanding the IBS mean-reversion
+		// instrument roster past the original FX/XAU research universe.
+		return 0.01
+	case "WHEAT", "CORN":
+		return 0.1 // verified live via GET /api/v1/markets/{epic} on 2026-12-07
+	case "SOYBEAN":
+		return 0.01 // verified live via GET /api/v1/markets/SOYBEAN on 2026-12-07
+	case "COTTON":
+		return 100 // verified live via GET /api/v1/markets/USCOTTON on 2026-12-07
+	case "DE40":
+		return 0.001 // verified live via GET /api/v1/markets/DE40 on 2026-12-07
+	case "FR40", "UK100":
+		return 0.01 // verified live via GET /api/v1/markets/{epic} on 2026-12-07
+	case "ETHUSD":
+		return 0.001 // verified live via GET /api/v1/markets/ETHUSD on 2026-12-07
+	case "ADAUSD":
+		return 10 // verified live via GET /api/v1/markets/ADAUSD on 2026-12-07
+	case "LTCUSD", "AVAXUSD":
+		return 0.1 // verified live via GET /api/v1/markets/{epic} on 2026-12-07
+	case "DOTUSD":
+		return 1 // verified live via GET /api/v1/markets/DOTUSD on 2026-12-07
 	}
 	return 0
 }
