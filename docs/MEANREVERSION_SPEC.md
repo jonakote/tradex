@@ -125,6 +125,42 @@ all confirmed positive both halves (long side; US100 both sides). No
 remaining instrument is trading on assumption. Paused for cause: NATGAS,
 J225. Removed for cause: PLATINUM, BRENT, COPPER, GBPUSD, DOGEUSD.
 
+## Expansion pass: found 2 new confirmed instruments (2026-12-07, same session)
+
+Audits above were defensive (prune what's broken). This pass went
+looking for new signal instead, to offset the frequency lost from
+pruning — the standing goal is more frequency without sacrificing win
+rate, and that has to come from genuinely new evidence, not from
+loosening the bar.
+
+Searched `internal/instrument/instrument.go` for symbols that are
+already venue-verified AND already have a `MinDealSize` entry (i.e.
+immediately tradeable with zero extra broker-verification work) but
+aren't in any live config: US500, US30 (indices), BTCUSD, XRPUSD
+(crypto, via Binance USDT proxies). Tested all 4 against the same
+overlay as everything above:
+
+| Instrument | Trades | Full | First half | Second half | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| US500 | 176 | +27bp | +29bp | +13bp | **positive both halves** — added to `confluence_longonly_v2` |
+| US30 | 172 | +21bp | +17bp | +11bp | **positive both halves** — added to `confluence_longonly_v2` |
+| BTCUSD (BTCUSDT proxy) | 75 | -3bp | -99bp | +9bp | negative, not added |
+| XRPUSD (XRPUSDT proxy) | 65 | -2bp | +12bp | -193bp | negative, not added |
+
+`confluence_longonly_v2` is now `[XAUUSD, WTI, US500, US30]`, restarted
+and confirmed via its banner. Note US500/US30 are correlated with each
+other and with US100 (already live in `confluence_both_v2`) — three
+correlated US-equity-index IBS positions can now fire together; the
+position/exposure caps raised earlier (8 positions / 45%) are the
+backstop for that, not a separate control added here.
+
+Other registered-but-unverified instruments exist (PALLADIUM, WHEAT,
+CORN, SOYBEAN, COTTON, DE40, FR40, UK100, ETHUSD, ADAUSD, LTCUSD,
+DOTUSD, AVAXUSD) but lack a `MinDealSize` entry — adding them would need
+a live `GET /api/v1/markets/{epic}` broker-size verification first, not
+just a backtest. Left untouched this session; a natural next expansion
+target if this one proves out.
+
 ## The idea
 
 Internal Bar Strength is where the close sits inside the bar's own range:

@@ -10,7 +10,7 @@ is gone. It does NOT let you rerun a lost backtest -- only the
 original file does that. Regenerate after any fetch/refresh and
 commit the diff.
 
-Generated against 46 files in `data/`.
+Generated against 49 files in `data/`.
 
 | file | bytes | rows | date range (UTC) | sha256 |
 |---|---|---|---|---|
@@ -51,6 +51,8 @@ Generated against 46 files in `data/`.
 | `PLATINUM_1d.csv` | 158,938 | 3247 | 2015-01-02 .. 2026-12-01 | `2b0a58a98073f680` |
 | `SOLUSDT_1d.csv` | 164,905 | 2309 | 2020-08-11 .. 2026-12-06 | `760b94d722da5067` |
 | `US100_1d.csv` | 181,291 | 3654 | 2015-01-02 .. 2026-12-01 | `bb836d4ed68baf61` |
+| `US30_1d.csv` | 186,733 | 3651 | 2015-01-02 .. 2026-12-01 | `73815e3db0cf7483` |
+| `US500_1d.csv` | 172,451 | 3672 | 2015-01-01 .. 2026-12-01 | `6c14a29efb883924` |
 | `USDCAD_15m_ask_capital_20261204.csv` | 3,654,759 | 72864 | 2024-01-01 .. 2026-12-04 | `357fe2a4245b530f` |
 | `USDCAD_15m_bid_capital_20261204.csv` | 3,654,759 | 72864 | 2024-01-01 .. 2026-12-04 | `361d8f89c94d16ef` |
 | `USDCAD_d1_duka.csv` | 82,432 | 1563 | 2021-01-03 .. 2025-12-31 | `7f8f1b348c022554` |
@@ -60,3 +62,4 @@ Generated against 46 files in `data/`.
 | `XAUUSD_1d.csv` | 196,842 | 3514 | 2015-01-02 .. 2026-11-01 | `5d68f14f602aa576` |
 | `XAUUSD_4h.csv` | 845,261 | 15089 | 2017-05-01 .. 2026-10-30 | `988ac3ebf93d75bd` |
 | `XAUUSD_h1.csv` | 2,771,062 | 49859 | 2018-06-01 .. 2026-10-30 | `2b45c412364520ae` |
+| `XRPUSDT_1d.csv` | 196,658 | 2898 | 2019-01-01 .. 2026-12-07 | `e02d79c0267b60f2` |
