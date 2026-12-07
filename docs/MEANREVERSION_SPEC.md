@@ -99,6 +99,32 @@ fetch blocked, see above), WTI, US100, SOLUSD confirmed/kept; PLATINUM,
 BRENT, COPPER, NATGAS, J225, DOGEUSD removed or paused for lacking
 support under this project's own bar.
 
+## Closed the remaining open risk (2026-12-07, same session)
+
+GBPUSD: Dukascopy was unreachable, but `tradex candles` (Capital.com) got
+it on the second try — the 2015-01-01 start hit the same corrupt-bar
+problem seen on COPPER (`invalid candle OHLC geometry` at
+2015-11-16), worked around by starting at 2016-01-01. Tested: 113 trades,
+46.9% win, **-14 bps/trade, negative** — "a high win rate that loses"
+doesn't apply here (sub-50% win too), just a clean loser. **Removed from
+`confluence_longonly_v2`** (now `[XAUUSD, WTI]` only), process restarted
+and confirmed via its own banner.
+
+RSI2/short-side gap: re-read every live config's `strategies` array
+directly instead of assuming from the presence of `rsi2_*` keys. Only
+`daily_standalone_v2.json` (J225, already paused) has `rsi2` in its
+`strategies` list — every other live config is `["ibs"]` only, so the
+`rsi2_*` fields sitting in `confluence_both_v2`/`confluence_longonly_v2`
+are inert, not a live gap. `confluence_both_v2` does run IBS on both
+sides for US100 (`ibs_short_above_bps: 8000`) — tested the short side
+specifically: 52 trades, 48.1% win, +28bps, confirms in both halves
+alongside the long side. No changes needed there.
+
+Live IBS roster is now fully evidence-backed: XAUUSD, WTI, US100, SOLUSD
+all confirmed positive both halves (long side; US100 both sides). No
+remaining instrument is trading on assumption. Paused for cause: NATGAS,
+J225. Removed for cause: PLATINUM, BRENT, COPPER, GBPUSD, DOGEUSD.
+
 ## The idea
 
 Internal Bar Strength is where the close sits inside the bar's own range:
