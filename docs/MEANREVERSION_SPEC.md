@@ -224,6 +224,50 @@ harness that should not be used to make live promotion/demotion decisions
 on anything with a strength-exit rule, confluence, or swap cost. Use it
 only for the oldest, simplest hold-N-bars v0.1 checks this doc opens with.
 
+## XAUUSD/WTI resolved: one was never a real conflict, the other is real (2026-12-07, same session)
+
+**XAUUSD was never actually contradicted — it's structurally inert, by
+design, not by accident.** `internal/execution/sizing.go` marks XAUUSD
+"CONFLUENCE-ONLY" (its IBS-alone edge sign-flips; only the IBS+RSI2
+agreement bucket is validated), but `ConfluenceOnlySymbols`/
+`ConfluenceBoostSymbols` are both empty maps with an explicit comment:
+"Live confluence routing is disabled: the forward execution journal has
+no closed CONFLUENCE trade with a win. Keep MeasuredConfluenceStats for
+research, but leave these routing sets empty until confluence records a
+demo win." That's a deliberate prior decision, not a bug — left exactly
+as-is, not touched. Combined with XAUUSD having no `MeasuredIBSStats`
+entry at all, this means XAUUSD's `execute.go` dispatch falls through
+every case and silently drops every signal (`continue`) — confirmed via
+`data/demo_executions.jsonl`: zero XAUUSD events, ever. It was listed as
+"tradeable" in the startup banner (true only because it has a
+`MeasuredConfluenceStats` entry) while mechanically never placing a
+single order. Today's "not robust" IBS-alone retest is simply consistent
+with why it was marked confluence-only in the first place — there was
+never a real disagreement to reconcile. **Removed XAUUSD from
+`confluence_longonly_v2`** since it contributed nothing and the
+"tradeable" banner was misleading about it.
+
+**WTI is a real, confirmed regression — removed.** Re-ran `cmd/ibsv2`
+across 5 different split dates (2022-06-01 through 2024-01-01) to rule
+out one-split-point noise: post-split edge is negative at every single
+one (-17.74, -23.23, -24.58, -39.93bp), consistently, not a fluke of
+where the line is drawn. WTI's `MeasuredIBSStats` entry (`Robust: true`,
+measured in an earlier session) no longer reflects current data — the
+edge has genuinely decayed or the regime has shifted since that
+measurement. Treated this the same as every other "not robust" verdict
+this session: **removed from `confluence_longonly_v2`** despite
+disagreeing with the production ledger, because a fresh, properly-tooled,
+multi-split-date retest is stronger evidence than an older single-point
+measurement. `MeasuredIBSStats`'s WTI entry itself was deliberately left
+untouched (not deleted) — this needs its own dedicated pass to decide
+whether to update/retire the ledger entry, not a drive-by edit while
+fixing a live config.
+
+`confluence_longonly_v2` is now `[US500, US30, COPPER]`. Restarted,
+confirmed via its banner. Net: the one standing "open discrepancy" from
+the correction above is now fully resolved — one side was a
+misunderstanding (XAUUSD), the other was real and acted on (WTI).
+
 ## The idea
 
 Internal Bar Strength is where the close sits inside the bar's own range:
