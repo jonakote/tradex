@@ -1361,6 +1361,53 @@ project's current measurement rigor, and every live config reflects a
 positive, both-halves-robust (or explicitly thin-but-real, per ADAUSD's
 documented exception) result.
 
+## SessionBreakout ("London breakout"): sourced, built, and rejected once the fill assumption was made honest (2026-12-08)
+
+Sourced externally (several published guides converge on the same rule:
+mark the 00:00-08:00 UTC range, enter on the first 08:00-12:00 breakout,
+stop on the opposite side, target one range-width, exit by 16:00 UTC if
+neither hits) -- a genuinely different mechanism from everything else in
+this project (trend/breakout, not mean-reversion). First backtest, which
+filled the entry AT the range level plus spread (a resting-stop-order
+assumption): EURUSD, GBPUSD, and XAUUSD all both-halves-positive on 1h
+data, split 2023-11-10, matching a published external study's figures
+closely enough to look like a real, independently-corroborated edge.
+
+**That fill assumption doesn't match how this project actually trades.**
+Every live detector here (`scan.Detector`) only sees CLOSED bars and
+places a MARKET order once a signal is confirmed -- there is no
+resting-stop-order mechanism anywhere in this codebase. The honest fill
+is at the confirming bar's CLOSE, not at the range boundary it crossed.
+Redid the backtest with that fix (entry = signal bar's close, real
+spread, same stop/target geometry) before writing any execute.go wiring,
+and the result changed completely:
+
+| Instrument | Pre-split | Post-split | Verdict |
+| --- | --- | --- | --- |
+| EURUSD | +0.28 pips | +0.54 pips | technically both positive, but sub-1-pip -- indistinguishable from noise/slippage |
+| GBPUSD | -1.18 pips | -0.89 pips | negative both halves, clean loser |
+| XAUUSD | -2.17bp | +4.85bp | sign-flip |
+
+**Not deployed.** Only EURUSD keeps its sign, and by a margin thinner
+than any latency/slippage this project has ever had to account for
+elsewhere -- not a basis for live orders. Built
+`internal/features/session_breakout.go` and the underlying
+`DetectSessionBreakout` function as documented, unvalidated research
+infrastructure (same convention as `AsianRangeBreakout`): no
+`scan.Detector` wrapper, no `execute.go` wiring, no `MeasuredStats` entry,
+no config, no watchdog entry. If re-tested later, the fill-price
+assumption above is the first thing to get right -- this project's own
+history (`mrlab` vs `ibsv2`, the RSI2OVERNIGHT smoothing bug) is a
+pattern of exactly this mistake: an unrealistically generous execution
+assumption making a non-edge look real.
+
+GEX/gamma-wall strategies (the mechanism behind the "Trading Circle"
+product category) remain explicitly out of scope: Capital.com's feed has
+no options chain data, only OHLC and top-of-book, so there is nothing to
+compute GEX from without adding a paid third-party data source.
+
 ## Sources
+
+[2] Multiple published "Opening Range Breakout" / "London breakout" guides (velotrade.com, patternswizard.com, tesseratrades.com, onforex.co) -- converge on the same rule set, cross-checked rather than cited to one source.
 
 [1] https://www.youtube.com/watch?v=OCNj3jRoogM — Asian Range Breakout Strategy: Don’t Trade Gold Without This Setup
