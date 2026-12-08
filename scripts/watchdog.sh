@@ -72,3 +72,13 @@ check_and_restart "docs/examples_watch_forward_intraday_stochastic_overnight_v1.
 # Added 2026-11-29: fourth intraday variant, Stochastic %K, NY/London
 # overlap session (12-16 UTC), CADJPY/AUDNZD.
 check_and_restart "docs/examples_watch_forward_intraday_stochastic_ny_v1.json" "data/execute_examples_watch_forward_intraday_stochastic_ny_v1.log"
+# BREAKOUT (BTCUSD) re-measured 2026-12-08 on fresh 2020-11 to 2026-12-08
+# Capital.com daily data, split 2023-11-10: still both-halves-robust
+# (+76.73bp/+198.53bp, 30 trades/half, 30-43% win rate -- low-win-rate/
+# big-winner trend profile, as expected). Originally retired 2026-12-04
+# not for a bad edge but zero LIVE signals in the window it ran (a
+# ~10-trades/year strategy by construction, so that's expected, not
+# alarming). Redeployed as its own config (it had been removed from the
+# shared BTC RSI2 config, which stays retired separately under the daily
+# RSI2 zero-win screen). See docs/STRATEGY_SUITE.md.
+check_and_restart "docs/examples_watch_forward_breakout_v2.json" "data/execute_breakout_v2.log"

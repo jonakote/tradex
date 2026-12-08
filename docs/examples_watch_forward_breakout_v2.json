@@ -1,0 +1,16 @@
+{
+  "capital": {
+    "symbols": ["BTCUSD"],
+    "interval": "1d"
+  },
+  "strategies": ["breakout"],
+  "breakout_entry_window": 10,
+  "breakout_exit_window": 5,
+  "breakout_max_hold_bars": 90,
+  "poll_interval": "1h",
+  "journal": "data/forward_signals_breakout_v2.jsonl",
+  "desktop": false,
+  "telegram": true,
+  "symbol_cooldown": "20h",
+  "group_cooldown": "20h"
+}

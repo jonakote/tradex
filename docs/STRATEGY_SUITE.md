@@ -1305,6 +1305,62 @@ via the restarted process's own banner: `tradeable [EURUSD AUDUSD]`.
 **10 background processes now**: the 9 from before plus MONDAYGAP
 (EURUSD, AUDUSD).
 
+## Full coverage audit: every verified instrument, every detector, checked (2026-12-08)
+
+Asked "have we evaluated everything" -- cross-referenced every symbol
+with a live-verified `MinDealSize` entry against every `Measured*Stats`
+table and found 12 that had broker-verified data sitting fetched on disk
+but had **never actually been backtested** with any tool: PALLADIUM,
+WHEAT, CORN, SOYBEAN, COTTON (COTTON already covered in the prior
+session), DE40, FR40, UK100, ETHUSD, LTCUSD, DOTUSD, AVAXUSD. Ran all of
+them through `cmd/ibsv2 -side long` (same live-overlay parameters as
+every other instrument this session), split at 2023-11-10 where the
+data supports it:
+
+| Instrument | Pre-split edge | Post-split edge | Verdict |
+| --- | --- | --- | --- |
+| PALLADIUM | -39.24bp | +33.97bp | sign-flip, reject |
+| DE40 | -15.84bp | -14.70bp | negative both halves, reject |
+| FR40 | -17.64bp | +2.39bp | sign-flip, reject |
+| UK100 | -9.39bp | +6.05bp | sign-flip, reject |
+| ETHUSD | +68.38bp | -10.03bp | sign-flip, reject |
+| LTCUSD | -139.37bp | +10.28bp | sign-flip, reject |
+| DOTUSD | -53.09bp | -66.72bp | negative both halves, reject |
+| AVAXUSD | +85.01bp | -39.14bp | sign-flip, reject |
+| WHEAT | n=2 pre-split | n=50 post-split | too thin, reject (632 bars total, only from 2024-06) |
+| CORN | n=7 pre-split | n=70 post-split | too thin, reject |
+| SOYBEAN | n=0 pre-split | n=88 post-split | too thin, reject |
+
+**Zero additions from this pass** -- every one of the 11 fails either the
+both-halves-robust bar or the project's own >=30-trades/half floor. This
+is a real, complete null result, not an oversight: the roster built up
+over the past two weeks has already captured the instruments with a real
+edge at this overlay; what's left genuinely doesn't have one (or, for the
+three grains, doesn't have enough history on this feed to tell).
+
+**Separately, re-checked BREAKOUT (BTCUSD)**, which was never
+re-measured when it was pulled from the shared BTC config on 2026-12-04
+(the stated reason then was zero live signals during the window it ran,
+not a bad edge -- a ~10-trades/year strategy by construction, so that's
+expected, not alarming). Fresh 2020-11 to 2026-12-08 Capital.com daily
+data, same split: still both-halves-robust (+76.73bp pre / +198.53bp
+post, exactly 30 trades/half, 30-43% win rate -- the expected
+low-win-rate/big-winner trend profile). Redeployed as its own dedicated
+config, `docs/examples_watch_forward_breakout_v2.json`.
+
+**Also confirmed**: the 5 non-mean-reversion research detectors
+(Continuation, ICT, AMN, StructureTrend, TriangleBreakout) were already
+tested and rejected in earlier sessions (see the table near the top of
+this doc) -- not an open gap, just retained in code as the historical
+record of what was tried and failed.
+
+**11 background processes now**: the 10 from before plus BREAKOUT
+(BTCUSD). As of this audit, every registered instrument and every
+detector in the codebase has been backtested at least once with the
+project's current measurement rigor, and every live config reflects a
+positive, both-halves-robust (or explicitly thin-but-real, per ADAUSD's
+documented exception) result.
+
 ## Sources
 
 [1] https://www.youtube.com/watch?v=OCNj3jRoogM — Asian Range Breakout Strategy: Don’t Trade Gold Without This Setup
