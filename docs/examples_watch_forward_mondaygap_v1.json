@@ -1,6 +1,6 @@
 {
   "capital": {
-    "symbols": ["EURUSD", "GBPUSD", "USDJPY", "AUDUSD", "BTCUSD"],
+    "symbols": ["EURUSD", "AUDUSD"],
     "interval": "1d"
   },
   "strategies": ["mondaygap"],

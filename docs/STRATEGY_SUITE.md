@@ -1241,6 +1241,70 @@ confirmation bar.
 **9 background processes now, all real `tradex execute`**: the 8 from
 before plus XRPUSD RSI2.
 
+## RSI2OVERNIGHT and MONDAYGAP re-measured after retirement; one real bug found, one roster narrowed (2026-12-08)
+
+Both strategies were deployed in late November, then retired on 2026-12-04
+(`d5ceb01`) after a forward-execution review found zero-win live samples
+(MONDAYGAP: 0 closed trades in ~8 days; RSI2OVERNIGHT: 1 closed loss, 0
+wins). That review was honest about what it was: a live-sample-size
+screen, not a re-measurement finding either edge false. Re-measured both
+properly before deciding whether to redeploy.
+
+**RSI2OVERNIGHT: confirmed broken, stays retired.** Built
+`cmd/rsi2overnightv2` (new, modeled on `cmd/ibsv2`'s skeleton) using the
+project's real `features.RSI2Bps` (not a research approximation), real
+bid/ask spread computed directly from paired bid/ask 15m CSVs, a
+once-per-rollover (not per-bar) overnight swap charge matching the
+documented live convention, and a strict sequential-trade constraint.
+Ran on fresh 2024-01-01 to 2026-12-08 15m data for all 4 original
+symbols: **every one now shows a negative drift-adjusted edge** —
+EURJPY -1.36bp, EURGBP -2.24bp, USDCAD -1.54bp, GBPJPY -1.22bp (all
+single-split since the data window starts after any reasonable split
+date; re-running at narrower data ranges didn't change the sign).
+Inspecting individual trades explains why: the real raw-2-bar RSI2 is
+extremely twitchy — it swings from the oversold entry threshold to the
+overbought strength-exit threshold in just 2-6 bars (30-90 minutes),
+capturing sub-1bp gross price moves that the real 2-3bp round-trip
+spread swamps completely. This exactly matches the bug class this
+project's own Dec 4 commit (`d5ceb01`) already found and fixed for the
+sibling late-session RSI2 strategy: that commit discovered its original
+measurement used an EMA-smoothed RSI(2) research script, not this
+project's actual `features.RSI2Bps`, and the fix was applied only to
+that late-session EURUSD/USDJPY pair — this overnight sibling, despite
+sharing the identical underlying mechanism and research lineage, was
+never re-checked. Its original "66-81% win rate, 6-16bp avg win/loss"
+numbers are the signature of the same smoothed-indicator bug (a lagged
+RSI2 holds its extreme reading far longer, capturing much bigger real
+moves) — not of a genuine edge. **Conclusion: stays retired, and should
+not be revisited without first confirming any future remeasurement
+script literally imports `internal/features.RSI2Bps`, not a
+reimplementation.**
+
+**MONDAYGAP: narrowed, not fully restored.** No dedicated tool existed
+(MONDAYGAP was hand-built directly in `execute.go`, not a `scan.Detector`)
+so re-measured with a short Python script replicating the documented
+rule exactly (Monday opens with a gap down from Friday's close, exit at
+Monday's own close, 1.5bp FX / 20bp crypto round-trip cost) on fresh
+daily data through 2026-12-08, split at this project's standard
+2023-11-10 line: **EURUSD and AUDUSD are still both-halves-robust**
+(EURUSD +0.31bp/+1.91bp, AUDUSD +8.87bp/+13.50bp) but **GBPUSD and
+USDJPY now sign-flip across the split** (GBPUSD -2.06bp pre /
++15.70bp post; USDJPY +6.87bp pre / -5.18bp post) and **BTCUSD is a
+clean loser on both halves** (-10.18bp / -0.56bp) — a different result
+from the original "all 5 instruments both-halves-robust" claim, though
+the original measurement's exact split methodology (described as
+"8-9 of 11 years positive" rather than a single two-point split) wasn't
+preserved, so this isn't as clean a reproducible-bug case as
+RSI2OVERNIGHT above; it may be split-point sensitivity rather than a
+research bug. Redeployed `examples_watch_forward_mondaygap_v1.json`
+narrowed to `[EURUSD, AUDUSD]` only, re-added to `scripts/watchdog.sh`.
+GBPUSD/USDJPY/BTCUSD's `MeasuredMondayGapStats` entries are left
+untouched as historical record; they just aren't run live. Confirmed
+via the restarted process's own banner: `tradeable [EURUSD AUDUSD]`.
+
+**10 background processes now**: the 9 from before plus MONDAYGAP
+(EURUSD, AUDUSD).
+
 ## Sources
 
 [1] https://www.youtube.com/watch?v=OCNj3jRoogM — Asian Range Breakout Strategy: Don’t Trade Gold Without This Setup

@@ -42,15 +42,30 @@ check_and_restart "docs/examples_watch_forward_daily_shares_v2.json" "data/execu
 # Originally added for crypto breadth round 8; keep the IBS-only process.
 check_and_restart "docs/examples_watch_forward_daily_crypto_v2.json" "data/execute_crypto_v2.log"
 # XRPUSD daily RSI2 was retired under the zero-win screen; do not restart.
-# Retired at the user's direction after the forward review: no closed
-# trade was recorded for MONDAYGAP, so do not restart its process.
-# The config remains in docs for audit/history.
+# MONDAYGAP re-measured 2026-12-08 on fresh data with the project's
+# standard split (2023-11-10): EURUSD and AUDUSD still both-halves-robust,
+# but GBPUSD and USDJPY now sign-flip across the split and BTCUSD is a
+# clean loser on both halves -- those 3 stay retired. Redeployed narrowed
+# to [EURUSD, AUDUSD] only; see docs/STRATEGY_SUITE.md for the full
+# writeup. Their MeasuredMondayGapStats entries are untouched (historical
+# record); GBPUSD/USDJPY/BTCUSD just aren't run live.
+check_and_restart "docs/examples_watch_forward_mondaygap_v1.json" "data/execute_mondaygap_v1.log"
 # Added 2026-11-28: the first intraday (15m) strategy this project has
 # deployed -- RSI2, late-session (16-21 UTC), EURUSD/USDJPY.
 check_and_restart "docs/examples_watch_forward_intraday_rsi2_v1.json" "data/execute_examples_watch_forward_intraday_rsi2_v1.log"
-# Retired at the user's direction after the forward review: RSI2OVERNIGHT
-# had one closed loss and no wins; do not restart its process. The config
-# remains in docs for audit/history.
+# RSI2OVERNIGHT re-measured 2026-12-08 with cmd/rsi2overnightv2 (production
+# features.RSI2Bps, real bid/ask spread, once-per-rollover swap, strict
+# sequential trades) on all 4 original symbols: ALL FOUR now show a
+# negative drift-adjusted edge (EURJPY -1.36bp, EURGBP -2.24bp, USDCAD
+# -1.54bp, GBPJPY -1.22bp). Root cause: the 2026-11-28 "robust" numbers (66-81% win
+# rate, 6-16bp avg win/loss) match the EXACT bug class this project's own
+# Dec 4 commit (d5ceb01) found and fixed for the sibling late-session RSI2
+# strategy -- an EMA-smoothed RSI2 research script, not this project's
+# real features.RSI2Bps. That fix was applied to EURUSD/USDJPY only; this
+# overnight sibling was never re-checked. On the real raw-2-bar RSI2, the
+# signal reverses in 2-6 bars (30-90min) capturing sub-1bp gross moves
+# that the real 2-3bp round-trip spread swamps completely. Stays retired
+# -- do not restart. See docs/STRATEGY_SUITE.md for the full writeup.
 # Added 2026-11-28: third intraday mechanism, Stochastic %K, same
 # overnight session (21-01 UTC), CHFJPY/EURCAD/GBPAUD/EURNZD/USDCHF/GBPCAD.
 check_and_restart "docs/examples_watch_forward_intraday_stochastic_overnight_v1.json" "data/execute_examples_watch_forward_intraday_stochastic_overnight_v1.log"

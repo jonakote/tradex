@@ -10,7 +10,7 @@ is gone. It does NOT let you rerun a lost backtest -- only the
 original file does that. Regenerate after any fetch/refresh and
 commit the diff.
 
-Generated against 61 files in `data/`.
+Generated against 66 files in `data/`.
 
 | file | bytes | rows | date range (UTC) | sha256 |
 |---|---|---|---|---|
@@ -18,6 +18,7 @@ Generated against 61 files in `data/`.
 | `AUDJPY_d1_duka.csv` | 77,029 | 1562 | 2021-01-03 .. 2025-12-31 | `566551509ec32814` |
 | `AUDUSD_15m_ask_capital_20261204.csv` | 3,652,566 | 72822 | 2024-01-01 .. 2026-12-04 | `890b56b1b094a3c4` |
 | `AUDUSD_15m_bid_capital_20261204.csv` | 3,652,566 | 72822 | 2024-01-01 .. 2026-12-04 | `5c9db1d52aaafa65` |
+| `AUDUSD_1d.csv` | 181,899 | 3590 | 2015-01-01 .. 2026-12-07 | `1a216e16f69981ec` |
 | `AUDUSD_h1.csv` | 2,679,020 | 52409 | 2018-06-01 .. 2026-10-30 | `68ff5b751b5f1679` |
 | `AVAXUSDT_1d.csv` | 156,960 | 2268 | 2020-09-22 .. 2026-12-07 | `fe9adf766b4a4661` |
 | `BRENT_1d.csv` | 153,744 | 3236 | 2015-01-02 .. 2026-12-01 | `5d5328dcbe6b2278` |
@@ -36,6 +37,8 @@ Generated against 61 files in `data/`.
 | `EURGBP_15m_ask_capital_20261204.csv` | 3,645,037 | 72820 | 2024-01-01 .. 2026-12-04 | `7e2247612199175b` |
 | `EURGBP_15m_bid_capital_20261204.csv` | 3,645,037 | 72820 | 2024-01-01 .. 2026-12-04 | `9cf675b9794671b3` |
 | `EURGBP_d1_duka.csv` | 82,433 | 1563 | 2021-01-03 .. 2025-12-31 | `e3f2b7f9fc3579f6` |
+| `EURJPY_15m_ask_capital_20261208.csv` | 3,713,743 | 73057 | 2024-01-01 .. 2026-12-08 | `8c82d6c9976d52b3` |
+| `EURJPY_15m_bid_capital_20261208.csv` | 3,713,743 | 73057 | 2024-01-01 .. 2026-12-08 | `91c13edb7fcd935b` |
 | `EURJPY_d1_duka.csv` | 82,679 | 1563 | 2021-01-03 .. 2025-12-31 | `e8f21e8d14cfd740` |
 | `EURUSD_15m_ask_capital_20261204.csv` | 3,664,507 | 72867 | 2024-01-01 .. 2026-12-04 | `6efce0dde2e91e18` |
 | `EURUSD_15m_bid_boundary_10d.csv` | 34,269 | 681 | 2024-01-01 .. 2024-01-11 | `59c01b7f92ad281a` |
@@ -50,6 +53,7 @@ Generated against 61 files in `data/`.
 | `EURUSD_h1.csv` | 2,682,902 | 52438 | 2018-06-01 .. 2026-10-30 | `a2cdd206d4e52852` |
 | `FR40_1d.csv` | 160,386 | 3426 | 2015-01-01 .. 2026-12-01 | `cd030b0856ab57ab` |
 | `GBPJPY_15m_ask_capital_20261204.csv` | 0 | — | — | `**EMPTY FILE**` |
+| `GBPJPY_15m_ask_capital_20261208.csv` | 3,715,341 | 73048 | 2024-01-01 .. 2026-12-08 | `8d5be12de187b0ed` |
 | `GBPJPY_15m_bid_capital_20261204.csv` | 3,705,662 | 72856 | 2024-01-01 .. 2026-12-04 | `744fa1288d331fc5` |
 | `GBPUSD_1d.csv` | 169,365 | 3322 | 2016-01-01 .. 2026-12-01 | `7304a692fe10d25a` |
 | `GBPUSD_h1.csv` | 2,688,878 | 52454 | 2018-06-01 .. 2026-10-30 | `db991938d84185f7` |
@@ -69,6 +73,7 @@ Generated against 61 files in `data/`.
 | `USDCAD_d1_duka.csv` | 82,432 | 1563 | 2021-01-03 .. 2025-12-31 | `7f8f1b348c022554` |
 | `USDJPY_15m_ask_capital_20261204.csv` | 3,677,165 | 72813 | 2024-01-01 .. 2026-12-04 | `75d779715aae623b` |
 | `USDJPY_15m_bid_capital_20261204.csv` | 3,677,165 | 72813 | 2024-01-01 .. 2026-12-04 | `eac8325136b32fe5` |
+| `USDJPY_1d.csv` | 182,343 | 3590 | 2015-01-01 .. 2026-12-07 | `1a5ae33fe738046a` |
 | `WHEAT_1d.csv` | 29,780 | 632 | 2024-06-03 .. 2026-12-01 | `5b687c6146629879` |
 | `WTI_1d.csv` | 166,775 | 3552 | 2015-01-02 .. 2026-12-01 | `4fb4e5f3201a0431` |
 | `XAUUSD_1d.csv` | 196,842 | 3514 | 2015-01-02 .. 2026-11-01 | `5d68f14f602aa576` |
