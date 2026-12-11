@@ -2567,3 +2567,271 @@
 {"at":"2026-12-10T01:17:23Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
 {"at":"2026-12-10T01:32:23Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
 {"at":"2026-12-10T01:47:25Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T02:01:30Z","corrected_stop":27667.2,"deal_id":"00000000-79ed-dcf2-049e-1b1a0055311e","event":"stop_amended","fill_price":26427.9,"original_stop":28233.1,"symbol":"US100"}
+{"at":"2026-12-10T02:01:31Z","deal_id":"00000000-79ed-dcf2-049e-1b1a0055311e","entry":26427.9,"event":"entry","margin_pct":1.05200113681958,"risk_pct":1,"side":"sell","size":0.007,"stop":27667.2,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T02:02:11Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T02:02:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T02:03:19Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T02:17:23Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T02:32:23Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T02:47:24Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T03:01:50Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T03:02:10Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T03:02:48Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T03:17:23Z","deal_id":"00000000-79ed-dcf2-049e-1b1a0055311e","entry":26427.9,"event":"close","exit":26557.2,"pnl":-0.9050999999999949,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T03:17:25Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T03:32:26Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T03:47:25Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T04:01:36Z","corrected_stop":27801.2,"deal_id":"00000000-79ee-c4b2-049e-1b1a0055311e","event":"stop_amended","fill_price":26555.9,"original_stop":28233.1,"symbol":"US100"}
+{"at":"2026-12-10T04:01:37Z","deal_id":"00000000-79ee-c4b2-049e-1b1a0055311e","entry":26555.9,"event":"entry","margin_pct":1.0559673106827616,"risk_pct":1,"side":"sell","size":0.007,"stop":27801.2,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T04:02:25Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T04:02:39Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T04:03:44Z","deal_id":"00000000-79ee-c4b2-049e-1b1a0055311e","entry":26555.9,"event":"close","exit":26562.1,"pnl":-0.04339999999997963,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T04:03:45Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T04:17:24Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T04:32:22Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T04:47:24Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T05:01:11Z","corrected_stop":27836.5,"deal_id":"00000000-79ef-3cc2-049e-1b1a0055311e","event":"stop_amended","fill_price":26589.7,"original_stop":28233.1,"symbol":"US100"}
+{"at":"2026-12-10T05:01:12Z","deal_id":"00000000-79ef-3cc2-049e-1b1a0055311e","entry":26589.7,"event":"entry","margin_pct":1.0553769692632804,"risk_pct":1,"side":"sell","size":0.007,"stop":27836.5,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T05:02:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T05:02:31Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T05:03:31Z","deal_id":"00000000-79ef-3cc2-049e-1b1a0055311e","entry":26589.7,"event":"close","exit":26601.1,"pnl":-0.07979999999998472,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T05:03:34Z","deal_id":"00000000-79ea-63c7-049e-1b1a0055311e","entry":0.85372,"event":"close","exit":0.85264,"pnl":-1.9440000000001456,"reason":"strategy_exit","side":"buy","size":1800,"strategy":"STOCHASTIC","symbol":"USDCHF"}
+{"at":"2026-12-10T05:03:36Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T05:17:22Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T05:32:24Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T05:47:22Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T06:01:09Z","corrected_stop":27822.2,"deal_id":"00000000-79ef-aec9-049e-1b1a0055311e","event":"stop_amended","fill_price":26576,"original_stop":28233.1,"symbol":"US100"}
+{"at":"2026-12-10T06:01:10Z","deal_id":"00000000-79ef-aec9-049e-1b1a0055311e","entry":26576,"event":"entry","margin_pct":1.0536569438397911,"risk_pct":1,"side":"sell","size":0.007,"stop":27822.2,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T06:02:25Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T06:02:51Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T06:03:05Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T06:17:23Z","deal_id":"00000000-79ef-aec9-049e-1b1a0055311e","entry":26576,"event":"close","exit":26538.7,"pnl":0.2610999999999949,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T06:17:23Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T06:32:22Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T06:47:21Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T07:01:00Z","corrected_stop":27856.2,"deal_id":"00000000-79f0-1855-049e-1b1a0055311e","event":"stop_amended","fill_price":26608.5,"original_stop":28233.1,"symbol":"US100"}
+{"at":"2026-12-10T07:01:01Z","deal_id":"00000000-79f0-1855-049e-1b1a0055311e","entry":26608.5,"event":"entry","margin_pct":1.0535981381435016,"risk_pct":1,"side":"sell","size":0.007,"stop":27856.2,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T07:01:34Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T07:01:47Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T07:02:22Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T07:17:22Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T07:32:22Z","deal_id":"00000000-79ec-5a41-049e-1b1a0055311e","entry":2.00353,"event":"close","exit":2.00863,"pnl":3.0600000000000627,"reason":"strategy_exit","side":"buy","size":600,"strategy":"STOCHASTIC","symbol":"EURNZD"}
+{"at":"2026-12-10T07:32:24Z","deal_id":"00000000-79f0-1855-049e-1b1a0055311e","entry":26608.5,"event":"close","exit":26599,"pnl":0.0665,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T07:32:24Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T07:47:21Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T08:00:59Z","corrected_stop":27822.7,"deal_id":"00000000-79f0-8b86-049e-1b1a0055311e","event":"stop_amended","fill_price":26576.5,"original_stop":28233.1,"symbol":"US100"}
+{"at":"2026-12-10T08:01:00Z","deal_id":"00000000-79f0-8b86-049e-1b1a0055311e","entry":26576.5,"event":"entry","margin_pct":1.05063111496978,"risk_pct":1,"side":"sell","size":0.007,"stop":27822.7,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T08:01:35Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T08:01:47Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T08:02:23Z","deal_id":"00000000-79ec-983a-049e-1b1a0055311e","entry":1.55601,"event":"close","exit":1.55487,"pnl":-2.165999999999846,"reason":"strategy_exit","side":"buy","size":1900,"strategy":"STOCHASTIC","symbol":"EURCAD"}
+{"at":"2026-12-10T08:02:24Z","deal_id":"00000000-79f0-8b86-049e-1b1a0055311e","entry":26576.5,"event":"close","exit":26568.5,"pnl":0.056,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T08:02:24Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T08:17:21Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T08:32:22Z","deal_id":"00000000-79ec-e616-049e-1b1a0055311e","entry":1.86425,"event":"close","exit":1.8649,"pnl":1.040000000000063,"reason":"strategy_exit","side":"buy","size":1600,"strategy":"STOCHASTIC","symbol":"GBPCAD"}
+{"at":"2026-12-10T08:32:22Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T08:47:21Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T09:00:58Z","corrected_stop":27783.6,"deal_id":"00000000-79f1-3386-049e-1b1a0055311e","event":"stop_amended","fill_price":26539.1,"original_stop":28233.1,"symbol":"US100"}
+{"at":"2026-12-10T09:00:59Z","deal_id":"00000000-79f1-3386-049e-1b1a0055311e","entry":26539.1,"event":"entry","margin_pct":1.0486351819757367,"risk_pct":1,"side":"sell","size":0.007,"stop":27783.6,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T09:01:33Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T09:01:45Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T09:02:20Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T09:17:22Z","deal_id":"00000000-79f1-3386-049e-1b1a0055311e","entry":26539.1,"event":"close","exit":26522.2,"pnl":0.11829999999998472,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T09:17:22Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T09:32:21Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T09:47:21Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T10:00:59Z","corrected_stop":27784.7,"deal_id":"00000000-79f1-bb9e-049e-1b1a0055311e","event":"stop_amended","fill_price":26540.2,"original_stop":28233.1,"symbol":"US100"}
+{"at":"2026-12-10T10:00:59Z","deal_id":"00000000-79f1-bb9e-049e-1b1a0055311e","entry":26540.2,"event":"entry","margin_pct":1.0484371702451434,"risk_pct":1,"side":"sell","size":0.007,"stop":27784.7,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T10:01:33Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T10:01:45Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T10:02:21Z","deal_id":"00000000-79f1-bb9e-049e-1b1a0055311e","entry":26540.2,"event":"close","exit":26538,"pnl":0.015400000000005094,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T10:02:21Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T10:17:20Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T10:32:20Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T10:47:20Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T11:00:57Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-10T11:01:09Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-10T11:01:09Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-10T11:01:20Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-10T11:01:31Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-10T11:01:31Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-10T11:01:43Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-10T11:01:55Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-10T11:01:55Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-10T11:02:06Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-10T11:02:16Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-10T11:02:16Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T11:02:27Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-10T11:02:39Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-10T11:02:39Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T11:02:51Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-10T11:03:01Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-10T11:03:01Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-10T11:03:13Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-10T11:03:24Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-10T11:03:24Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-10T11:03:35Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-10T11:03:47Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-10T11:03:47Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T11:03:58Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-10T11:04:09Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-10T11:04:09Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-10T11:04:20Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-10T11:04:32Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-10T11:04:32Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-10T11:04:44Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-10T11:04:54Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-10T11:04:54Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-10T11:17:29Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T11:32:23Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T11:47:21Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T12:00:59Z","corrected_stop":27866.9,"deal_id":"00000000-79f2-ce01-049e-1b1a0055311e","event":"stop_amended","fill_price":26618.7,"original_stop":28233.1,"symbol":"US100"}
+{"at":"2026-12-10T12:01:00Z","deal_id":"00000000-79f2-ce01-049e-1b1a0055311e","entry":26618.7,"event":"entry","margin_pct":1.0485769354677452,"risk_pct":1,"side":"sell","size":0.007,"stop":27866.9,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T12:01:34Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T12:02:00Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T12:02:25Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T12:17:29Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: no such host","event":"broker_positions_check_failed"}
+{"at":"2026-12-10T12:17:40Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: no such host","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-10T12:17:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T12:17:53Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: no such host","event":"broker_positions_check_failed"}
+{"at":"2026-12-10T12:18:04Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: no such host","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-10T12:18:04Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-10T12:18:17Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: no such host","event":"broker_positions_check_failed"}
+{"at":"2026-12-10T12:18:29Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: no such host","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-10T12:18:29Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-10T12:46:16Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T12:46:20Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T12:46:46Z","error":"Get \"https://demo-api-capital.backend-capital.com/api/v1/positions\": net/http: TLS handshake timeout","event":"broker_positions_check_failed"}
+{"at":"2026-12-10T12:46:58Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T13:02:05Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T13:16:24Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T13:16:27Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T13:16:39Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T13:31:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T13:46:41Z","deal_id":"00000000-79f2-ce01-049e-1b1a0055311e","entry":26618.7,"event":"close","exit":26562.6,"pnl":0.3927000000000153,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T13:46:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T14:01:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T14:16:13Z","corrected_stop":27731.2,"deal_id":"00000000-7a40-ce84-049e-1b1a0055311e","event":"stop_amended","fill_price":26489.1,"original_stop":28233.1,"symbol":"US100"}
+{"at":"2026-12-10T14:16:17Z","deal_id":"00000000-7a40-ce84-049e-1b1a0055311e","entry":26489.1,"event":"entry","margin_pct":1.0479831904783055,"risk_pct":1,"side":"sell","size":0.007,"stop":27731.2,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T14:16:25Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T14:16:29Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T14:16:41Z","deal_id":"00000000-7a40-ce84-049e-1b1a0055311e","entry":26489.1,"event":"close","exit":26513.2,"pnl":-0.16870000000001528,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T14:16:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T14:31:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T14:46:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T15:01:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T15:16:13Z","corrected_stop":27841.4,"deal_id":"00000000-7a41-fb61-049e-1b1a0055311e","event":"stop_amended","fill_price":26594.3,"original_stop":28233.1,"symbol":"US100"}
+{"at":"2026-12-10T15:16:13Z","deal_id":"00000000-7a41-fb61-049e-1b1a0055311e","entry":26594.3,"event":"entry","margin_pct":1.0479133823300841,"risk_pct":1,"side":"sell","size":0.007,"stop":27841.4,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T15:16:25Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T15:16:29Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T15:16:41Z","deal_id":"00000000-7a41-fb61-049e-1b1a0055311e","entry":26594.3,"event":"close","exit":26652,"pnl":-0.4039000000000051,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T15:16:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T15:31:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T15:46:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T16:01:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T16:16:13Z","corrected_stop":27620.3,"deal_id":"00000000-7a42-e885-049e-1b1a0055311e","event":"stop_amended","fill_price":26383.1,"original_stop":28233.1,"symbol":"US100"}
+{"at":"2026-12-10T16:16:13Z","deal_id":"00000000-7a42-e885-049e-1b1a0055311e","entry":26383.1,"event":"entry","margin_pct":1.0480180980403044,"risk_pct":1,"side":"sell","size":0.007,"stop":27620.3,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T16:16:25Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T16:16:29Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T16:16:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T16:31:41Z","deal_id":"00000000-7a42-e885-049e-1b1a0055311e","entry":26383.1,"event":"close","exit":26376.9,"pnl":0.04339999999997963,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T16:31:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T16:46:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T17:01:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T17:16:13Z","corrected_stop":27514.2,"deal_id":"00000000-7a43-9d02-049e-1b1a0055311e","event":"stop_amended","fill_price":26281.8,"original_stop":28233.1,"symbol":"US100"}
+{"at":"2026-12-10T17:16:13Z","deal_id":"00000000-7a43-9d02-049e-1b1a0055311e","entry":26281.8,"event":"entry","margin_pct":1.0479482852416426,"risk_pct":1,"side":"sell","size":0.007,"stop":27514.2,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T17:16:25Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T17:16:29Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T17:16:41Z","deal_id":"00000000-7a43-9d02-049e-1b1a0055311e","entry":26281.8,"event":"close","exit":26271.1,"pnl":0.0749000000000051,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T17:16:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T17:31:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T17:46:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T18:01:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T18:16:13Z","corrected_stop":27361.5,"deal_id":"00000000-7a44-6716-049e-1b1a0055311e","event":"stop_amended","fill_price":26135.9,"original_stop":28233.1,"symbol":"US100"}
+{"at":"2026-12-10T18:16:13Z","deal_id":"00000000-7a44-6716-049e-1b1a0055311e","entry":26135.9,"event":"entry","margin_pct":1.0479250163756064,"risk_pct":1,"side":"sell","size":0.007,"stop":27361.5,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T18:16:25Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T18:16:29Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T18:16:41Z","deal_id":"00000000-7a44-6716-049e-1b1a0055311e","entry":26135.9,"event":"close","exit":26110.5,"pnl":0.1778000000000102,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T18:16:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T18:31:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T18:46:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T19:01:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T19:16:13Z","corrected_stop":27274.8,"deal_id":"00000000-7a45-1baa-049e-1b1a0055311e","event":"stop_amended","fill_price":26053.1,"original_stop":28233.1,"symbol":"US100"}
+{"at":"2026-12-10T19:16:13Z","deal_id":"00000000-7a45-1baa-049e-1b1a0055311e","entry":26053.1,"event":"entry","margin_pct":1.0480064619279197,"risk_pct":1,"side":"sell","size":0.007,"stop":27274.8,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T19:16:25Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T19:16:29Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T19:16:41Z","deal_id":"00000000-7a45-1baa-049e-1b1a0055311e","entry":26053.1,"event":"close","exit":26046.1,"pnl":0.049,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T19:16:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T19:31:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T19:46:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T20:01:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T20:16:13Z","corrected_stop":27267.2,"deal_id":"00000000-7a45-bf28-049e-1b1a0055311e","event":"stop_amended","fill_price":26045.9,"original_stop":28233.1,"symbol":"US100"}
+{"at":"2026-12-10T20:16:13Z","deal_id":"00000000-7a45-bf28-049e-1b1a0055311e","entry":26045.9,"event":"entry","margin_pct":1.048099558062582,"risk_pct":1,"side":"sell","size":0.007,"stop":27267.2,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T20:16:25Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T20:16:29Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T20:16:41Z","deal_id":"00000000-7a45-bf28-049e-1b1a0055311e","entry":26045.9,"event":"close","exit":26061.4,"pnl":-0.1085,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T20:16:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T20:31:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T20:46:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T21:01:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T21:01:44Z","corrected_stop":1.54526,"deal_id":"00000000-7a46-5d60-049e-1b1a0055311e","event":"stop_amended","fill_price":1.5499,"original_stop":1.54509,"symbol":"EURCAD"}
+{"at":"2026-12-10T21:01:44Z","deal_id":"00000000-7a46-5d60-049e-1b1a0055311e","entry":1.5499,"event":"entry","margin_pct":10.899330029839756,"risk_pct":1,"side":"buy","size":1900,"stop":1.54526,"strategy":"STOCHASTIC","symbol":"EURCAD"}
+{"at":"2026-12-10T21:01:47Z","corrected_stop":1.85398,"deal_id":"00000000-7a46-5d98-049e-1b1a0055311e","event":"stop_amended","fill_price":1.8593,"original_stop":1.85392,"symbol":"GBPCAD"}
+{"at":"2026-12-10T21:01:47Z","deal_id":"00000000-7a46-5d98-049e-1b1a0055311e","entry":1.8593,"event":"entry","margin_pct":11.011477579451643,"risk_pct":1,"side":"buy","size":1600,"stop":1.85398,"strategy":"STOCHASTIC","symbol":"GBPCAD"}
+{"at":"2026-12-10T21:16:13Z","corrected_stop":27169,"deal_id":"00000000-7a46-7cde-049e-1b1a0055311e","event":"stop_amended","fill_price":25952.1,"original_stop":28233.1,"symbol":"US100"}
+{"at":"2026-12-10T21:16:14Z","deal_id":"00000000-7a46-7cde-049e-1b1a0055311e","entry":25952.1,"event":"entry","margin_pct":1.047436608777673,"risk_pct":1,"side":"sell","size":0.007,"stop":27169,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T21:16:26Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T21:16:29Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T21:16:41Z","deal_id":"00000000-7a46-7cde-049e-1b1a0055311e","entry":25952.1,"event":"close","exit":25958.1,"pnl":-0.042,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T21:16:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T21:16:45Z","corrected_stop":1.99506,"deal_id":"00000000-7a46-7df3-049e-1b1a0055311e","event":"stop_amended","fill_price":2.00929,"original_stop":1.99493,"symbol":"EURNZD"}
+{"at":"2026-12-10T21:16:46Z","deal_id":"00000000-7a46-7df3-049e-1b1a0055311e","entry":2.00929,"event":"entry","margin_pct":6.689544188317815,"risk_pct":1,"side":"buy","size":600,"stop":1.99506,"strategy":"STOCHASTIC","symbol":"EURNZD"}
+{"at":"2026-12-10T21:31:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T21:46:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T22:01:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T22:16:14Z","corrected_stop":27140.5,"deal_id":"00000000-7a47-deae-049e-1b1a0055311e","event":"stop_amended","fill_price":25924.8,"original_stop":28233.1,"symbol":"US100"}
+{"at":"2026-12-10T22:16:14Z","deal_id":"00000000-7a47-deae-049e-1b1a0055311e","entry":25924.8,"event":"entry","margin_pct":1.0523999331029101,"risk_pct":1,"side":"sell","size":0.007,"stop":27140.5,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T22:16:27Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T22:16:30Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T22:16:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T22:16:44Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":5.032281550799276,"symbol":"CHFJPY"}
+{"at":"2026-12-10T22:16:44Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":17.132606373329573,"symbol":"GBPAUD"}
+{"at":"2026-12-10T22:16:45Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":15.9500693481276,"symbol":"USDCHF"}
+{"at":"2026-12-10T22:31:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T22:31:44Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":5.032281550799276,"symbol":"CHFJPY"}
+{"at":"2026-12-10T22:31:45Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":14.10600663989884,"symbol":"GBPAUD"}
+{"at":"2026-12-10T22:31:45Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":15.372168284789643,"symbol":"USDCHF"}
+{"at":"2026-12-10T22:46:42Z","deal_id":"00000000-7a47-deae-049e-1b1a0055311e","entry":25924.8,"event":"close","exit":25894,"pnl":0.2155999999999949,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T22:46:42Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T22:46:44Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":5.0323084912175515,"symbol":"CHFJPY"}
+{"at":"2026-12-10T22:46:45Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":8.059316569954868,"symbol":"GBPAUD"}
+{"at":"2026-12-10T22:46:45Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":10.054432617966231,"symbol":"USDCHF"}
+{"at":"2026-12-10T23:01:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T23:16:14Z","corrected_stop":27165,"deal_id":"00000000-7a48-30af-049e-1b1a0055311e","event":"stop_amended","fill_price":25948.2,"original_stop":28233.1,"symbol":"US100"}
+{"at":"2026-12-10T23:16:14Z","deal_id":"00000000-7a48-30af-049e-1b1a0055311e","entry":25948.2,"event":"entry","margin_pct":1.0446775425276416,"risk_pct":1,"side":"sell","size":0.007,"stop":27165,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T23:16:27Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T23:16:30Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T23:16:52Z","error":"Get \"https://demo-api-capital.backend-capital.com/api/v1/positions\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)","event":"broker_positions_check_failed"}
+{"at":"2026-12-10T23:16:53Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-10T23:16:55Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T23:17:13Z","error":"Get \"https://demo-api-capital.backend-capital.com/api/v1/positions\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)","event":"broker_positions_check_failed"}
+{"at":"2026-12-10T23:17:15Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-10T23:17:30Z","error":"Get \"https://demo-api-capital.backend-capital.com/api/v1/positions\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)","event":"broker_positions_check_failed"}
+{"at":"2026-12-10T23:17:32Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-10T23:31:41Z","deal_id":"00000000-7a48-30af-049e-1b1a0055311e","entry":25948.2,"event":"close","exit":25888.7,"pnl":0.4165,"reason":"strategy_exit","side":"sell","size":0.007,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-10T23:31:42Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-10T23:46:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-11T00:01:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-11T00:16:27Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-11T00:16:30Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-11T00:16:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-11T00:31:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-11T00:46:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-11T00:46:45Z","corrected_stop":0.85952,"deal_id":"00000000-7a49-1d5e-049e-1b1a0055311e","event":"stop_amended","fill_price":0.86443,"original_stop":0.8591,"symbol":"USDCHF"}
+{"at":"2026-12-11T00:46:46Z","deal_id":"00000000-7a49-1d5e-049e-1b1a0055311e","entry":0.86443,"event":"entry","margin_pct":5.738387736986938,"risk_pct":1,"side":"buy","size":1800,"stop":0.85952,"strategy":"STOCHASTIC","symbol":"USDCHF"}
+{"at":"2026-12-11T01:01:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-11T01:16:27Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-11T01:16:30Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-11T01:16:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-11T01:31:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-11T01:46:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
