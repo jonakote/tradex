@@ -3120,3 +3120,363 @@
 {"at":"2026-12-14T01:39:12Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
 {"at":"2026-12-14T01:39:18Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
 {"at":"2026-12-14T01:54:14Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T02:09:14Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T02:24:14Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T02:39:09Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T02:39:11Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T02:39:16Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T02:54:14Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T03:09:14Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T03:24:14Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T03:39:09Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T03:39:11Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T03:39:16Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T03:54:14Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T04:09:15Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T04:24:15Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T04:39:09Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T04:39:11Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T04:39:16Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T04:54:14Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T05:09:14Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T05:24:15Z","deal_id":"00000000-7a83-46d6-049e-1b1a0055311e","entry":2.00351,"event":"close","exit":2.00498,"pnl":0.8820000000001826,"reason":"strategy_exit","side":"buy","size":600,"strategy":"STOCHASTIC","symbol":"EURNZD"}
+{"at":"2026-12-14T05:24:15Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T05:39:08Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T05:39:09Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T05:39:15Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T05:54:14Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T06:09:14Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T06:24:14Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T06:39:08Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T06:39:09Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T06:39:15Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T06:54:14Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T07:09:14Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T07:24:14Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T07:39:08Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T07:39:09Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T07:39:15Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T07:54:14Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T08:09:14Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T08:24:14Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T08:46:24Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T08:46:28Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T08:46:42Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T09:01:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T09:17:49Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T09:18:46Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T09:18:46Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T09:19:40Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: no such host","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T09:20:30Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T09:20:30Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T09:21:17Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: no such host","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T09:22:17Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T09:22:17Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T09:32:15Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: no such host","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T09:33:15Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: no such host","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T09:33:15Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T09:34:05Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T09:34:45Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T09:34:45Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T09:35:54Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T09:36:52Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: no such host","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T09:36:52Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T09:47:24Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T09:47:26Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T09:47:31Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T10:01:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T10:16:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T10:31:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T10:46:25Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T10:46:29Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T10:46:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T11:01:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T11:16:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T11:31:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T11:46:25Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T11:46:29Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T11:46:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T12:01:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T12:16:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T12:16:52Z","corrected_stop":1.20398,"deal_id":"00000000-7ad0-8744-049e-1b1a0055311e","event":"stop_amended","fill_price":1.20881,"original_stop":1.20391,"symbol":"AUDNZD"}
+{"at":"2026-12-14T12:16:52Z","deal_id":"00000000-7ad0-8744-049e-1b1a0055311e","entry":1.20881,"event":"entry","margin_pct":12.144343477193061,"risk_pct":1,"side":"buy","size":1800,"stop":1.20398,"strategy":"STOCHASTICNY","symbol":"AUDNZD"}
+{"at":"2026-12-14T12:31:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T12:46:27Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T12:46:29Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T12:46:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T13:01:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T13:16:44Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T13:31:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T13:46:28Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T13:46:30Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T13:46:44Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T14:01:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T14:17:13Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T14:31:54Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T14:32:04Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T14:32:04Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T14:32:18Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T14:32:30Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T14:32:30Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T14:32:43Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T14:32:54Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T14:32:54Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T14:46:11Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T14:46:22Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T14:46:22Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T14:46:35Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T14:46:47Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T14:46:47Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T14:47:02Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T14:47:13Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T14:47:13Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T14:47:27Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T14:47:38Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T14:47:38Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T14:47:52Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T14:48:04Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T14:48:04Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T14:48:18Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T14:48:30Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T14:48:30Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T14:48:43Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T14:48:55Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T14:48:55Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T14:49:08Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T14:49:20Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T14:49:20Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T14:49:34Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T14:49:45Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T14:49:45Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T14:49:59Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T14:50:11Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T14:50:11Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T14:50:24Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T14:50:36Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T14:50:36Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T15:01:52Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T15:02:05Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T15:02:05Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T15:16:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T15:31:44Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T15:46:31Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T15:46:34Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T15:46:50Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T16:01:44Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T16:16:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T16:31:44Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T16:46:34Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T16:46:47Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T16:46:47Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T16:47:01Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T16:47:12Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T16:47:12Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T16:47:25Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T16:47:37Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T16:47:37Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T16:47:51Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T16:48:03Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T16:48:03Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T16:48:18Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T16:48:28Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T16:48:28Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T16:48:42Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T16:48:53Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T16:48:53Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T16:49:07Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T16:49:20Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T16:49:20Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T16:49:34Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T16:49:47Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T16:49:47Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T16:50:01Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T16:50:12Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T16:50:12Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T16:50:25Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T16:50:37Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T16:50:37Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T16:50:51Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T16:51:02Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T16:51:02Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T17:01:54Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T17:02:05Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T17:02:05Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T17:02:19Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T17:02:32Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T17:02:32Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T17:02:45Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T17:02:57Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T17:02:57Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T17:16:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T17:31:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T17:46:26Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T17:46:29Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T17:46:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T18:01:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T18:16:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T18:31:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T18:46:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T18:46:48Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T18:47:13Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T19:01:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T19:16:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T19:31:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T19:46:27Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T19:46:29Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T19:46:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T20:01:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T20:16:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T20:31:54Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T20:32:05Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T20:32:05Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T20:32:18Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T20:32:30Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T20:32:30Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T20:32:44Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T20:32:56Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T20:32:56Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T20:46:11Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T20:46:23Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T20:46:24Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T20:46:38Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T20:46:49Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T20:46:49Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T20:47:02Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T20:47:13Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T20:47:13Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T20:47:26Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T20:47:39Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T20:47:39Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T20:47:53Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T20:48:04Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T20:48:04Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T20:48:19Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T20:48:30Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T20:48:30Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T20:48:43Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T20:48:54Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T20:48:54Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T20:49:08Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T20:49:20Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T20:49:20Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T20:49:34Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T20:49:46Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T20:49:46Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T20:50:01Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T20:50:13Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T20:50:13Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T20:50:27Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T20:50:38Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T20:50:38Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T21:01:54Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T21:02:06Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T21:02:06Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T21:02:20Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T21:02:31Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T21:02:31Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T21:02:44Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T21:02:56Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T21:02:56Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T21:16:53Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T21:17:04Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T21:17:04Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T21:17:17Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T21:17:29Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T21:17:29Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T21:17:42Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T21:17:54Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T21:17:54Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T21:31:53Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T21:32:04Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T21:32:04Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T21:32:19Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T21:32:30Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T21:32:30Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T21:32:43Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T21:32:55Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T21:32:55Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T21:46:12Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T21:46:24Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T21:46:24Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T21:46:38Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T21:46:50Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T21:46:50Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T21:47:03Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T21:47:14Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T21:47:14Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T21:47:27Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T21:47:40Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T21:47:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T21:47:54Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T21:48:04Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T21:48:04Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T21:48:17Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T21:48:28Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T21:48:28Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T21:48:42Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T21:48:53Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T21:48:53Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T21:49:05Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T21:49:16Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T21:49:16Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T21:49:28Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T21:49:40Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T21:49:40Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T21:49:54Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T21:50:06Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T21:50:06Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T21:50:19Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T21:50:30Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T21:50:30Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T22:01:53Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T22:02:05Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T22:02:05Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T22:02:19Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T22:02:30Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T22:02:30Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T22:02:43Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T22:02:55Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T22:02:55Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T22:16:52Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T22:17:03Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T22:17:03Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T22:17:16Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T22:17:28Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T22:17:28Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T22:17:42Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"broker_positions_check_failed"}
+{"at":"2026-12-14T22:17:52Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-14T22:17:52Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-14T22:31:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T22:31:49Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":8.999983928600129,"symbol":"CHFJPY"}
+{"at":"2026-12-14T22:31:50Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":5.032874997580348,"symbol":"EURCAD"}
+{"at":"2026-12-14T22:31:50Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":8.037817933376536,"symbol":"GBPAUD"}
+{"at":"2026-12-14T22:31:51Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":15.115326479513541,"symbol":"USDCHF"}
+{"at":"2026-12-14T22:46:26Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T22:46:29Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T22:46:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T22:46:49Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":9.00003214297194,"symbol":"CHFJPY"}
+{"at":"2026-12-14T22:46:50Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":5.032810050134531,"symbol":"EURCAD"}
+{"at":"2026-12-14T22:46:50Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":8.037737176041515,"symbol":"GBPAUD"}
+{"at":"2026-12-14T22:46:51Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":10.036570031032614,"symbol":"USDCHF"}
+{"at":"2026-12-14T23:01:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T23:01:49Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":9.000369658039526,"symbol":"CHFJPY"}
+{"at":"2026-12-14T23:01:50Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":5.032777577040211,"symbol":"EURCAD"}
+{"at":"2026-12-14T23:01:51Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":5.88350656991567,"symbol":"USDCHF"}
+{"at":"2026-12-14T23:16:44Z","deal_id":"00000000-7ad0-8744-049e-1b1a0055311e","entry":1.20881,"event":"close","exit":1.20684,"pnl":-3.546000000000049,"reason":"strategy_exit","side":"buy","size":1800,"strategy":"STOCHASTICNY","symbol":"AUDNZD"}
+{"at":"2026-12-14T23:16:44Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T23:31:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T23:46:25Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T23:46:28Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-14T23:46:42Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-15T00:01:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-15T00:16:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-15T00:31:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-15T00:46:25Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-15T00:46:28Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-15T00:46:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-15T01:01:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-15T01:16:43Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-15T01:31:42Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-15T01:46:25Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-15T01:46:28Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-15T01:46:42Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
