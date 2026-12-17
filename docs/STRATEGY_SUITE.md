@@ -175,6 +175,65 @@ correctness improvement regardless (a stop-multiple target was never
 defensible under this project's own rules), but it did not create an edge
 where the underlying structure-break-and-trend premise doesn't have one.
 
+### Re-measured against Promotion bar v2 (2026-12-16)
+
+Per the profit-based bar now in `docs/TRADING_BOT_PLAN.md` §7.4 (structural
+reward:risk ≥1:2, ≥10 trades, net R strictly positive — win rate dropped as a
+gate), re-ran AMN, ICT, StructureTrend, Continuation and TriangleBreakout
+fresh via `cmd/stratlab` on the full available history (EURUSD/XAUUSD 1h,
+2018-06-01..2026-10-30, 52438/49859 bars; FX costs 7+2 ticks, XAUUSD
+500+100 ticks) — not the shorter 2y exposed window the v0.2 table above used,
+so these numbers are a new, independent data point, not a replay of that
+table.
+
+| Strategy | Symbol | Trades | Net R | Both halves +? | RR floor as configured | v2 verdict |
+|---|---|---|---|---|---|---|
+| AMN | EURUSD | 526 | −19.857R | no | 1.5R (below 1:2) | fail — negative |
+| AMN | XAUUSD | 419 | −41.991R | no | 1.5R (below 1:2) | fail — negative |
+| ICT | EURUSD | 239 | +16.561R | yes (+0.117/+0.026R) | 1.5R (below 1:2) | fail — RR floor under the new 1:2 bar despite positive net |
+| ICT | XAUUSD | 218 | −21.410R | no | 1.5R | fail — negative |
+| StructureTrend | EURUSD | 296 | +52.341R | yes (+0.068/+0.269R) | **2.0R (meets 1:2)** | **clears the v2 backtest-gate check on EURUSD** |
+| StructureTrend | XAUUSD | 237 | −45.069R | no | 2.0R | fail — negative, single-instrument |
+| Continuation | EURUSD | 199 | −34.175R | no | — | fail — negative |
+| Continuation | XAUUSD | 174 | −15.764R | no | — | fail — negative |
+| TriangleBreakout | EURUSD | 1 | −1.112R | — | — | fail — unmeasurable, same as v0.1 |
+| TriangleBreakout | XAUUSD | 0 | — | — | — | fail — zero signals, unmeasurable |
+
+**ICT retested at a genuine 2.0R floor** (temporarily raised
+`MinRewardRiskBps` 15000→20000, re-measured, then reverted — not a committed
+change): EURUSD improves to 115 trades, **+26.079R net, both halves positive
+(+0.357R/+0.112R)** — actually gets stronger at a stricter RR floor, not
+weaker. XAUUSD stays negative (−18.860R, 98 trades). So ICT's EURUSD result
+is not an artifact of an undersized RR floor; it would still clear on EURUSD
+if the floor were tightened to match the new bar exactly.
+
+**Net result (updated with cost-stress + holdout, same session): both
+candidates fail decisively.**
+
+2× cost stress (spread/slippage doubled, same EURUSD data): StructureTrend
+EURUSD drops to +23.84R full but **1st half flips to −5.61R** ("not
+robust"); ICT-at-2R EURUSD drops to +3.08R full but **2nd half flips to
+−3.69R** ("not robust"). Neither survives doubled realistic cost.
+
+Fetched genuine never-touched holdout data (`cmd/dukafetch`, USDJPY and
+USDCAD 1h, 2018-06-01..2026-10-30, ~52,450 bars each) and re-ran both:
+
+| Strategy | USDJPY (holdout) | USDCAD (holdout) |
+|---|---|---|
+| StructureTrend | −15.68R, 325 trades, halves disagree (−54.10R/+38.42R) — negative | −21.27R, 292 trades, both halves negative — negative |
+| ICT-at-2R | +16.72R, 129 trades, but halves disagree (−2.13R/+18.85R) — "not robust" | +0.25R, 122 trades, both halves ≈+0.01R — technically positive but economically negligible, indistinguishable from noise |
+
+**Final verdict: nothing in this batch is promotable.** StructureTrend is
+negative on 3 of 4 instruments tested (XAUUSD, USDJPY, USDCAD) and the one
+positive instrument (EURUSD) doesn't survive 2× cost. ICT-at-2R is negative
+on XAUUSD, not-robust on USDJPY (halves disagree) and EURUSD (fails cost
+stress), and only flat-noise-positive on USDCAD. This is the same
+single-instrument-mirage pattern the v0.2 AMN/ICT/StructureTrend holdouts
+already documented above, now reconfirmed under the new profit-based bar —
+changing the pass criterion from win-rate to net-R did not surface a
+different conclusion for these five strategies. AMN, Continuation and
+TriangleBreakout remain negative/unmeasurable outright, unchanged.
+
 ### Continuation — `continuation-0.1.0`
 
 Checked for the AMN/ICT fixed-stop-buffer bug (MFE diagnostic,

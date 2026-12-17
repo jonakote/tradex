@@ -372,6 +372,23 @@ Transaction costs must be applied inside each trial; omitting them can create fa
 
 The 80% figure is not a gate. Robustness is.
 
+**Promotion bar v2 (2026-12-16, supersedes the win-rate-based bar below):** win
+rate is no longer a gating metric — expectancy is. A candidate clears the
+backtest gate's expectancy check when, net of realistic costs:
+- reward:risk is structurally ≥ 1:2 (target distance ≥ 2× stop distance, not
+  just a lucky realized ratio on a few trades);
+- the sample has ≥10 completed trades;
+- net profit (sum of R or $) is strictly positive — break-even is the floor,
+  not a pass.
+A 25% win rate at ≥1:2 RR that nets positive clears this; a 60% win rate that
+nets negative does not. Below 30 trades, treat a pass as **provisional** —
+flag it for a larger-sample re-check before live promotion, per the
+small-sample-mirage lesson in `STRATEGY_SUITE.md` (a 9-trade 77.8%-win-rate
+cell was excluded for exactly this reason). The other backtest-gate checks
+below (2× cost stress, no single-regime concentration, bootstrap drawdown)
+still apply unchanged; so do the Replay/Paper/Shadow/Micro-live/Scale gates
+further down this section.
+
 - **Backtest gate:** positive net expectancy on untouched data, sufficient trades for useful confidence intervals, costs stress-tested at 2×, no single market/regime responsible for most profits, and acceptable drawdown under bootstrap/Monte Carlo.
 - **Replay gate:** identical decisions for repeated input streams; no look-ahead; deterministic audit trail.
 - **Paper gate:** at least 8–12 weeks and 200 eligible signals (longer if frequency is low), with live-data signal behavior and simulated fills consistent with the historical model.
