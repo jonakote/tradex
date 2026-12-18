@@ -1465,6 +1465,54 @@ product category) remain explicitly out of scope: Capital.com's feed has
 no options chain data, only OHLC and top-of-book, so there is nothing to
 compute GEX from without adding a paid third-party data source.
 
+## FX reopen-gap fade: sourced from SSRN, the strongest new candidate so far (2026-12-18)
+
+Sourced from Tolusic (2026), "The First Hour: How Foreign Exchange Absorbs
+Its Daily Gap" (SSRN abstract 7135159): fade the gap between the prior
+session's last close and the first bar of the new FX trading day, hold one
+hour, flat at the next close. A genuinely different mechanism from
+everything else here (time-exit, no stop/target geometry), fitting the
+project's `Setup`/hold-horizon pattern (same shape as IBS) rather than the
+stop/target `Detector` shape AMN/ICT/StructureTrend use.
+
+**Ad hoc Python reproduction first** (not yet a Go detector — same
+convention as the CRT follow-up tests), on tradex's own `data/*_h1.csv`
+(2018-06-01..2026-10-30, Dukascopy bid), daily rollover assumed at 22:00
+UTC (standard broker FX-day boundary; not independently re-verified against
+these specific files), cost = this project's standard FX round-trip (7
+spread + 2×2 slippage ticks ≈ 1.1 pips):
+
+| Pair | Threshold 1 pip | Threshold 2 pips | Threshold 2 pips @ 2× cost |
+|---|---|---|---|
+| EURUSD | +528 pips, 497 trades, both halves + | +570 pips, PF 2.79, both halves + | +191 pips, both halves + — **robust** |
+| GBPUSD | +1274 pips, 732 trades, both halves + | +1653 pips, PF 3.32, both halves + | +1077 pips, both halves + — **robust** |
+| AUDUSD | +254 pips, both halves + | +270 pips, both halves + | **−101 pips, both halves negative — fails stress** |
+| USDCAD | +128 pips, 1st half negative | +315 pips, both halves + | +42 pips, 1st half negative — **not robust** |
+| USDJPY | +196 pips, both halves + | +500 pips, PF 1.57, both halves + | +238 pips, both halves + — **robust** |
+
+At the 1-pip threshold the paper used, every pair nets positive but 4 of 5
+die at 2× cost — the same thin-edge-eaten-by-cost pattern as
+StructureTrend/ICT above. Raising the gap filter to 2 pips (the paper
+itself reports the edge is monotone in gap size) fixes that for three
+pairs: **EURUSD, GBPUSD and USDJPY stay net positive with both halves
+positive even at 2× cost** — the first result in this project with ≥3
+instruments clearing a cost-stressed, both-halves-positive bar
+simultaneously. AUDUSD and USDCAD don't hold up and should not be included
+if this gets deployed.
+
+**Not promoted yet** — this is a Python reproduction, not the project's
+actual execution path. Before any live config: (1) port to a real
+`features.DetectFXGapFade` + `scan.Detector`/hold-horizon wrapper so
+`cmd/tradex watch` and `cmd/stratlab` run the identical logic (this
+project's own rule — nothing is measured one way and traded another); (2)
+verify the 22:00 UTC rollover assumption against the actual broker
+session boundary Capital.com uses for each pair, the same session-boundary
+class of bug that caused the KO/NATGAS restart-reentry incident; (3) a
+genuine holdout pair never touched in this pass (NZDUSD/CHF pairs weren't
+available locally); (4) the Replay/Paper/Shadow gates per
+`TRADING_BOT_PLAN.md` §7.4. Recorded here as the strongest lead currently
+open in this project.
+
 ## Sources
 
 [2] Multiple published "Opening Range Breakout" / "London breakout" guides (velotrade.com, patternswizard.com, tesseratrades.com, onforex.co) -- converge on the same rule set, cross-checked rather than cited to one source.
