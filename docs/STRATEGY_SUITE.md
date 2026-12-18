@@ -1465,7 +1465,7 @@ product category) remain explicitly out of scope: Capital.com's feed has
 no options chain data, only OHLC and top-of-book, so there is nothing to
 compute GEX from without adding a paid third-party data source.
 
-## FX reopen-gap fade: sourced from SSRN, the strongest new candidate so far (2026-12-18)
+## FX reopen-gap fade: sourced from SSRN, looked promising, falsified by execution realism (2026-12-18)
 
 Sourced from Tolusic (2026), "The First Hour: How Foreign Exchange Absorbs
 Its Daily Gap" (SSRN abstract 7135159): fade the gap between the prior
@@ -1500,18 +1500,31 @@ instruments clearing a cost-stressed, both-halves-positive bar
 simultaneously. AUDUSD and USDCAD don't hold up and should not be included
 if this gets deployed.
 
-**Not promoted yet** — this is a Python reproduction, not the project's
-actual execution path. Before any live config: (1) port to a real
-`features.DetectFXGapFade` + `scan.Detector`/hold-horizon wrapper so
-`cmd/tradex watch` and `cmd/stratlab` run the identical logic (this
-project's own rule — nothing is measured one way and traded another); (2)
-verify the 22:00 UTC rollover assumption against the actual broker
-session boundary Capital.com uses for each pair, the same session-boundary
-class of bug that caused the KO/NATGAS restart-reentry incident; (3) a
-genuine holdout pair never touched in this pass (NZDUSD/CHF pairs weren't
-available locally); (4) the Replay/Paper/Shadow gates per
-`TRADING_BOT_PLAN.md` §7.4. Recorded here as the strongest lead currently
-open in this project.
+**Retested for closed-bar compliance before writing any Go — same
+SessionBreakout lesson, same result: dead.** `scan.Detector` (like every
+detector in this project) only acts on fully-closed bars; it never sees or
+trades a candle's OPEN tick ahead of its close. The table above assumed
+entry exactly at the gap bar's open, which is the paper's own assumption
+but not something this project's architecture permits. Re-ran with the
+honest version — decide at the gap bar's CLOSE, trade the FOLLOWING hour
+instead of the gap hour itself — same pairs, same 2-pip filter, same cost:
+
+| Pair | Enter-at-open (not implementable here) | Honest closed-bar version |
+|---|---|---|
+| EURUSD | +570 pips, both halves + | +58 pips, 2nd half **negative** |
+| GBPUSD | +1653 pips, both halves + | +197 pips, both halves weakly + |
+| USDJPY | +500 pips, both halves + | **−42 pips**, halves wildly inconsistent (−269/+227) |
+| AUDUSD | +270 pips | +135 pips, weak |
+| USDCAD | +315 pips | **−29 pips** |
+
+The apparent edge lived entirely in an execution assumption this project's
+own architecture correctly refuses to make — exactly the mistake
+`docs/STRATEGY_SUITE.md`'s own SessionBreakout section already flagged
+once ("an unrealistically generous execution assumption making a non-edge
+look real"). **Not built as a Go detector, not promoted, not deployed.**
+Recorded here, including the dead honest-version numbers, so nobody
+re-discovers this same paper and re-tests the already-falsified
+enter-at-open version from scratch.
 
 ## Sources
 
