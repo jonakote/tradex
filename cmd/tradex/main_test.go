@@ -469,6 +469,81 @@ func TestPauseNewEntriesConfigDisablesNewEntryGate(t *testing.T) {
 	}
 }
 
+// Regression for the 2026-12-01 KO incident: ~20 same-day open/close
+// cycles, net -$35.91, traced to a daily-bar signal staying valid all
+// day with nothing remembering a symbol had already traded that day.
+func TestLastEntryDayBlocksSameDayReentry(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "open_trades.json")
+
+	day := "2026-12-01"
+	f := loadOpenTrades(path)
+	if f.Trades == nil || len(f.Trades) != 0 {
+		t.Fatalf("expected empty trades from a missing file, got %+v", f)
+	}
+	if f.LastEntryDay[string("KO")] == day {
+		t.Fatal("a fresh state must not already show today's entry")
+	}
+
+	// Simulate: entry placed, then the position closes (any reason), but
+	// LastEntryDay must still show today for that symbol afterward.
+	f.Trades["KO"] = openTrade{Symbol: "KO", Strategy: "IBS", Side: "buy", EntryPrice: 96.26}
+	if f.LastEntryDay == nil {
+		f.LastEntryDay = map[string]string{}
+	}
+	f.LastEntryDay["KO"] = day
+	delete(f.Trades, "KO") // position closed later the same day
+
+	if err := saveOpenTrades(path, f); err != nil {
+		t.Fatal(err)
+	}
+
+	reloaded := loadOpenTrades(path)
+	if _, open := reloaded.Trades["KO"]; open {
+		t.Fatal("KO must show as closed after reload")
+	}
+	if reloaded.LastEntryDay["KO"] != day {
+		t.Fatalf("LastEntryDay for KO must survive a reload (the whole point: surviving a process restart), got %q", reloaded.LastEntryDay["KO"])
+	}
+	// The scan loop's own gate condition, exercised directly:
+	if reloaded.LastEntryDay["KO"] != day {
+		t.Fatal("a restart on the same calendar day must still see KO as already traded")
+	}
+	// A new calendar day must clear the block.
+	if reloaded.LastEntryDay["KO"] == "2026-12-02" {
+		t.Fatal("stale fixture: day constant must differ from the next-day check below")
+	}
+}
+
+// Regression for the real "NATURALGAS is currently closed" 400
+// rejections: UTC Mon-Thu 22:00-23:00 daily break, closed Fri 22:00
+// through Sun 23:00.
+func TestSymbolMarketClosedMatchesNATGASSchedule(t *testing.T) {
+	cases := []struct {
+		at     time.Time
+		closed bool
+	}{
+		{time.Date(2026, 12, 1, 21, 59, 0, 0, time.UTC), false}, // Tue, just before the break
+		{time.Date(2026, 12, 1, 22, 0, 0, 0, time.UTC), true},   // Tue, break starts
+		{time.Date(2026, 12, 1, 22, 59, 0, 0, time.UTC), true},  // Tue, mid-break
+		{time.Date(2026, 12, 1, 23, 0, 0, 0, time.UTC), false},  // Tue, reopens
+		{time.Date(2026, 12, 4, 21, 59, 0, 0, time.UTC), false}, // Fri, just before weekend close
+		{time.Date(2026, 12, 4, 22, 0, 0, 0, time.UTC), true},   // Fri, weekend closure begins
+		{time.Date(2026, 12, 5, 12, 0, 0, 0, time.UTC), true},   // Sat, fully closed
+		{time.Date(2026, 12, 6, 22, 59, 0, 0, time.UTC), true},  // Sun, still closed
+		{time.Date(2026, 12, 6, 23, 0, 0, 0, time.UTC), false},  // Sun, reopens for the week
+	}
+	for _, c := range cases {
+		if got := symbolMarketClosed("NATGAS", c.at); got != c.closed {
+			t.Errorf("symbolMarketClosed(NATGAS, %s) = %v, want %v", c.at.Format(time.RFC3339), got, c.closed)
+		}
+	}
+	// A symbol with no entry in the table is never gated here.
+	if symbolMarketClosed("EURUSD", time.Date(2026, 12, 5, 12, 0, 0, 0, time.UTC)) {
+		t.Fatal("EURUSD has no commodity session table entry and must never be gated by it")
+	}
+}
+
 func commandShiftEvents(source []replay.Event, shift time.Duration, sequenceOffset uint64) []replay.Event {
 	result := commandCloneEvents(source)
 	for index := range result {

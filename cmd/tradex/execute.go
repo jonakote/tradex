@@ -100,6 +100,23 @@ type openTrade struct {
 
 type openTradesFile struct {
 	Trades map[string]openTrade `json:"trades"` // keyed by symbol
+	// LastEntryDay records, per symbol, the last UTC calendar day ("2006-01-02")
+	// a NEW entry was placed for it -- independent of whether that position
+	// is still open. Daily-bar strategies (IBS/RSI2/etc.) compute their
+	// signal from a single closed bar that does not change again until the
+	// next day's close, so the signal stays valid all day; without this
+	// guard, a position that closes mid-day (its own strategy exit, a
+	// broker-side stop, a hard-daily-loss flatten, or simply this process
+	// being restarted) looks "not open" to the next scan and re-enters on
+	// the SAME still-valid signal, repeatedly, bleeding spread/slippage
+	// every cycle. Found 2026-12-14 from a real incident: KO opened and
+	// closed ~20 times on 2026-12-01 alone (net -$35.91), and NATGAS
+	// similarly, both traced to process restarts landing right after an
+	// exit with no memory that the symbol had already traded that day.
+	// This field closes that bug class regardless of what triggers the
+	// restart/re-check, by making "already traded today" durable across
+	// restarts, not just "currently open".
+	LastEntryDay map[string]string `json:"last_entry_day,omitempty"`
 }
 
 // entrySafetyBlockReason fails closed when the broker cannot confirm current
@@ -314,6 +331,18 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 			"entry": t.EntryPrice, "exit": exitPrice, "size": t.Size, "pnl": pnl, "reason": reason})
 		delete(trades.Trades, symbol)
 	}
+
+	// Pause-state dedup for the new_entries_paused event: without this,
+	// every scan cycle of every intentionally-paused process (e.g. the
+	// shares batch, paused since 2026-12-04) logs an identical line to
+	// data/demo_executions.jsonl forever, burying real signal (entries,
+	// closes, failures) under volume -- 1600+ such lines as of
+	// 2026-12-18. Log once on the false->true transition, then at most
+	// once per UTC calendar day afterward as a low-volume heartbeat so
+	// "is the pause still in effect" stays answerable from the journal
+	// without re-logging every poll interval.
+	wasPaused := false
+	lastPauseHeartbeatDay := ""
 
 	scanOnce := func() {
 		lockFile, err := os.OpenFile(lockPath, os.O_CREATE|os.O_RDWR, 0o644)
@@ -540,8 +569,21 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 		// must only suppress new entries; keep this process alive so exits and
 		// broker-side stop reconciliation continue to run.
 		if !allowNewEntries(cfg) {
-			logExec(map[string]any{"event": "new_entries_paused", "reason": "config_pause_new_entries"})
+			today := time.Now().UTC().Format("2006-01-02")
+			if !wasPaused {
+				logExec(map[string]any{"event": "new_entries_paused", "reason": "config_pause_new_entries"})
+				wasPaused = true
+				lastPauseHeartbeatDay = today
+			} else if lastPauseHeartbeatDay != today {
+				logExec(map[string]any{"event": "new_entries_paused", "reason": "config_pause_new_entries", "heartbeat": true})
+				lastPauseHeartbeatDay = today
+			}
 			return
+		}
+		if wasPaused {
+			logExec(map[string]any{"event": "new_entries_resumed", "reason": "config_pause_new_entries"})
+			wasPaused = false
+			lastPauseHeartbeatDay = ""
 		}
 
 		if reason := entrySafetyBlockReason(positionsErr, acctErr, hasBrokerPositions, reconcileEquityKnown); reason != "" {
@@ -564,6 +606,10 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 		committedMarginPct := 0.0
 		for _, t := range trades.Trades {
 			committedMarginPct += t.MarginPct
+		}
+		today := time.Now().UTC().Format("2006-01-02")
+		if trades.LastEntryDay == nil {
+			trades.LastEntryDay = map[string]string{}
 		}
 
 		for _, symbol := range source.Symbols() {
@@ -597,6 +643,26 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 				}
 			}
 			if _, open := trades.Trades[symbol]; open {
+				continue
+			}
+			// Already attempted (opened, regardless of whether that
+			// position has since closed) a new entry for this symbol
+			// today -- a daily-bar signal is valid all day, so without
+			// this check a mid-day exit (strategy exit, broker stop,
+			// hard-loss flatten, or this process simply restarting)
+			// looks like a fresh opportunity and re-enters repeatedly.
+			// See openTradesFile.LastEntryDay's doc comment.
+			if trades.LastEntryDay[symbol] == today {
+				continue
+			}
+			// Commodity session gate: some instruments (NATGAS
+			// confirmed live) have their own daily maintenance break and
+			// weekend closure independent of any intraday config. Not a
+			// money-losing bug by itself (the broker just rejects the
+			// order, 400, no fill) but a clean avoidable failure --
+			// verified from real "currently closed" rejections, see
+			// symbolMarketClosed's doc comment.
+			if symbolMarketClosed(symbol, time.Now()) {
 				continue
 			}
 			marginFactor, haveMargin := marginFactorPct[symbol]
@@ -940,6 +1006,7 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 				HoldExitThresholdBps: setup.HoldExitThresholdBps, MaxHoldBars: hold,
 				LastBarSeen: window[len(window)-1].CloseTime, OpenedAt: time.Now().UTC(),
 			}
+			trades.LastEntryDay[symbol] = today
 			committedMarginPct += thisMarginPct
 			sig := buildStrategySignal(detectorFor(matchedStrategy, detectors), setup, spec, source.Interval(), spreadTicks, time.Now().UTC())
 			delivery.Send(ctx, sig)
@@ -1040,6 +1107,42 @@ func currentOscillatorBps(holdExitRule string, window []domain.Candle) (int64, b
 		return features.RSI2Bps(window)
 	}
 	return 0, false
+}
+
+// commodityDailyBreakUTC holds, per symbol, the one-hour UTC daily
+// maintenance window Capital.com closes that market for, verified from a
+// real live rejection (see entry_failed events for NATGAS in
+// data/execute_longonly_v2.log, 2026-12-05/06: "NATURALGAS is currently
+// closed. Timetable in place: UTC; Mon - 22:00, 23:00 -; ... Fri - 22:00;
+// Sun 23:00 -"). A rejected order here costs nothing (no fill), but is a
+// clean, avoidable failure now that the exact schedule is known.
+var commodityDailyBreakUTC = map[string][2]int{
+	"NATGAS": {22, 23},
+}
+
+// symbolMarketClosed reports whether symbol's venue-specific session is
+// closed right now: the daily maintenance break every weekday, plus the
+// weekend closure from Friday's break start through Sunday's reopen.
+// Symbols with no entry in commodityDailyBreakUTC are never gated here
+// (FX/crypto/indices use the generic intraday SessionStartHourUTC config
+// instead, which is per-config, not per-symbol).
+func symbolMarketClosed(symbol string, now time.Time) bool {
+	brk, ok := commodityDailyBreakUTC[symbol]
+	if !ok {
+		return false
+	}
+	now = now.UTC()
+	h := now.Hour()
+	switch now.Weekday() {
+	case time.Saturday:
+		return true
+	case time.Friday:
+		return h >= brk[0]
+	case time.Sunday:
+		return h < brk[1]
+	default:
+		return h >= brk[0] && h < brk[1]
+	}
 }
 
 func tradeableSymbols(all []string) []string {
