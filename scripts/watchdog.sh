@@ -29,8 +29,29 @@ check_and_restart() {
 }
 
 check_and_restart "docs/examples_watch_forward_daily_ibs_longonly_v2.json" "data/execute_longonly_v2.log"
-# Daily RSI2 has zero wins in its 28 closed 1d trades (0W/28L); retire
-# the daily RSI2-only processes and remove RSI2 from mixed daily configs.
+# 2026-12-18: the "daily RSI2 0W/28L" retirement below was re-examined.
+# Those 28 closes were overwhelmingly MSFT/AAPL/JNJ/V (shares, exchange-
+# session instruments) clustered on one calendar day (2026-12-02) at tiny
+# losses -- the exact restart-reentry-bug signature already diagnosed and
+# fixed 2026-12-15 (last_entry_day guard) for IBS on KO/NATGAS. The one
+# unaffected (continuous) instrument in that batch, EURUSD, actually
+# performed fine. The retirement decision predates the fix by 11 days and
+# was made on bug-contaminated evidence, not a real RSI2 failure. Shares
+# themselves stay excluded (user's standing pause_new_entries request on
+# examples_watch_forward_daily_shares_v2.json, a business decision, not
+# re-opened here) but RSI2's non-share, backtest-validated instruments are
+# being re-tested live now that the restart bug is fixed: J225 (standalone,
+# unpaused, IBS dropped since only RSI2 confirmed there), US100/PLATINUM
+# (added to confluence_both_v2, both independently RSI2-validated), US500
+# (added to confluence_longonly_v2 -- US30/COPPER remain IBS-only, no RSI2
+# stats for them), and a new standalone config for BRENT/WTI/USDCAD/
+# AUDJPY/EURGBP/GBPJPY/AUDCAD (validated, both-halves-positive, never
+# previously deployed outside the disabled confluence-boost role). Watch
+# this batch for a repeat of the bug signature (many trades, one symbol,
+# one day, tiny losses) -- that would mean the restart bug has a second
+# cause, not that RSI2 itself is bad again.
+check_and_restart "docs/examples_watch_forward_daily_rsi2_fxcomm_v2.json" "data/execute_rsi2_fxcomm_v2.log"
+check_and_restart "docs/examples_watch_forward_daily_rsi2_btc_v2.json" "data/execute_rsi2_btc_v2.log"
 check_and_restart "docs/examples_watch_forward_daily_confluence_both_v2.json" "data/execute_confluence_both_v2.log"
 check_and_restart "docs/examples_watch_forward_daily_confluence_longonly_v2.json" "data/execute_confluence_longonly_v2.log"
 check_and_restart "docs/examples_watch_forward_daily_standalone_v2.json" "data/execute_standalone_v2.log"
@@ -79,6 +100,10 @@ check_and_restart "docs/examples_watch_forward_intraday_stochastic_ny_v1.json" "
 # not for a bad edge but zero LIVE signals in the window it ran (a
 # ~10-trades/year strategy by construction, so that's expected, not
 # alarming). Redeployed as its own config (it had been removed from the
-# shared BTC RSI2 config, which stays retired separately under the daily
-# RSI2 zero-win screen). See docs/STRATEGY_SUITE.md.
+# shared BTC RSI2 config; that RSI2 config itself is restarted above,
+# per the 2026-12-18 restart-bug-contamination re-examination -- BTCUSD
+# is a continuous (24/7) instrument, never session-bound, so it was never
+# at risk from that specific bug and has no bad live evidence of its own,
+# just having been caught in the blanket retirement). See
+# docs/STRATEGY_SUITE.md.
 check_and_restart "docs/examples_watch_forward_breakout_v2.json" "data/execute_breakout_v2.log"
