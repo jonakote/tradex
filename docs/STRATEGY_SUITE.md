@@ -1526,6 +1526,56 @@ Recorded here, including the dead honest-version numbers, so nobody
 re-discovers this same paper and re-tests the already-falsified
 enter-at-open version from scratch.
 
+## London-open intraday momentum (Seeck 2026, SSRN 7008318): momentum fails, a reversal variant looked promising, 2022 holdout kills it too (2026-12-18)
+
+Sourced from Seeck (2026), "Intraday Momentum in Spot FX and Currency
+Futures" (SSRN abstract 7008318): the London-open 30-minute return's sign
+is claimed to predict later intraday direction, strongest on USDJPY (the
+paper's only instrument surviving realistic retail cost, OOS Sortino
++0.748).
+
+**First pass, H1 proxy for the paper's 30-minute window, all 5 available
+FX pairs:** momentum direction loses money at every hold horizon (1-13
+bars) on every pair; the reversed direction is similarly negative at short
+holds and only marginally/inconsistently positive at long holds (not
+robust — e.g. USDJPY hold=13 bars: +1190 pips total is entirely a
+−911/+2101 split between halves, one half carrying the whole result).
+Root cause suspected: the paper's mechanism needs 5-minute granularity;
+coarsening to H1 destroys it, the same timeframe-mismatch failure mode as
+CRT's 5m retest and EBP's sensitivity grid.
+
+**Fetched real Dukascopy M1 data for USDJPY** (`cmd/dukafetch`, 2023-2024,
+745k bars, aggregated to M5 in Python) to test the paper's actual
+granularity. Momentum direction (continuation of the 30-min signal) still
+loses at every hold horizon, confirming the mechanism as published doesn't
+transfer to this instrument/period in either H1 or M5 form. The
+**reversed** direction (fade the 30-min London-open move) looked
+different: hold=120min with a 5-pip minimum-move filter gave n=353,
+PF 1.32, both halves positive even at 2× cost (+637/+391 pips) — the kind
+of result that would otherwise justify writing a Go detector.
+
+**Fetched a genuine, never-touched 2022 holdout year before writing any
+code** (same instrument, same signal, same filter). It falsifies the
+2023-2024 finding decisively:
+
+| Variant | 2022 holdout, 1× cost | 2022 holdout, 2× cost |
+|---|---|---|
+| hold=120min, 5-pip filter | +54 pips, **1st half −155** | **−139 pips** |
+| hold=180min, 5-pip filter | **−540 pips, both halves negative** | −733 pips |
+| hold=120min, no filter | +176 pips, **1st half −154** | **−110 pips** |
+
+Every variant that cleared cost-stress on 2023-2024 either goes net
+negative or has a negative half on 2022 — the same single-window curve-fit
+pattern as everything else tested this session, just one layer more
+subtle (it survived an in-sample cost-stress test before failing the
+actual holdout). **Not built as a Go detector, not promoted.** Three
+SSRN-sourced ideas tested this session (FX gap fade, London momentum as
+published, London reversal variant) have now all failed for three
+different reasons (execution-assumption mismatch, timeframe-granularity
+mismatch, and failure to generalize out-of-sample) — recorded together so
+the next pass starts from "SSRN intraday-FX ideas: 0 for 3" rather than
+re-running the same searches.
+
 ## Sources
 
 [2] Multiple published "Opening Range Breakout" / "London breakout" guides (velotrade.com, patternswizard.com, tesseratrades.com, onforex.co) -- converge on the same rule set, cross-checked rather than cited to one source.
