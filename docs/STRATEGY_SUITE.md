@@ -380,6 +380,44 @@ negative (−2.78bp) — again not primarily a cost problem.
 the multi-timeframe refinement changes *which* trades you take (higher win
 rate, different R distribution) without changing the sign of the answer.
 
+**Decision (2026-12-19, ClickUp 1an339rkzd6): CRT is formally PARKED.**
+Three independent attempts have now failed to clear the promotion bar —
+the original base mechanism (postmortem in git history,
+`035e5a5^:docs/CANDLE_RANGE_SPEC.md`), and the two multi-timeframe
+variants above (generic swing-anchored sweep: consistently negative,
+both halves, −2 to −6.5bp across EURUSD/XAUUSD/US100; the inventor's
+actual kill-zone/confluence rules: still negative both halves after
+pooling six kill-zone hours to reach a measurable sample). All three
+share the same underlying premise — a sweep of a prior range followed by
+a reclaim/reversal — and all three failed on the same live instruments
+under the same both-halves/cost-inclusive measurement standard used for
+every other strategy in this suite (IBS, RSI2, confluence). The failures
+are not cost-driven (gross-of-cost numbers are flat-to-negative too) and
+not sample-size artifacts (each failing variant has a measurable,
+consistent-both-halves sample).
+
+Per the done condition on this task: **no further CRT variants will be
+tested unless someone proposes a genuinely different entry/exit
+mechanism** — not another filter, confirmation window, or kill-zone
+restriction layered on the same sweep-then-reclaim premise, which has now
+been tried three ways and failed three ways. A concrete example of what
+WOULD qualify for a future re-test: a different liquidity-reclaim
+definition (e.g. volume-profile-based or order-flow-based reclaim rather
+than a pure price-swing reclaim) — tradex's current data feed (Capital.com
+OHLC + top-of-book only, no tick/depth data) cannot measure that without
+a different data source, so this is not actionable today either; it is
+left here as the bar for what "different mechanism" means, not a task to
+start now.
+
+No code, config or live-process change follows from this decision — CRT
+was already removed from the live codebase in `035e5a5` and the
+`examples_live_crt_*.json` example configs are not run by any live
+process (confirmed via `ps aux` at decision time: none of the 13 running
+`tradex execute` processes reference a CRT config). This is a
+documentation-only closure of an open question, matching the "Done when"
+criteria on the ClickUp task (a decision recorded, not necessarily new
+code).
+
 ## RSI(2) mean reversion: a genuinely new, confirmed, DEPLOYED strategy (2026-11-12)
 
 The first new strategy family to clear this project's promotion bar since
