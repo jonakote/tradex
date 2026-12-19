@@ -501,6 +501,47 @@ one IBS position is also open. One close without a matching entry is
 excluded. The zero-win live-demo variants are retired; research-only
 detectors remain available for testing.
 
+## GBPUSD standalone IBS: closed out the "blocked fetch" gap (2026-12-19)
+
+The GBPUSD data fetch referenced as blocked in the 2026-12-04 breadth round
+(commit `aa710ca`) was already resolved three days later, same month:
+commit `943d434` (2026-12-07) got `GBPUSD_1d.csv` via `tradex candles`
+(Capital.com — Dukascopy stayed unreachable) after working around a
+corrupt-bar problem by starting the fetch at 2016-01-01, tested it against
+the deployed overlay (113 trades, 46.9% win, −14bps/trade, a clean loser —
+not a high-win-rate trap), and removed it from
+`confluence_longonly_v2` (now `[XAUUSD, WTI]` only). That result lived in
+`docs/MEANREVERSION_SPEC.md` only, as a full-sample figure with no explicit
+pre/post split, so this task reproduces it here with both halves.
+
+Reproduced 2026-12-19 with `cmd/ibsv2` against the live overlay
+(`ibs_hold=10`, `ibs_long_below_bps=2000`, `ibs_short_above_bps=0` — long
+only, matching the retired `confluence_longonly_v2` config — `trend_bars=200`,
+`cost-bps=10`, `long-swap-bps=-0.40` matching GBPUSD's verified real swap,
+`split-date=2023-01-01`):
+
+| Period | Trades | Win% | Edge (net of cost+swap+drift) |
+|---|---|---|---|
+| Full sample | 301 | 45.8% | −7.75bp |
+| 1st half (pre-2023) | 156 | 47.4% | −11.95bp |
+| 2nd half (post-2023) | 145 | 44.1% | −3.22bp |
+
+**Both halves negative — verdict confirmed: reject standalone GBPUSD IBS.**
+(Trade count/win% differ slightly from the 2026-12-07 ad hoc run — expected,
+since that one didn't record its exact cost-bps/trend-bars/swap flags — but
+the direction and magnitude agree closely and the conclusion is the same
+either way.)
+
+**Current live status, not a gap**: GBPUSD has never gone untested since
+2026-12-07, and it is live today, just not on IBS alone — it trades via
+`confluence_v2` (`docs/examples_watch_forward_daily_confluence_v2.json`,
+`strategies: ["ibs","rsi2"]`), confirmed CONFLUENCE-ONLY in the 2026-11-12
+three-bucket test above (74 trades, +11.66bp, both halves positive — see
+the confluence section). No further action needed: standalone IBS is
+rejected (this section), confluence is confirmed and deployed (existing
+section above), and nothing currently live is trading GBPUSD on
+unmeasured assumption.
+
 ## Crypto RSI2, re-verified on Capital.com's own feed (2026-11-12)
 
 RSI2 looked strong on BTCUSDT/ETHUSDT via Binance's data (+41-68bp,
