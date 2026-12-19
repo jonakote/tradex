@@ -3975,3 +3975,156 @@
 {"at":"2026-12-18T01:16:21Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
 {"at":"2026-12-18T01:31:20Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
 {"at":"2026-12-18T01:46:19Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T02:01:20Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T02:16:12Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T02:16:14Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T02:16:21Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T02:31:20Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T02:46:20Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T03:01:20Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T03:16:11Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T03:16:13Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T03:16:21Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T03:31:19Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T03:46:20Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T06:47:51Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T06:47:53Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T06:48:00Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T07:03:02Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T07:18:02Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T07:33:02Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T07:47:59Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T07:48:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T07:48:08Z","deal_id":"00000000-7bb2-eb2f-049e-1b1a0055311e","entry":2.00566,"event":"close","exit":2.00458,"pnl":-0.6480000000002484,"reason":"strategy_exit","side":"buy","size":600,"strategy":"STOCHASTIC","symbol":"EURNZD"}
+{"at":"2026-12-18T07:48:08Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T08:03:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T08:18:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T08:33:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T08:47:57Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T08:47:58Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T08:48:04Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T09:03:02Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T09:18:02Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T09:18:17Z","error":"Get \"https://demo-api-capital.backend-capital.com/api/v1/positions\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)","event":"broker_positions_check_failed"}
+{"at":"2026-12-18T09:18:18Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-18T09:33:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T09:47:56Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T09:47:58Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T09:48:06Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T10:03:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T10:18:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T10:33:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T10:47:55Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T10:47:57Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T10:48:02Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T11:03:26Z","deal_id":"00000000-7bb5-2e27-049e-1b1a0055311e","entry":1.84621,"event":"close","exit":1.84794,"pnl":2.768000000000015,"reason":"strategy_exit","side":"buy","size":1600,"strategy":"STOCHASTIC","symbol":"GBPCAD"}
+{"at":"2026-12-18T11:03:26Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T11:18:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T11:33:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T11:47:54Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T11:47:54Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T11:48:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T12:03:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T12:18:12Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T12:33:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T12:47:54Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T12:47:54Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T12:48:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T13:03:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T13:18:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T13:33:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T13:47:54Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T13:48:02Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T13:48:06Z","corrected_stop":1.20217,"deal_id":"00000000-7c39-df82-049e-1b1a0055311e","event":"stop_amended","fill_price":1.20699,"original_stop":1.20186,"symbol":"AUDNZD"}
+{"at":"2026-12-18T13:48:07Z","deal_id":"00000000-7c39-df82-049e-1b1a0055311e","entry":1.20699,"event":"entry","margin_pct":12.112018201284796,"risk_pct":1,"side":"buy","size":1800,"stop":1.20217,"strategy":"STOCHASTICNY","symbol":"AUDNZD"}
+{"at":"2026-12-18T14:03:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T14:18:02Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T14:33:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T14:47:55Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T14:48:02Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T15:03:02Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T15:18:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T15:33:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T15:47:55Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T15:48:02Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T16:03:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T16:18:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T16:33:02Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T16:47:56Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T16:48:04Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T17:03:02Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T17:18:01Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T17:33:02Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T17:47:55Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T17:48:02Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T18:16:28Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T18:16:34Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T18:31:36Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T18:46:35Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T19:01:36Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T19:16:33Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T19:16:38Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T19:31:35Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T19:46:36Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T20:01:35Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T20:16:33Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T20:16:39Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T20:31:35Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T20:46:35Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T21:01:36Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T21:01:39Z","corrected_stop":1.5342,"deal_id":"00000000-7c3e-9e1f-049e-1b1a0055311e","event":"stop_amended","fill_price":1.53881,"original_stop":1.5339,"symbol":"EURCAD"}
+{"at":"2026-12-18T21:01:39Z","deal_id":"00000000-7c3e-9e1f-049e-1b1a0055311e","entry":1.53881,"event":"entry","margin_pct":10.868333473438998,"risk_pct":1,"side":"buy","size":1900,"stop":1.5342,"strategy":"STOCHASTIC","symbol":"EURCAD"}
+{"at":"2026-12-18T21:01:41Z","corrected_stop":1.97827,"deal_id":"00000000-7c3e-9e37-049e-1b1a0055311e","event":"stop_amended","fill_price":1.99238,"original_stop":1.97798,"symbol":"EURNZD"}
+{"at":"2026-12-18T21:01:41Z","deal_id":"00000000-7c3e-9e37-049e-1b1a0055311e","entry":1.99238,"event":"entry","margin_pct":6.665926785196421,"risk_pct":1,"side":"buy","size":600,"stop":1.97827,"strategy":"STOCHASTIC","symbol":"EURNZD"}
+{"at":"2026-12-18T21:16:37Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T21:16:45Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T21:31:36Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T21:46:36Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T22:01:36Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T22:01:39Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":8.093193118762551,"symbol":"GBPAUD"}
+{"at":"2026-12-18T22:01:40Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":7.822475813595003,"symbol":"USDCHF"}
+{"at":"2026-12-18T22:16:40Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T22:16:47Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T22:16:50Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":8.093193118762551,"symbol":"GBPAUD"}
+{"at":"2026-12-18T22:16:50Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":7.822475813595003,"symbol":"USDCHF"}
+{"at":"2026-12-18T22:31:36Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T22:31:39Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":8.093193118762551,"symbol":"GBPAUD"}
+{"at":"2026-12-18T22:31:39Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":7.822475813595003,"symbol":"USDCHF"}
+{"at":"2026-12-18T22:46:36Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T22:46:39Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":8.093193118762551,"symbol":"GBPAUD"}
+{"at":"2026-12-18T22:46:40Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":7.822475813595003,"symbol":"USDCHF"}
+{"at":"2026-12-18T23:01:36Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T23:01:39Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":8.093193118762551,"symbol":"GBPAUD"}
+{"at":"2026-12-18T23:01:40Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":7.822475813595003,"symbol":"USDCHF"}
+{"at":"2026-12-18T23:16:41Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T23:16:49Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T23:16:52Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":8.093193118762551,"symbol":"GBPAUD"}
+{"at":"2026-12-18T23:16:52Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":7.822475813595003,"symbol":"USDCHF"}
+{"at":"2026-12-18T23:31:36Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T23:31:39Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":8.093193118762551,"symbol":"GBPAUD"}
+{"at":"2026-12-18T23:31:40Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":7.822475813595003,"symbol":"USDCHF"}
+{"at":"2026-12-18T23:46:36Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-18T23:46:39Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":8.093193118762551,"symbol":"GBPAUD"}
+{"at":"2026-12-18T23:46:40Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":7.822475813595003,"symbol":"USDCHF"}
+{"at":"2026-12-19T00:01:36Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-19T00:01:39Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":8.093193118762551,"symbol":"GBPAUD"}
+{"at":"2026-12-19T00:01:39Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":7.822475813595003,"symbol":"USDCHF"}
+{"at":"2026-12-19T00:16:19Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. USDCAD is currently closed. Timetable in place: UTC; Mon - 21:59:50, 22:05 -; Tue - 21:59:50, 22:05 -; Wed - 21:59:50, 22:05 -; Thu - 21:59:50, 22:05 -; Fri - 21:59:50; Sun 22:00 -.\"}","event":"entry_failed","symbol":"USDCAD"}
+{"at":"2026-12-19T00:16:28Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 22:00, 22:05 -; Fri - 22:00; Sun 23:00 -.\"}","event":"entry_failed","symbol":"US100"}
+{"at":"2026-12-19T00:16:38Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-19T00:16:44Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-19T00:16:47Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":8.093193118762551,"symbol":"GBPAUD"}
+{"at":"2026-12-19T00:16:47Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":7.822475813595003,"symbol":"USDCHF"}
+{"at":"2026-12-19T00:31:36Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-19T00:31:38Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":8.093193118762551,"symbol":"GBPAUD"}
+{"at":"2026-12-19T00:31:39Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":7.822475813595003,"symbol":"USDCHF"}
+{"at":"2026-12-19T00:46:36Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-19T00:46:38Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":8.093193118762551,"symbol":"GBPAUD"}
+{"at":"2026-12-19T00:46:39Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":7.822475813595003,"symbol":"USDCHF"}
+{"at":"2026-12-19T01:01:36Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-19T01:16:20Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. USDCAD is currently closed. Timetable in place: UTC; Mon - 21:59:50, 22:05 -; Tue - 21:59:50, 22:05 -; Wed - 21:59:50, 22:05 -; Thu - 21:59:50, 22:05 -; Fri - 21:59:50; Sun 22:00 -.\"}","event":"entry_failed","symbol":"USDCAD"}
+{"at":"2026-12-19T01:16:28Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 22:00, 22:05 -; Fri - 22:00; Sun 23:00 -.\"}","event":"entry_failed","symbol":"US100"}
+{"at":"2026-12-19T01:16:37Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-19T01:16:44Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-19T01:31:36Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-19T01:46:36Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
