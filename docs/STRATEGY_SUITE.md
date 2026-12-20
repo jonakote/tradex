@@ -418,6 +418,50 @@ documentation-only closure of an open question, matching the "Done when"
 criteria on the ClickUp task (a decision recorded, not necessarily new
 code).
 
+### 4H "2am/6am/10am" NY CRT on US100 (@tylerg video), tested 2026-12-20
+
+User-requested test of a specific published variant: 4H candles anchored
+to New York time. C1 = 02:00 ET candle (range), C2 = 06:00 sweeps one side
+of C1 and closes back inside (other side untouched), optional fair-value
+gap left in the reversal direction after the sweep extreme, trade C3
+(10:00) toward C1's opposite extreme; stop at the C2 sweep extreme.
+Ad hoc Python, not merged. Data: Capital.com US100 bid/ask, HOUR
+2022-01 → 2026-12 (29,831 bars) and MINUTE_15 2024-01 → 2026-12 (71,764
+bars; Capital.com has no 15m history before 2024). Data is the live
+venue's own data, with real per-bar spread charged; signals are built on
+mid prices, fills use the correct side of the book, and stop wins ties
+inside the same bar. Dukascopy index data was tried first but
+rate-limited (HTTP 503) after ~50 days, so it wasn't used.
+
+| Variant | n | Win% | avgR | 2022-24 | 2025-26 (forward) |
+|---|---|---|---|---|---|
+| Video rules, no FVG, 10:00 market entry, range target (1H, 2022-26) | 266 | 51.9% | −0.028 | −4.18R / 162 | −3.15R / 104 |
+| same, **gross of spread** | 266 | 51.9% | +0.001 | +1.18R | −0.97R |
+| same, 2× spread | 266 | 51.9% | −0.056 | −9.54R | −5.33R |
+| 15m FVG required, 10:00 entry, range target (2024-26) | 67 | 61.2% | +0.018 | +3.63R / 28 | −2.44R / 39 |
+| 15m FVG required, entry on retrace into FVG, range target | 42 | 54.8% | +0.098 | +5.95R / 18 | −1.81R / 24 |
+| 15m FVG, FVG-retrace entry, 2R target (best of ~20 cells) | 42 | 45.2% | +0.255 | +9.51R / 18 | +1.20R / 24 |
+
+- **Gross edge is zero** (+0.001R/trade over 266 trades): the
+  sweep-and-reclaim at these clock times has no directional information
+  on US100. Spread only turns zero into a loss.
+- Anchor-hour sensitivity (1H, no FVG) is noisy and mostly negative:
+  00:00 −52.4R, 01:00 −6.2R, **02:00 −7.3R**, 03:00 +4.0R, 04:00 −17.6R.
+  Direction flips between halves: longs were −14.0R in 2022-24 and +2.8R
+  in 2025-26; shorts were +9.8R then −5.9R.
+- The one positive-looking cell (15m FVG + 2R) is the best of about 20
+  variants. It has n=18 / n=24 per half, both below the 30-trade floor.
+  The forward half is flat at +0.05R/trade. Against 2,000 same-N random
+  10:00 entries (random side, same risk distribution, 2R target) it ranks
+  at the 93.6th percentile, which is not significant even before
+  correcting for multiple testing.
+
+**Verdict: no edge, not promotable.** This is the fourth independent
+sweep-then-reclaim formulation to fail, which is consistent with the
+2026-12-19 parking decision above. It adds no "different mechanism":
+the clock-anchored 4H candles and the FVG requirement are both filters on
+the same premise.
+
 ## RSI(2) mean reversion: a genuinely new, confirmed, DEPLOYED strategy (2026-11-12)
 
 The first new strategy family to clear this project's promotion bar since
