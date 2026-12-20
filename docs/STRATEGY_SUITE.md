@@ -1699,6 +1699,147 @@ mismatch, and failure to generalize out-of-sample) — recorded together so
 the next pass starts from "SSRN intraday-FX ideas: 0 for 3" rather than
 re-running the same searches.
 
+## Breadth expansion: IBS/RSI2 on untested instruments (ClickUp 1an339rm28j, 2026-12-20)
+
+Measured the already-mechanized IBS v0.2 and RSI2 v0.2 overlays
+(`cmd/ibsv2`/`cmd/rsi2v2`, `-side both`, `-trend-bars 200`,
+`-split-date 2023-01-01`, default max-hold 10, no swap applied — see
+caveat below) on every instrument with daily CSV data in `data/` that
+had no existing IBS/RSI2 row anywhere in this doc: BRENT, WTI, UK100,
+US30, DE40, FR40, J225, PALLADIUM, COPPER, AUDUSD, USDJPY, ADAUSDT,
+SOLUSDT, XRPUSDT (all via the real Go tools), plus AVAXUSDT, DOGEUSDT,
+DOTUSDT, LTCUSDT (via an ad hoc Python mirror, see note below), plus
+CORN/SOYBEAN/WHEAT informationally. **Stochastic-family measurement was
+NOT done in this pass — see the explicit deferral note at the end of
+this section.**
+
+**Cost assumptions (stated explicitly, not fitted):** FX majors (AUDUSD,
+USDJPY) 10bps round-trip, matching the GBPUSD precedent in this doc.
+Indices (UK100, US30, DE40, FR40, J225) 5bps. Energy (BRENT, WTI) and
+grains (CORN, SOYBEAN, WHEAT) 8bps. Metals (PALLADIUM, COPPER) 10bps.
+USDT crypto pairs 20bps, the project's existing `cmd/ibsv2`/`cmd/rsi2v2`
+built-in default for any `*USDT` symbol (0.1%/side convention). **No
+swap/financing cost is included for any of these 14 new instruments** —
+unlike GBPUSD's standalone-IBS section above, none of these have a
+live-verified Capital.com swap rate yet, and guessing one would be worse
+than omitting it; any instrument that looked promising here would need
+real swap verified before being trusted further. The split date
+2023-01-01 divides daily history into pre-2023 and post-2023, not a
+literal 2022-24/2025-26 window — stated precisely per the task's own
+caveat; with daily bars this is the closest split the existing tooling
+supports.
+
+**AVAXUSDT/DOGEUSDT/DOTUSDT/LTCUSDT are not in `internal/instrument`'s
+registry** (only the Capital.com-native, non-`T`-suffixed USD CFDs
+AVAXUSD/DOGEUSD/DOTUSD/LTCUSD are registered; these four are the
+Binance-style `*USDT` CSVs already sitting in `data/`, same venue
+convention as the already-registered ADAUSDT/SOLUSDT/XRPUSDT). `cmd/ibsv2`
+fails closed on them ("unverified symbol"), correctly, per this package's
+own fail-closed design. Rather than edit the Go registry (out of scope —
+not a doc-only change and not requested), these four were measured with
+`_scratch_breadth_pyibsrsi2.py`, an ad hoc Python script replicating the
+exact same v0.2 overlay logic (200-bar SMA trend filter, IBS/RSI2
+thresholds, exit-on-strength, max-hold 10, drift-adjusted baseline) —
+same convention as other ad hoc, not-merged measurement scripts already
+in this doc (the CRT follow-up variants, the @tylerg 4H CRT test). Not
+wired into the Go build; numbers are directly comparable in structure to
+the real tool's output but are a separate, unreviewed implementation, so
+treat them as slightly lower-confidence than the Go-tool rows.
+
+| Instrument | Strategy | Trades (pre/post) | Win% (full) | Edge bps (pre/post, normal cost) | Edge bps 2x cost (pre/post) | vs random control | Verdict |
+|---|---|---|---|---|---|---|---|
+| BRENT | IBS | 368/242 | 61.0% | +32.92 / −6.88 | +24.92 / −14.88 | n/a | sign flip — reject |
+| BRENT | RSI2 | 205/126 | 65.6% | +5.96 / −27.64 | −2.04 / −35.64 | n/a | sign flip — reject |
+| WTI | IBS | 386/257 | 57.9% | −23.42 / −0.29 | −31.42 / −8.29 | n/a | negative both halves — reject |
+| WTI | RSI2 | 236/136 | 65.1% | −1.27 / −28.02 | −9.27 / −36.02 | n/a | negative both halves — reject |
+| UK100 | IBS | 467/200 | 55.5% | −8.30 / −5.47 | −13.30 / −10.47 | n/a | negative both halves — reject |
+| UK100 | RSI2 | 247/121 | 60.9% | −15.81 / −16.95 | −20.81 / −21.95 | n/a | negative both halves — reject |
+| US30 | IBS | 419/215 | 56.6% | −6.89 / −0.36 | −11.89 / −5.36 | n/a | negative both halves — reject |
+| US30 | RSI2 | 250/128 | 64.6% | −20.70 / −23.50 | −25.70 / −28.50 | n/a | negative both halves — reject |
+| DE40 | IBS | 333/214 | 51.6% | −23.39 / −23.67 | −28.39 / −28.67 | n/a | negative both halves — reject |
+| DE40 | RSI2 | 211/135 | 70.2% | −8.72 / −11.85 | −13.72 / −16.85 | n/a | negative both halves — reject |
+| FR40 | IBS | 424/190 | 55.4% | −13.98 / −9.22 | −18.98 / −14.22 | n/a | negative both halves — reject |
+| FR40 | RSI2 | 243/108 | 64.1% | −23.37 / −13.55 | −28.37 / −18.55 | n/a | negative both halves — reject |
+| J225 | IBS | 450/230 | 54.1% | −12.17 / −6.53 | −17.17 / −11.53 | n/a | negative both halves — reject |
+| J225 | RSI2 | 238/145 | 63.7% | −31.47 / +8.74 | −36.47 / +3.74 | n/a | sign flip — reject |
+| PALLADIUM | IBS | 280/198 | 58.2% | −67.51 / −19.31 | −77.51 / −29.31 | n/a | negative both halves — reject |
+| PALLADIUM | RSI2 | 194/137 | 65.9% | −44.20 / +24.01 | −54.20 / +14.01 | n/a | sign flip — reject |
+| **COPPER** | **IBS** | 131/226 | 62.2% | **+5.50 / +2.20** | **−4.50 / −7.80** | **98.0th pctile vs 2,000 same-N random trials (+3.41bp real vs −17.09bp mean random, σ=10.17bp)** | **both halves positive, beats random — but flips negative and widens under 2x cost, not close; fails cost-stress leg of the promotion rule — not promotable as-is** |
+| COPPER | RSI2 | 89/136 | 65.8% | −7.38 / −24.62 | −17.38 / −34.62 | n/a | negative both halves — reject |
+| AUDUSD | IBS | 423/234 | 50.5% | +0.02 / −8.73 | −9.98 / −18.73 | n/a | pre-split edge is ~0, not a real signal — reject |
+| AUDUSD | RSI2 | 246/137 | 59.8% | −5.43 / −7.93 | −15.43 / −17.93 | n/a | negative both halves — reject |
+| USDJPY | IBS | 360/206 | 48.2% | −6.63 / −10.80 | −16.63 / −20.80 | n/a | negative both halves — reject |
+| USDJPY | RSI2 | 237/127 | 54.9% | −10.95 / −20.45 | −20.95 / −30.45 | n/a | negative both halves — reject |
+| ADAUSDT | IBS | 209/240 | 60.1% | +66.74 / −112.90 | +46.74 / −132.90 | n/a | sign flip — reject |
+| ADAUSDT | RSI2 | 142/155 | 64.0% | +30.07 / −141.29 | +10.07 / −161.29 | n/a | sign flip — reject |
+| SOLUSDT | IBS | 115/241 | 61.0% | +115.20 / −24.48 | +95.20 / −44.48 | n/a | sign flip — reject |
+| SOLUSDT | RSI2 | 74/158 | 62.1% | −2.64 / −180.23 | −22.64 / −200.23 | n/a | negative both halves — reject |
+| XRPUSDT | IBS | 193/182 | 62.1% | +30.23 / −46.73 | +10.23 / −66.73 | n/a | sign flip — reject |
+| XRPUSDT | RSI2 | 142/159 | 61.5% | −216.60 / −65.61 | −236.60 / −85.61 | n/a | negative both halves — reject |
+| AVAXUSDT† | IBS | 130/249 | 60.7% | +60.22 / −76.95 | +40.22 / −96.95 | n/a | sign flip — reject |
+| AVAXUSDT† | RSI2 | 152/343 | 62.8% | −766.36 / −177.48 | −786.36 / −197.48 | n/a | negative both halves — reject |
+| DOGEUSDT† | IBS | 141/210 | 57.3% | +231.31 / −129.07 | +211.31 / −149.07 | n/a | sign flip — reject |
+| DOGEUSDT† | RSI2 | 268/362 | 61.4% | +5.61 / −151.42 | −14.39 / −171.42 | n/a | sign flip (pre-split edge trivially small anyway) — reject |
+| DOTUSDT† | IBS | 134/244 | 55.0% | −44.54 / −114.34 | −64.54 / −134.34 | n/a | negative both halves — reject |
+| DOTUSDT† | RSI2 | 152/340 | 63.6% | −78.93 / −77.57 | −98.93 / −97.57 | n/a | negative both halves (consistent) — reject |
+| LTCUSDT† | IBS | 205/241 | 58.1% | −28.77 / −42.20 | −48.77 / −62.20 | n/a | negative both halves — reject |
+| LTCUSDT† | RSI2 | 309/355 | 63.0% | −4.33 / −35.09 | −24.33 / −55.09 | n/a | negative both halves (pre ~0) — reject |
+| CORN‡ | IBS | 0/172 | 57.0% | n/a / −3.11 | n/a / −11.11 | n/a | **insufficient pre-2023 history — informational only, not a verdict** |
+| CORN‡ | RSI2 | 0/87 | 64.4% | n/a / +8.63 | n/a / +0.63 | n/a | **insufficient pre-2023 history — informational only, not a verdict** (2x cost nearly erases the edge) |
+| SOYBEAN‡ | IBS | 0/176 | 56.2% | n/a / −1.41 | n/a / −9.41 | n/a | **insufficient pre-2023 history — informational only, not a verdict** |
+| SOYBEAN‡ | RSI2 | 0/78 | 61.5% | n/a / −7.24 | n/a / −15.24 | n/a | **insufficient pre-2023 history — informational only, not a verdict** |
+| WHEAT‡ | IBS | 0/97 | 59.8% | n/a / −0.65 | n/a / −8.65 | n/a | **insufficient pre-2023 history — informational only, not a verdict** |
+| WHEAT‡ | RSI2 | 0/45 | 62.2% | n/a / −0.62 | n/a / −8.62 | n/a | **insufficient pre-2023 history — informational only, not a verdict** |
+
+† measured with the ad hoc Python mirror (unregistered symbol), not the real Go tool. ‡ data starts 2023-01-03 (CORN/SOYBEAN) or 2024-06-03 (WHEAT) — no pre-split sample exists, so "pre/post" here is "n/a / full sample", explicitly not a both-halves verdict.
+
+**Result: zero instruments pass the full promotion bar.** Of 21
+instruments × 2 strategies (42 cells, 6 more informational-only), the
+overwhelming majority are flat-to-negative or sign-flipping between
+halves — consistent with every prior breadth round in this doc (IBS/RSI2
+only confirmed on a small minority of instruments tried: XAGUSD/EURUSD
+for IBS v0.2; US100/US500/PLATINUM for RSI2; BTCUSD on Capital.com's own
+crypto feed). **COPPER IBS is the single interesting near-miss**: both
+halves positive at normal cost (+5.50bp pre, +2.20bp post, 131/226
+trades, both ≥30), and it clearly beats a same-N random-entry control
+(2,000 trials, real edge at the 98.0th percentile) — but it fails the
+cost-stress leg cleanly: at 2x cost both halves flip negative and get
+noticeably worse in magnitude (−4.50bp / −7.80bp), not just "close to
+zero." Per this doc's promotion rule (both halves positive, ≥30
+trades/half, net of realistic cost, with the confidence to flip
+`Validated()`), COPPER IBS does **not** clear the bar as specified —
+reported here as a documented near-miss, not proposed as a
+`pause_new_entries=true` config addition. No instrument in this breadth
+round is being proposed for a config addition.
+
+Crypto instruments (ADAUSDT, SOLUSDT, XRPUSDT, AVAXUSDT, DOGEUSDT,
+DOTUSDT, LTCUSDT) show the same pattern seen before with BTCUSDT/ETHUSDT
+on Binance data elsewhere in this doc: large nominal pre-split edges that
+don't survive into the post-2023 half, often flipping sign hard (e.g.
+ADAUSDT IBS +66.74bp pre → −112.90bp post; DOGEUSDT IBS +231.31bp pre →
+−129.07bp post) — consistent with these being thin/volatile-regime
+artifacts of the pre-2023 crypto bull cycle rather than a real,
+persistent mean-reversion edge, not a reason to re-test them differently
+without a new hypothesis.
+
+**Stochastic scope — explicitly NOT measured in this pass.** The
+ClickUp task also asked for Stochastic on these instruments. This
+codebase has no reusable daily/generic Stochastic measurement tool —
+only two hardcoded 15-minute intraday session variants,
+`STOCHASTICOVERNIGHT` and `STOCHASTICNY`, each tied to a specific set of
+FX-pair 15m session data (the London/NY-overlap and overnight session
+logic is baked into those detectors, not a generic daily oscillator
+check comparable to `cmd/ibsv2`/`cmd/rsi2v2`). Measuring daily Stochastic
+on BRENT/WTI/UK100/etc. would mean either writing a brand-new generic
+daily Stochastic tool from scratch (real new code, out of scope for a
+measurement-only pass) or fetching fresh 15m intraday data for 18 more
+instruments and awkwardly retrofitting the two session-specific
+detectors (wrong mechanism — those variants encode specific
+London/NY/overnight session logic that has no general daily analogue).
+Recommendation: **split the Stochastic half of ClickUp 1an339rm28j into
+its own backlog task** (its own tool-build-then-measure pass), rather
+than attempting it ad hoc here.
+
 ## Sources
 
 [2] Multiple published "Opening Range Breakout" / "London breakout" guides (velotrade.com, patternswizard.com, tesseratrades.com, onforex.co) -- converge on the same rule set, cross-checked rather than cited to one source.
