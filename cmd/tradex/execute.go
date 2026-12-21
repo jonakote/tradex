@@ -100,22 +100,38 @@ type openTrade struct {
 
 type openTradesFile struct {
 	Trades map[string]openTrade `json:"trades"` // keyed by symbol
-	// LastEntryDay records, per symbol, the last UTC calendar day ("2006-01-02")
-	// a NEW entry was placed for it -- independent of whether that position
-	// is still open. Daily-bar strategies (IBS/RSI2/etc.) compute their
-	// signal from a single closed bar that does not change again until the
-	// next day's close, so the signal stays valid all day; without this
-	// guard, a position that closes mid-day (its own strategy exit, a
-	// broker-side stop, a hard-daily-loss flatten, or simply this process
-	// being restarted) looks "not open" to the next scan and re-enters on
-	// the SAME still-valid signal, repeatedly, bleeding spread/slippage
-	// every cycle. Found 2026-12-14 from a real incident: KO opened and
-	// closed ~20 times on 2026-12-01 alone (net -$35.91), and NATGAS
-	// similarly, both traced to process restarts landing right after an
-	// exit with no memory that the symbol had already traded that day.
-	// This field closes that bug class regardless of what triggers the
-	// restart/re-check, by making "already traded today" durable across
-	// restarts, not just "currently open".
+	// LastEntryDay records, per symbol, the close time (RFC3339, UTC) of
+	// the last-closed bar that was used to generate the most recent NEW
+	// entry for it -- independent of whether that position is still
+	// open. Daily-bar strategies (IBS/RSI2/etc.) compute their signal
+	// from a single closed bar that does not change again until the next
+	// bar's close, so the signal stays valid until a genuinely new bar
+	// closes; without this guard, a position that closes mid-cycle (its
+	// own strategy exit, a broker-side stop, a hard-daily-loss flatten,
+	// or simply this process being restarted) looks "not open" to the
+	// next scan and re-enters on the SAME still-valid signal, repeatedly,
+	// bleeding spread/slippage every cycle. Found 2026-12-14 from a real
+	// incident: KO opened and closed ~20 times on 2026-12-01 alone (net
+	// -$35.91), and NATGAS similarly, both traced to process restarts
+	// landing right after an exit with no memory that the symbol had
+	// already traded that bar cycle. This field closes that bug class
+	// regardless of what triggers the restart/re-check, by making
+	// "already traded this bar cycle" durable across restarts, not just
+	// "currently open".
+	//
+	// Originally this stored a bare UTC calendar-day string
+	// ("2006-01-02") instead of a bar close time. That undercounted: an
+	// entry placed late in a trading day (e.g. 23:15 UTC) recorded that
+	// calendar day, so a scan only 45 minutes later, once UTC midnight
+	// had passed, saw a DIFFERENT calendar day and treated the daily
+	// signal as expired, allowing an immediate re-entry right after the
+	// position's own (separately buggy, see evaluateHoldExit)
+	// premature exit. Keying on the actual last-closed-bar timestamp
+	// instead ties re-entry to the same bar-boundary concept the exit
+	// side already uses (LastBarSeen), not UTC midnight. Confirmed in
+	// data/demo_executions.jsonl 2026-12-20/21 (USDCAD RSI2, US100 IBS
+	// round-tripping within minutes of the Sunday reopen and UTC
+	// midnight). ClickUp 1an339rm382.
 	LastEntryDay map[string]string `json:"last_entry_day,omitempty"`
 }
 
@@ -517,48 +533,9 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 			if err != nil || len(window) == 0 {
 				continue
 			}
-			last := window[len(window)-1]
-			if !last.CloseTime.After(t.LastBarSeen) {
-				continue // no new closed bar yet
-			}
-			t.BarsHeld++
-			t.LastBarSeen = last.CloseTime
+			var exit bool
+			t, exit = evaluateHoldExit(t, window)
 			trades.Trades[symbol] = t
-
-			exit := t.BarsHeld >= t.MaxHoldBars
-			if !exit && t.HoldExitRule == "confluence_strength_above" {
-				// OR of both oscillators against their own strategy's
-				// threshold -- the only kind of exit confluence trades
-				// use, so hardcoded rather than routed through the
-				// generic single-value dispatch below.
-				if ibs, ok := currentOscillatorBps("ibs_strength_above", window); ok && ibs >= 5000 {
-					exit = true
-				}
-				if rsi2, ok := currentOscillatorBps("rsi2_strength_above", window); ok && rsi2 >= 7000 {
-					exit = true
-				}
-			}
-			if !exit && t.HoldExitRule == "donchian_low_break" {
-				// Trailing-channel exit, recomputed fresh from current
-				// history every scan -- unlike the oscillator checks
-				// below which read a single bar's indicator value, this
-				// needs the whole window. HoldExitThresholdBps carries
-				// the exit-channel size (bars), not a bps threshold --
-				// see scan.Breakout.Detect's comment.
-				if features.DonchianExitLong(window, int(t.HoldExitThresholdBps)) {
-					exit = true
-				}
-			}
-			if !exit && t.HoldExitRule != "" && t.HoldExitRule != "confluence_strength_above" && t.HoldExitRule != "donchian_low_break" {
-				if osc, ok := currentOscillatorBps(t.HoldExitRule, window); ok {
-					if strings.HasSuffix(t.HoldExitRule, "_strength_above") && osc >= t.HoldExitThresholdBps {
-						exit = true
-					}
-					if strings.HasSuffix(t.HoldExitRule, "_strength_below") && osc <= t.HoldExitThresholdBps {
-						exit = true
-					}
-				}
-			}
 			if exit {
 				closeAndRecord(symbol, t, "strategy_exit", trades)
 			}
@@ -651,10 +628,6 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 			// this check a mid-day exit (strategy exit, broker stop,
 			// hard-loss flatten, or this process simply restarting)
 			// looks like a fresh opportunity and re-enters repeatedly.
-			// See openTradesFile.LastEntryDay's doc comment.
-			if trades.LastEntryDay[symbol] == today {
-				continue
-			}
 			// Commodity session gate: some instruments (NATGAS
 			// confirmed live) have their own daily maintenance break and
 			// weekend closure independent of any intraday config. Not a
@@ -663,6 +636,13 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 			// verified from real "currently closed" rejections, see
 			// symbolMarketClosed's doc comment.
 			if symbolMarketClosed(symbol, time.Now()) {
+				continue
+			}
+			// FX/index weekend gate -- see weekendMarketClosed's doc
+			// comment. Added alongside the commodity gate above for the
+			// same reason: a known, avoidable rejection, not a decision
+			// that needs re-litigating every weekend.
+			if weekendMarketClosed(symbol, time.Now()) {
 				continue
 			}
 			marginFactor, haveMargin := marginFactorPct[symbol]
@@ -676,6 +656,29 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 			window, err := source.History(ctx, symbol, time.Now().UTC().Add(-time.Duration(maxRequired*3)*timeframe), time.Now().UTC())
 			if err != nil || len(window) < maxRequired {
 				continue
+			}
+			// Re-entry gate, keyed on the signal bar rather than the UTC
+			// calendar date. See openTradesFile.LastEntryDay's doc
+			// comment: a raw date-string comparison let a late-day entry
+			// (e.g. 23:15 UTC) get treated as a "new day" by a scan only
+			// minutes later, once UTC midnight passed, and re-enter
+			// immediately after its own premature exit. Blocking on the
+			// actual last-closed-bar timestamp instead means re-entry
+			// waits for a genuinely new bar, matching the exit side's
+			// BarsHeld/LastBarSeen semantics. ClickUp 1an339rm382.
+			lastClosedBarClose := window[len(window)-1].CloseTime
+			if ts, ok := trades.LastEntryDay[symbol]; ok && ts != "" {
+				if prevClose, perr := time.Parse(time.RFC3339, ts); perr == nil {
+					if !lastClosedBarClose.After(prevClose) {
+						continue // no new bar since the entry that used this signal
+					}
+				} else if ts == today {
+					// Pre-fix value (a bare "2006-01-02" date string, not
+					// RFC3339) from before this change shipped -- treat
+					// as "already entered today" one more time so an
+					// in-flight deploy doesn't open a duplicate position.
+					continue
+				}
 			}
 			var spreadTicks int64
 			var liveQuote domain.Quote
@@ -1006,7 +1009,7 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 				HoldExitThresholdBps: setup.HoldExitThresholdBps, MaxHoldBars: hold,
 				LastBarSeen: window[len(window)-1].CloseTime, OpenedAt: time.Now().UTC(),
 			}
-			trades.LastEntryDay[symbol] = today
+			trades.LastEntryDay[symbol] = window[len(window)-1].CloseTime.UTC().Format(time.RFC3339)
 			committedMarginPct += thisMarginPct
 			sig := buildStrategySignal(detectorFor(matchedStrategy, detectors), setup, spec, source.Interval(), spreadTicks, time.Now().UTC())
 			delivery.Send(ctx, sig)
@@ -1107,6 +1110,125 @@ func currentOscillatorBps(holdExitRule string, window []domain.Candle) (int64, b
 		return features.RSI2Bps(window)
 	}
 	return 0, false
+}
+
+// evaluateHoldExit decides whether an open trade should exit on this
+// scan, and returns the trade's updated LastBarSeen/BarsHeld bookkeeping
+// alongside that decision.
+//
+// A bar that was already open when the trade was entered -- i.e. entry
+// happened mid-bar, which is routine for a daily strategy scanned hourly
+// -- must NOT count toward the minimum hold. Before this fix, BarsHeld
+// incremented as soon as ANY newer-than-LastBarSeen bar closed, including
+// the entry's own still-forming bar. An entry placed late in a trading
+// day (e.g. 23:15 UTC) would see that same day's bar close only tens of
+// minutes later (at the next UTC-midnight bar boundary), count as "1 bar
+// held", and become eligible for the confluence/donchian/max-hold exit
+// checks -- which routinely fire on the very next evaluation, since nothing
+// about the already-near-reverted oscillator value changes in 45 minutes.
+// Confirmed in data/demo_executions.jsonl 2026-12-20/21: USDCAD RSI2 entry
+// 22:15:28, strategy_exit 23:15:57 (close of a bar that opened BEFORE
+// entry); US100 IBS entry 23:15:36, strategy_exit 00:00:49 (same pattern,
+// 45 minutes). ClickUp 1an339rm382.
+//
+// The fix: only count -- and only evaluate exit rules against -- a bar
+// whose OWN OpenTime is at or after the trade's OpenedAt. That is the
+// first bar that is entirely new information relative to the entry.
+func evaluateHoldExit(t openTrade, window []domain.Candle) (openTrade, bool) {
+	if len(window) == 0 {
+		return t, false
+	}
+	last := window[len(window)-1]
+	if !last.CloseTime.After(t.LastBarSeen) {
+		return t, false // no new closed bar yet
+	}
+	t.LastBarSeen = last.CloseTime
+	if last.OpenTime.Before(t.OpenedAt) {
+		// This bar was already forming (or already fully in the past,
+		// for a reconciled position whose OpenedAt is just "now") when
+		// we entered. Its close is not a genuine bar held after entry,
+		// so don't count it and don't evaluate any exit rule from it --
+		// doing so is exactly the bug above.
+		return t, false
+	}
+	t.BarsHeld++
+
+	exit := t.BarsHeld >= t.MaxHoldBars
+	if !exit && t.HoldExitRule == "confluence_strength_above" {
+		// OR of both oscillators against their own strategy's
+		// threshold -- the only kind of exit confluence trades
+		// use, so hardcoded rather than routed through the
+		// generic single-value dispatch below.
+		if ibs, ok := currentOscillatorBps("ibs_strength_above", window); ok && ibs >= 5000 {
+			exit = true
+		}
+		if rsi2, ok := currentOscillatorBps("rsi2_strength_above", window); ok && rsi2 >= 7000 {
+			exit = true
+		}
+	}
+	if !exit && t.HoldExitRule == "donchian_low_break" {
+		// Trailing-channel exit, recomputed fresh from current
+		// history every scan -- unlike the oscillator checks
+		// below which read a single bar's indicator value, this
+		// needs the whole window. HoldExitThresholdBps carries
+		// the exit-channel size (bars), not a bps threshold --
+		// see scan.Breakout.Detect's comment.
+		if features.DonchianExitLong(window, int(t.HoldExitThresholdBps)) {
+			exit = true
+		}
+	}
+	if !exit && t.HoldExitRule != "" && t.HoldExitRule != "confluence_strength_above" && t.HoldExitRule != "donchian_low_break" {
+		if osc, ok := currentOscillatorBps(t.HoldExitRule, window); ok {
+			if strings.HasSuffix(t.HoldExitRule, "_strength_above") && osc >= t.HoldExitThresholdBps {
+				exit = true
+			}
+			if strings.HasSuffix(t.HoldExitRule, "_strength_below") && osc <= t.HoldExitThresholdBps {
+				exit = true
+			}
+		}
+	}
+	return t, exit
+}
+
+// weekendCloseUTC holds, per instrument class, the UTC hour FX/index
+// markets stop accepting orders on Friday and the UTC hour they reopen on
+// Sunday. Verified from real live rejections in data/demo_executions.jsonl
+// 2026-12-20: USDCAD "Timetable ... Fri - 21:59:50; Sun 22:00 -" and US100
+// "Timetable ... Fri - 22:00; Sun 23:00 -". Unlike NATGAS (see
+// commodityDailyBreakUTC), these symbols previously had no weekend guard at
+// all, so every hourly scan from Friday close through Sunday reopen logged
+// an avoidable entry_failed "currently closed" rejection (~45/day measured
+// over one weekend). ClickUp 1an339rm382.
+var weekendCloseUTC = map[instrument.Class][2]int{
+	instrument.ClassFX:    {22, 22},
+	instrument.ClassIndex: {22, 23},
+}
+
+// weekendMarketClosed reports whether symbol's class has a known weekend
+// closure and, if so, whether now falls inside it. Classes without an
+// entry (crypto, shares -- shares have their own exchange hours not
+// modeled here, commodities use commodityDailyBreakUTC) are never gated.
+func weekendMarketClosed(symbol string, now time.Time) bool {
+	spec, ok := instrument.Lookup(symbol)
+	if !ok {
+		return false
+	}
+	brk, ok := weekendCloseUTC[spec.Class]
+	if !ok {
+		return false
+	}
+	now = now.UTC()
+	h := now.Hour()
+	switch now.Weekday() {
+	case time.Saturday:
+		return true
+	case time.Friday:
+		return h >= brk[0]
+	case time.Sunday:
+		return h < brk[1]
+	default:
+		return false
+	}
 }
 
 // commodityDailyBreakUTC holds, per symbol, the one-hour UTC daily

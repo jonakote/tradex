@@ -1879,6 +1879,50 @@ not a robust edge, it is noise sensitive to the exact anchor chosen.
 
 No code wired into `scan.Detector`, no config, no watchdog entry — pure
 ad hoc Python research script (`data/intramom/backtest.py`), per this
+## Noise-band intraday momentum (Zarattini/Aziz/Barbon), US100/US500: mixed, not promoted (2026-12-21)
+
+ClickUp `1an339rm3mu`. Full methodology, rule citations, and the
+Dukascopy-fetch-attempt writeup are in `docs/NOISE_BAND_SPEC.md`; this
+is the short summary.
+
+Adapted the published "noise area" intraday momentum rule (SSRN 4824172
+/ SSRN 7609644, the executable NQ futures version) to Capital.com
+US100/US500 CFDs: 12 checks/day at 30-minute marks (10:00-15:30 NY),
+breakout beyond a 14-day-average-move boundary, trailing stop at
+0.24σ beyond the current line, target at 1.5σ, flat at 16:00 NY. Real
+bid/ask spread, 2024 in-sample vs. 2025-2026-12 forward (Capital.com has
+no intraday history before 2024).
+
+| Instrument | Period | Trades | Net R | vs. random-side control (same N) |
+|---|---|---:|---:|---:|
+| US100 | 2024 | 191 | +42.21R | **loses to control** (+50.37R) — not attributable to direction |
+| US100 | 2025-26 | 352 | +76.40R | beats control (+22.29R) |
+| US500 | 2024 | 204 | +34.60R (flips to −4.68R at 2x cost) | loses badly to control (−140.51R) |
+| US500 | 2025-26 | 373 | **−29.54R** | loses to control (−155.29R) |
+
+**Verdict: not promotable.** US500 fails outright (negative forward
+half, fails 2x cost stress). US100's headline net-R looks attractive,
+but the in-sample half does not beat a same-N random-side control with
+identical stop/target mechanics — meaning that half's profit is
+explained by the built-in ~6.25:1 reward:risk geometry, not by the
+breakout direction carrying real information. Only the forward half
+clears the random-control bar; one half confirming is not sufficient
+under this project's both-halves standard. Parameter sensitivity (stop
+0.20-0.28 x target 1.25-1.75, lookback 13-15) is a genuine broad plateau
+for US100 — not the issue; the random-control and US500 failures are.
+
+A Dukascopy 2022-23 extension (`USATECHIDXUSD`/`USA500IDXUSD` M1,
+confirmed fetchable via a direct probe but not registered in this
+project's `internal/feed/dukascopy` allowlist) was attempted via a
+standalone, non-merged probe script
+(`scripts/research_duka_idx.go`) but did not complete in this session's
+time budget — confirmed slow/rate-limited exactly as anticipated. Left
+as a backlog item for a future session with a multi-hour budget, not
+blocking this verdict (Capital.com's own 2024+ data already gives two
+reportable, sufficiently-sized halves per instrument).
+
+No code wired into `scan.Detector`, no config, no watchdog entry — pure
+ad hoc Python research script (`data/noiseband/backtest.py`), per this
 project's convention for a result that doesn't clear the promotion bar.
 
 ## Sources
