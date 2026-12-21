@@ -1886,6 +1886,44 @@ No code wired into `scan.Detector`, no config, no watchdog entry — pure
 ad hoc Python research script (`data/noiseband/backtest.py`), per this
 project's convention for a result that doesn't clear the promotion bar.
 
+## Friday 30-min opening-range breakout (SSRN 7589980), US100: real signal, not yet a clean promotion (2026-12-21)
+
+ClickUp `1an339rm3mw`. Full methodology, rule citations and deviations are
+in `docs/ORB_FRIDAY_SPEC.md`; this is the short summary.
+
+Fridays-only 09:30-10:00 NY opening-range breakout, OCO stop entries at
+both range edges approximated with a market order at the close of the
+first bar beyond the range (tradex has no resting orders), stop-loss one
+range width away, flat at the 16:00 NY close if not stopped first.
+Capital.com US100 CFD, real bid/ask spread, 2024 in-sample vs 2025-2026-12
+forward (Capital.com has no US100 intraday history before 2024).
+
+| Period | Confirm TF | Trades | Net R | Random-side control (same N) |
+|---|---|---:|---:|---:|
+| 2024 | 1-min | 51 | **+1.73R** | −3.42R (strategy beats it) |
+| 2025-26 | 1-min | 100 | **+9.10R** | −22.25R (strategy beats it) |
+| 2024 | 5-min | 51 | −1.95R | n/a |
+| 2025-26 | 5-min | 100 | −1.04R | n/a |
+
+**Not a clean promotion.** Both halves are net positive and both clearly
+beat their random-side control — a real directional signal, unlike the
+noise-band result on this same instrument. But: (1) this strategy has no
+fixed profit target (time-exit at the session close), so the project's
+"reward:risk structurally ≥1:2" promotion check does not apply cleanly to
+it as written — left as a decision point, not defaulted through; (2) the
+"no resting orders" entry approximation is highly sensitive to
+confirmation granularity — 1-minute confirmation is net positive both
+halves, 5-minute confirmation is net *negative* both halves. That
+sensitivity is the "how much does the approximation cost" the ClickUp task
+asked to quantify; on this data it is large enough to flip the sign.
+2x-cost stress stays positive in both halves on the 1-minute variant.
+
+Recommendation left for Joshua: promising enough for a Paper-gate run
+rather than shelving, but not a live-promotion call given (1) and (2)
+above. No `scan.Detector`, config, or watchdog change — pure ad hoc Python
+research (`data/orb/backtest.py`), per this project's convention for a
+result that isn't yet a clean pass.
+
 ## Sources
 
 [2] Multiple published "Opening Range Breakout" / "London breakout" guides (velotrade.com, patternswizard.com, tesseratrades.com, onforex.co) -- converge on the same rule set, cross-checked rather than cited to one source.
