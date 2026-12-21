@@ -16,6 +16,8 @@ coverage.out
 /data/*.csv
 /data/*.jsonl
 /data/*.log
+/data/intramom/*.csv
+/data/intramom/*.log
 /data/noiseband/*.csv
 /data/noiseband/*.log
 /data/journal_archive.log

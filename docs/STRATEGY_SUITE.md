@@ -1840,6 +1840,45 @@ Recommendation: **split the Stochastic half of ClickUp 1an339rm28j into
 its own backlog task** (its own tool-build-then-measure pass), rather
 than attempting it ad hoc here.
 
+## Last-30-minute intraday momentum (Gao/Han/Li/Zhou + Baltussen et al.), US100/US500/US30: fails, not promoted (2026-12-21)
+
+ClickUp `1an339rm3mv`. Full methodology and rule citations are in
+`docs/INTRADAY_MOMENTUM_SPEC.md`; this is the short summary.
+
+Tested the published rule exactly as specified by the task (no parameter
+tuning): at 15:30 America/New_York, take the sign of the return from the
+previous day's 16:00 NY close to the current 15:30 NY close; go
+long/short at the 15:30 close; exit at 16:00 NY close. One trade per
+trading day. Real Capital.com bid/ask spread both legs. 2024 in-sample
+vs. 2025-2026-12 forward (Capital.com has no intraday history before
+2024) on US100, US500 and US30 CFDs.
+
+| Instrument | Period | Trades | Net bps/trade | t-stat | vs. random-side (same N) |
+|---|---|---:|---:|---:|---:|
+| US100 | 2024 | 257 | −3.24 | −1.98 | random also negative (−1.05) |
+| US100 | 2025-26 | 506 | −2.93 | −2.39 | random also negative (−0.43) |
+| US500 | 2024 | 253 | −2.96 | −2.07 | random also negative (−1.30) |
+| US500 | 2025-26 | 503 | −2.88 | −2.99 | random **positive** (+1.69) |
+| US30 | 2024 | 257 | −1.51 | −1.27 | random also negative (−0.82) |
+| US30 | 2025-26 | 506 | −1.68 | −2.10 | random also negative (−0.87) |
+
+**Verdict: not promotable, confirms the counter-evidence.** Every
+instrument loses money net of spread in both halves (6/6), gets worse
+at 2x-cost-stress (6/6), and even the **gross** (no-spread) return is
+negative in 5 of 6 half-instrument combinations — meaning this is not
+primarily a cost problem, the signal direction itself is more often
+wrong than right on this data. This directly corroborates the
+pre-registered CFD re-test cited in the task (SSRN 7772040: intraday
+momentum fails at retail CFD brokers) rather than the original
+futures-market papers (SSRN 2440866, SSRN 3760365). The rule has no
+free parameters to tune; a +/-30-minute shift of the signal measurement
+point (using 15:00 or 16:00 instead of 15:30 as the comparison price)
+flips the sign positive for 5 of 6 combinations, which is itself a red
+flag — a rule whose sign depends on which 30-minute bar you sample is
+not a robust edge, it is noise sensitive to the exact anchor chosen.
+
+No code wired into `scan.Detector`, no config, no watchdog entry — pure
+ad hoc Python research script (`data/intramom/backtest.py`), per this
 ## Noise-band intraday momentum (Zarattini/Aziz/Barbon), US100/US500: mixed, not promoted (2026-12-21)
 
 ClickUp `1an339rm3mu`. Full methodology, rule citations, and the
