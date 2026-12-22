@@ -959,6 +959,18 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 				continue
 			}
 
+			// Currency exposure cap: block an entry that would push
+			// combined directional risk in either of this symbol's
+			// two currency legs beyond CurrencyExposureCapR across
+			// every open position in data/demo_open_trades.json --
+			// shared and file-locked across every execute process,
+			// so this sees positions opened by other strategies too.
+			// See currency_cap.go's doc comment / ClickUp 1an339rm7eb.
+			if blockReason := currencyExposureBlockReason(symbol, setup.Side, openSides(trades.Trades)); blockReason != "" {
+				logExec(map[string]any{"event": "entry_blocked", "symbol": symbol, "reason": blockReason})
+				continue
+			}
+
 			direction := "BUY"
 			stopLevel := entryPrice - stopDistPrice
 			if setup.Side == "sell" {
