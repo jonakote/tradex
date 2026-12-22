@@ -398,6 +398,28 @@ further down this section.
 
 Any major rule or parameter change returns the strategy to the backtest gate.
 
+**Time-exit strategies and the structural 1:2 RR check (recommendation,
+ClickUp 1an339rm7ec):** the "reward:risk is structurally ≥ 1:2 (target
+distance ≥ 2x stop distance)" check assumes a strategy with a fixed
+profit target, so a designed target:stop distance ratio exists to measure
+before any trade happens. It does not apply cleanly to a **time-exit**
+strategy (e.g. the Friday ORB candidate in `docs/ORB_FRIDAY_SPEC.md`,
+which exits at session close or the stop-loss and has no profit target at
+all) — there is no target distance to check structurally; the realized R
+is whatever price did by the time cutoff. Recommended amendment for this
+case, pending Joshua's sign-off: for a strategy with no fixed target,
+substitute the structural-RR check with (a) net-positive R after 2x cost
+stress in every independently-tested half/period, AND (b) a parameter/
+setting-robustness sweep across every free implementation choice the
+strategy exposes (e.g. entry-confirmation granularity) that stays positive
+in every period at every setting in the sweep — a single setting flipping
+sign in any one period is a reject, not a pass with caveats. This is
+stricter than the structural check in one sense (no credit for a single
+lucky setting) and the only option available in another (there is no
+target distance to measure). Not yet applied retroactively to any passed
+strategy; proposed here because the Friday ORB check it motivated failed
+under it (see `docs/ORB_FRIDAY_SPEC.md`'s robustness-check section).
+
 ## 8. Testing and operations
 
 - unit/property tests for candle aggregation, sizing, P&L and every risk invariant;
