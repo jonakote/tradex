@@ -238,6 +238,13 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 			maxRequired = d.RequiredBars()
 		}
 	}
+	// fetchBars sets how much history each scan requests. It is at least
+	// minFetchBars because some configs have no detector that needs bars:
+	// MondayGap uses genericDetector (RequiredBars() == 0), so a lookback of
+	// maxRequired*3 = 0 asked for an empty window. MondayGap then never saw
+	// Friday's close (it has never traded live), and open positions were
+	// never checked for a hold exit.
+	fetchBars := fetchLookbackBars(maxRequired)
 	source, err := feed.NewCapital(*cfg.Capital)
 	if err != nil {
 		fmt.Fprintf(stderr, "tradex execute: capital.com source: %v\n", err)
@@ -529,7 +536,7 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 			if !ok {
 				continue
 			}
-			window, err := source.History(ctx, symbol, time.Now().UTC().Add(-time.Duration(maxRequired*3)*timeframe), time.Now().UTC())
+			window, err := source.History(ctx, symbol, time.Now().UTC().Add(-time.Duration(fetchBars*3)*timeframe), time.Now().UTC())
 			if err != nil || len(window) == 0 {
 				continue
 			}
@@ -653,8 +660,11 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 			if !ok {
 				continue
 			}
-			window, err := source.History(ctx, symbol, time.Now().UTC().Add(-time.Duration(maxRequired*3)*timeframe), time.Now().UTC())
-			if err != nil || len(window) < maxRequired {
+			window, err := source.History(ctx, symbol, time.Now().UTC().Add(-time.Duration(fetchBars*3)*timeframe), time.Now().UTC())
+			// len(window) == 0 must be checked explicitly: maxRequired
+			// can be 0 (e.g. the MondayGap detector), and the re-entry
+			// gate below indexes window[len(window)-1].
+			if err != nil || len(window) == 0 || len(window) < maxRequired {
 				continue
 			}
 			// Re-entry gate, keyed on the signal bar rather than the UTC
@@ -1048,6 +1058,20 @@ func t_holdBars(setup scan.Setup) int {
 // Detect and RequiredBars are never actually called on this value --
 // buildStrategySignal only reads Name()/Spec(), and IsValidated takes
 // det.Name() as a plain string, not det.Validated().
+// minFetchBars is the smallest history window runExecute requests per
+// symbol per scan (see fetchBars in runExecute).
+const minFetchBars = 10
+
+// fetchLookbackBars returns how many bars of history to request given the
+// largest RequiredBars() among a config's detectors, never fewer than
+// minFetchBars.
+func fetchLookbackBars(maxRequired int) int {
+	if maxRequired < minFetchBars {
+		return minFetchBars
+	}
+	return maxRequired
+}
+
 type genericDetector struct {
 	name, specVersion string
 }
