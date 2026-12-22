@@ -1963,6 +1963,72 @@ above. No `scan.Detector`, config, or watchdog change — pure ad hoc Python
 research (`data/orb/backtest.py`), per this project's convention for a
 result that isn't yet a clean pass.
 
+## Generic daily Stochastic measurement + breadth expansion (ClickUp 1an339rm2jm, 2026-12-21)
+
+Follow-up to 1an339rm28j's Stochastic deferral above. Built `cmd/stochv2`,
+a new reusable daily/generic Stochastic %K measurement tool mirroring
+`cmd/ibsv2`'s structure exactly (200-bar SMA trend filter, exit-on-strength
+capped by max-hold 10, drift-adjusted baseline, pre/post-2023 split) but
+built on the already-generic `features.StochasticKBps` (N-bar high/low
+range %K, lookback 14 — Lane's original) instead of IBS/RSI2's close-based
+features. This is option (1) from the task's scope, not a retrofit of the
+two session-specific detectors (STOCHASTICOVERNIGHT/STOCHASTICNY), which
+encode FX-pair-specific 15m session logic with no general daily analogue.
+`go build ./...` and `go vet ./...` pass clean.
+
+Measured `-side both -trend-bars 200 -lookback 14 -long-below-bps 2000
+-short-above-bps 8000 -exit-above-bps/-exit-below-bps 5000 -split-date
+2023-01-01`, no swap applied (same caveat as 1an339rm28j — none of these
+18 instruments have a live-verified Capital.com swap rate), on the exact
+same 18-instrument breadth list: the 11 Go-registered non-crypto
+instruments plus ADAUSDT/SOLUSDT/XRPUSDT via the real `cmd/stochv2` tool,
+and AVAXUSDT/DOGEUSDT/DOTUSDT/LTCUSDT (unregistered in
+`internal/instrument`, same gap as before) via an ad hoc Python mirror of
+the identical logic (`_scratch_stochv2_unregistered.py`, not committed —
+same not-merged-script convention as the earlier IBS/RSI2 pass). Same cost
+assumptions as 1an339rm28j (FX majors 10bps, indices 5bps, energy 8bps,
+metals 10bps, USDT crypto 20bps).
+
+| Instrument | Trades (pre/post) | Win% (full) | Edge bps (pre/post, normal cost) | Edge bps 2x cost (pre/post) | Verdict |
+|---|---|---|---|---|---|
+| BRENT | 274/158 | 61.6% | −36.21 / +5.23 | n/a | sign flip — reject |
+| WTI | 324/178 | 58.8% | −126.34 / −18.92 | n/a | negative both halves — reject |
+| **UK100** | 279/103 | 61.5% | **+1.33 / +7.98** | **−3.67 / +2.98** | both halves positive at normal cost (only instrument/strategy in this pass to clear that leg) — but pre-split flips negative under 2x cost; fails the cost-stress leg of the promotion rule, same shape as 1an339rm28j's COPPER IBS near-miss — not promotable as-is |
+| US30 | 243/149 | 51.0% | −116.00 / −12.18 | n/a | negative both halves — reject |
+| DE40 | 281/140 | 59.6% | −66.39 / −12.44 | n/a | negative both halves — reject |
+| FR40 | 277/117 | 52.3% | −35.77 / −66.85 | n/a | negative both halves — reject |
+| J225 | 297/143 | 53.9% | −105.27 / −41.04 | n/a | negative both halves — reject |
+| PALLADIUM | 166/124 | 67.6% | −49.92 / +141.11 | n/a | sign flip — reject |
+| COPPER | 73/142 | 62.3% | −26.04 / +39.32 | n/a | sign flip — reject |
+| AUDUSD | 336/139 | 58.3% | +3.97 / −27.11 | n/a | sign flip — reject |
+| USDJPY | 294/139 | 58.4% | +6.75 / −30.87 | n/a | sign flip — reject |
+| ADAUSDT | 118/155 | 57.5% | −150.86 / −257.26 | n/a | negative both halves — reject |
+| SOLUSDT | 73/182 | 57.3% | +163.91 / −573.71 | n/a | sign flip — reject |
+| XRPUSDT | 124/118 | 60.7% | −219.52 / −44.39 | n/a | negative both halves — reject |
+| AVAXUSDT† | 74/198 | 53.7% | −1441.74 / −481.54 | n/a | negative both halves — reject |
+| DOGEUSDT† | 110/110 | 46.8% | −189.53 / −480.94 | n/a | negative both halves — reject |
+| DOTUSDT† | 75/159 | 58.5% | −323.47 / −204.35 | n/a | negative both halves — reject |
+| LTCUSDT† | 161/151 | 61.2% | −222.50 / +50.20 | n/a | sign flip — reject |
+
+† measured with the ad hoc Python mirror (unregistered symbol), not the real Go tool.
+
+**Result: zero instruments pass the full promotion bar.** Of 18
+instruments, only UK100 cleared the first leg (both halves positive net
+of normal cost, 279/103 trades, both ≥30) — every other instrument is
+flat-to-negative or sign-flips between the pre/post-2023 halves, the same
+pattern as every prior breadth round in this doc. UK100 fails on the
+2x-cost-stress leg: pre-split flips from +1.33bp to −3.67bp under stress,
+not just shrinking toward zero. A same-N random-entry control was not run
+for UK100 since it already fails the promotion rule on the cost-stress
+leg alone (a pass there wouldn't change the verdict). No instrument in
+this pass is proposed for a config addition or `Validated()` flip.
+
+This closes both halves of ClickUp 1an339rm28j's original Stochastic
+breadth-expansion ask: the tool gap is filled (`cmd/stochv2` now exists
+and is reusable for any future daily-bar instrument), and the same
+untested-instrument list has now been measured for Stochastic exactly as
+it was for IBS/RSI2.
+
 ## Sources
 
 [2] Multiple published "Opening Range Breakout" / "London breakout" guides (velotrade.com, patternswizard.com, tesseratrades.com, onforex.co) -- converge on the same rule set, cross-checked rather than cited to one source.
