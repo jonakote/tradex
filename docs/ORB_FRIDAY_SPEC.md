@@ -134,3 +134,38 @@ a Paper-gate run per §7.4 rather than shelving outright, but given (1) and
 config, or watchdog change made — pure ad hoc Python research, consistent
 with this project's convention for a result that is not yet a clean
 positive-both-halves-plus-structural-RR pass.
+
+## Robustness check: 2/3/4-minute confirmation (ClickUp 1an339rm7ec)
+
+Follow-up to resolve observation (2) above. Reran `data/orb/backtest.py`
+with 2-, 3- and 4-minute confirmation (1-minute bars resampled; same data,
+same cost-stress and random-side-control protocol as the 1m/5m runs).
+
+| Period | Confirm TF | Trades | Win% | Net R | 2x-cost R | Random-side control |
+|---|---|---:|---:|---:|---:|---:|
+| 2024 (in-sample) | 1-min | 51 | 43.1% | +1.73R | +1.08R | −3.42R |
+| 2024 (in-sample) | 2-min | 51 | 41.2% | **−0.05R** | −0.68R | −1.29R |
+| 2024 (in-sample) | 3-min | 51 | 43.1% | +6.15R | +5.47R | −0.71R |
+| 2024 (in-sample) | 4-min | 51 | 41.2% | **−0.39R** | −1.01R | −4.23R |
+| 2024 (in-sample) | 5-min | 51 | 41.2% | −1.95R | — | — |
+| 2025-26 (forward) | 1-min | 100 | 45.0% | +9.10R | +8.29R | −22.25R |
+| 2025-26 (forward) | 2-min | 100 | 49.0% | +14.84R | +14.00R | −23.50R |
+| 2025-26 (forward) | 3-min | 100 | 45.0% | +8.69R | +7.87R | −18.29R |
+| 2025-26 (forward) | 4-min | 99 | 47.5% | +4.64R | +3.79R | −22.10R |
+| 2025-26 (forward) | 5-min | 100 | 44.0% | −1.04R | — | — |
+
+**Verdict: REJECT as setting-dependent**, per the task's pre-registered
+rule ("if 2/3/4-minute confirmation are all positive in both halves, it's
+robust … if it flips anywhere between 1 and 5 minutes, reject it"). The
+2024 half flips sign twice inside that range: 2-minute confirm is net
+negative (−0.05R) and 4-minute confirm is net negative (−0.39R), with only
+1-minute and 3-minute confirm positive. The forward half alone (1/2/3/4m
+all positive, only 5m negative) would have looked robust, but the
+pre-registered rule requires both halves to hold, and 2024 does not. This
+confirms observation (2): the result is highly sensitive to the "no
+resting order" entry-confirmation approximation, which is tradex plumbing,
+not the published rule — exactly the overfitting-to-an-implementation-detail
+pattern the robustness check was designed to catch. **Final call: do not
+promote; do not run a Paper-gate on this strategy.** No code/config change
+required — Go backtest.py is ad hoc research, not wired into any
+`scan.Detector`.

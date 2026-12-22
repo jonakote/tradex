@@ -263,6 +263,22 @@ def main():
 
         results[label] = dict(net=r_net, gross=r_gross, net2x=r_2x, rand=r_rand, net_5m=r_5m)
 
+        # Robustness check (ClickUp 1an339rm7ec): same protocol (halves,
+        # 2x cost, random-side control) at 2-, 3- and 4-minute confirmation
+        # -- the settings between the 1m result (passed both halves) and
+        # the 5m result (failed both halves) -- to see whether the edge
+        # holds across the gap or flips somewhere in between.
+        confirm_results = {}
+        for cm in (2, 3, 4):
+            cm_net = run_backtest(days, confirm_minutes=cm, period_filter=pf)
+            cm_2x = run_backtest(days, confirm_minutes=cm, cost_mult=2.0, period_filter=pf)
+            cm_rand = run_backtest(days, confirm_minutes=cm, randomize_side=True, seed=42, period_filter=pf)
+            r_cm_net = summarize(cm_net, f"US100 {label} {cm}m-confirm NET (real spread)")
+            r_cm_2x = summarize(cm_2x, f"US100 {label} {cm}m-confirm NET 2x-spread-stress")
+            r_cm_rand = summarize(cm_rand, f"US100 {label} {cm}m-confirm RANDOM-SIDE control")
+            confirm_results[f"{cm}m"] = dict(net=r_cm_net, net2x=r_cm_2x, rand=r_cm_rand)
+        results[label]["confirm_sweep"] = confirm_results
+
         # Sensitivity: +/-1 step on stop multiple and range window length
         # is not applicable (range window is a fixed 30-min published
         # rule); vary the stop multiplier instead, the only free parameter
