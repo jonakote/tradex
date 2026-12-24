@@ -4813,3 +4813,40 @@
 {"at":"2026-12-22T12:40:30Z","corrected_stop":1.20297,"deal_id":"00000000-7ca3-1c96-049e-1b1a0055311e","event":"stop_amended","fill_price":1.20779,"original_stop":1.20283,"symbol":"AUDNZD"}
 {"at":"2026-12-22T12:40:30Z","deal_id":"00000000-7ca3-1c96-049e-1b1a0055311e","entry":1.20779,"event":"entry","margin_pct":12.253494926719279,"risk_pct":1,"side":"buy","size":1800,"stop":1.20297,"strategy":"STOCHASTICNY","symbol":"AUDNZD"}
 {"at":"2026-12-22T20:55:29Z","deal_id":"00000000-7ca3-1c96-049e-1b1a0055311e","entry":1.20779,"event":"close","exit":1.20699,"pnl":-1.4399999999998414,"reason":"strategy_exit","side":"buy","size":1800,"strategy":"STOCHASTICNY","symbol":"AUDNZD"}
+{"at":"2026-12-23T07:44:22Z","corrected_stop":2.7355,"deal_id":"00000000-7caa-f130-049e-1b1a0055311e","event":"stop_amended","fill_price":3.141,"original_stop":2.7556,"symbol":"NATGAS"}
+{"at":"2026-12-23T07:44:24Z","deal_id":"00000000-7caa-f130-049e-1b1a0055311e","entry":3.141,"event":"entry","margin_pct":0.7139955770185494,"risk_pct":1,"side":"buy","size":20,"stop":2.7355,"strategy":"IBS","symbol":"NATGAS"}
+{"at":"2026-12-23T07:44:36Z","corrected_stop":1.42182,"deal_id":"00000000-7caa-f19e-049e-1b1a0055311e","event":"stop_amended","fill_price":1.43755,"original_stop":1.41882,"symbol":"USDCAD"}
+{"at":"2026-12-23T07:44:37Z","deal_id":"00000000-7caa-f19e-049e-1b1a0055311e","entry":1.43755,"event":"entry","margin_pct":2.698171494092089,"risk_pct":1,"side":"buy","size":500,"stop":1.42182,"strategy":"RSI2","symbol":"USDCAD"}
+{"at":"2026-12-23T07:46:11Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-23T07:46:30Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-23T08:01:28Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-23T08:01:37Z","deal_id":"00000000-7caa-f130-049e-1b1a0055311e","entry":3.141,"event":"close","exit":3.1525,"pnl":0.22999999999999687,"reason":"strategy_exit","side":"buy","size":20,"strategy":"IBS","symbol":"NATGAS"}
+{"at":"2026-12-23T08:01:38Z","deal_id":"00000000-7caa-f19e-049e-1b1a0055311e","entry":1.43755,"event":"close","exit":1.43721,"pnl":-0.17000000000000348,"reason":"strategy_exit","side":"buy","size":500,"strategy":"RSI2","symbol":"USDCAD"}
+{"at":"2026-12-23T08:01:38Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2026-12-23T12:01:43Z","corrected_stop":1.2039,"deal_id":"00000000-7cac-418f-049e-1b1a0055311e","event":"stop_amended","fill_price":1.20873,"original_stop":1.20359,"symbol":"AUDNZD"}
+{"at":"2026-12-23T12:01:44Z","deal_id":"00000000-7cac-418f-049e-1b1a0055311e","entry":1.20873,"event":"entry","margin_pct":12.268813807885383,"risk_pct":1,"side":"buy","size":1800,"stop":1.2039,"strategy":"STOCHASTICNY","symbol":"AUDNZD"}
+{"at":"2026-12-23T20:16:41Z","deal_id":"00000000-7cac-418f-049e-1b1a0055311e","entry":1.20873,"event":"close","exit":1.20955,"pnl":1.4759999999996776,"reason":"strategy_exit","side":"buy","size":1800,"strategy":"STOCHASTICNY","symbol":"AUDNZD"}
+{"at":"2026-12-23T21:01:42Z","corrected_stop":1.9493,"deal_id":"00000000-7cb0-5683-049e-1b1a0055311e","event":"stop_amended","fill_price":1.9603,"original_stop":1.94901,"symbol":"GBPAUD"}
+{"at":"2026-12-23T21:01:43Z","deal_id":"00000000-7cb0-5683-049e-1b1a0055311e","entry":1.9603,"event":"entry","margin_pct":8.836237405044745,"risk_pct":1,"side":"buy","size":800,"stop":1.9493,"strategy":"STOCHASTIC","symbol":"GBPAUD"}
+{"at":"2026-12-23T21:01:44Z","deal_id":"00000000-7cb0-56a0-049e-1b1a0055311e","entry":1.98593,"event":"entry","margin_pct":6.714818655185628,"risk_pct":1,"side":"buy","size":600,"stop":1.97186,"strategy":"STOCHASTIC","symbol":"EURNZD"}
+{"at":"2026-12-23T22:01:45Z","error":"broker: POST /api/v1/positions: status 400: {\"errorCode\":\"Rejected. USDCHF is currently closed. Timetable in place: UTC; Mon - 21:59:50, 22:05 -; Tue - 21:59:50, 22:05 -; Wed - 21:59:50, 22:05 -; Thu - 21:59:50; Sun 22:00 -.\"}","event":"entry_failed","symbol":"USDCHF"}
+{"at":"2026-12-23T22:16:42Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":9.036321735829283,"symbol":"CHFJPY"}
+{"at":"2026-12-23T22:16:43Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":5.346756735609399,"symbol":"EURCAD"}
+{"at":"2026-12-23T22:16:43Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":17.682137573964496,"symbol":"USDCHF"}
+{"at":"2026-12-23T22:31:42Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":9.036321735829283,"symbol":"CHFJPY"}
+{"at":"2026-12-23T22:31:43Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":5.346756735609399,"symbol":"EURCAD"}
+{"at":"2026-12-23T22:31:43Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":15.023691205362303,"symbol":"USDCHF"}
+{"at":"2026-12-23T22:46:42Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":8.982852376445678,"symbol":"CHFJPY"}
+{"at":"2026-12-23T22:46:43Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":5.281517947380432,"symbol":"EURCAD"}
+{"at":"2026-12-23T22:46:43Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":16.062122280128033,"symbol":"USDCHF"}
+{"at":"2026-12-23T23:01:43Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":9.039270012088018,"symbol":"CHFJPY"}
+{"at":"2026-12-23T23:01:44Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":5.282413476023712,"symbol":"EURCAD"}
+{"at":"2026-12-23T23:01:44Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":7.16415151024936,"symbol":"USDCHF"}
+{"at":"2026-12-24T00:01:24Z","corrected_stop":29213.1,"deal_id":"00000000-7cfe-4363-049e-1b1a0055311e","event":"stop_amended","fill_price":27904.6,"original_stop":29212.6,"symbol":"US100"}
+{"at":"2026-12-24T00:01:24Z","deal_id":"00000000-7cfe-4363-049e-1b1a0055311e","entry":27904.6,"event":"entry","margin_pct":0.9443864082489114,"risk_pct":1,"side":"sell","size":0.006,"stop":29213.1,"strategy":"IBS","symbol":"US100"}
+{"at":"2026-12-24T00:01:26Z","corrected_stop":1422.08,"deal_id":"00000000-7cfe-437c-049e-1b1a0055311e","event":"stop_amended","fill_price":1348.5,"original_stop":1421.24,"symbol":"PLATINUM"}
+{"at":"2026-12-24T00:01:26Z","deal_id":"00000000-7cfe-437c-049e-1b1a0055311e","entry":1348.5,"event":"entry","margin_pct":1.82446244443943,"risk_pct":1,"side":"sell","size":0.12,"stop":1422.08,"strategy":"IBS","symbol":"PLATINUM"}
+{"at":"2026-12-24T00:01:37Z","event":"new_entries_paused","heartbeat":true,"reason":"config_pause_new_entries"}
+{"at":"2026-12-24T00:01:46Z","event":"new_entries_paused","heartbeat":true,"reason":"config_pause_new_entries"}
+{"at":"2026-12-24T00:31:41Z","deal_id":"00000000-7cfe-437c-049e-1b1a0055311e","entry":1348.5,"event":"close","exit":1348.9,"pnl":-0.04800000000001091,"reason":"strategy_exit","side":"sell","size":0.12,"strategy":"IBS","symbol":"PLATINUM"}
+{"at":"2026-12-24T00:31:43Z","deal_id":"00000000-7cfe-4363-049e-1b1a0055311e","entry":27904.6,"event":"close","exit":27875,"pnl":0.17759999999999126,"reason":"strategy_exit","side":"sell","size":0.006,"strategy":"IBS","symbol":"US100"}
