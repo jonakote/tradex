@@ -5064,3 +5064,9 @@
 {"at":"2026-12-25T00:16:42Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":5.914322250639387,"symbol":"CHFJPY"}
 {"at":"2026-12-25T00:31:42Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":5.914322250639387,"symbol":"CHFJPY"}
 {"at":"2026-12-25T00:46:42Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":5.914322250639387,"symbol":"CHFJPY"}
+{"at":"2026-12-25T17:16:57Z","error":"Get \"https://demo-api-capital.backend-capital.com/api/v1/positions\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)","event":"broker_positions_check_failed"}
+{"at":"2026-12-25T17:17:00Z","event":"new_entries_blocked_safety","reason":"broker_positions_unavailable"}
+{"at":"2026-12-25T21:17:46Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)","event":"broker_positions_check_failed"}
+{"at":"2026-12-25T21:18:43Z","error":"broker: login: Post \"https://demo-api-capital.backend-capital.com/api/v1/session\": dial tcp: lookup demo-api-capital.backend-capital.com: Temporary failure in name resolution","event":"hard_cap_check_skipped","reason":"AccountSummary failed"}
+{"at":"2026-12-26T00:01:30Z","event":"new_entries_paused","heartbeat":true,"reason":"config_pause_new_entries"}
+{"at":"2026-12-26T00:01:39Z","event":"new_entries_paused","heartbeat":true,"reason":"config_pause_new_entries"}
