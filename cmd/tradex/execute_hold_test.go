@@ -100,6 +100,20 @@ func TestEvaluateHoldExit_MaxHoldBarsStillFires(t *testing.T) {
 	}
 }
 
+// TestOwnsSymbol reproduces ClickUp 1an339rmkna: a management loop must
+// only touch symbols this process's own feed is configured for, so a
+// 15m/1h scalp process never evaluates a daily strategy's hold-exit
+// rule (or vice versa) against the wrong candle interval.
+func TestOwnsSymbol(t *testing.T) {
+	own := map[string]bool{"US100": true, "PLATINUM": true}
+	if !ownsSymbol(own, "US100") {
+		t.Fatalf("ownsSymbol(US100) = false, want true (in this process's own symbol set)")
+	}
+	if ownsSymbol(own, "EURUSD") {
+		t.Fatalf("ownsSymbol(EURUSD) = true, want false (not this process's symbol)")
+	}
+}
+
 // TestWeekendMarketClosed checks the FX/index weekend gate against the
 // exact timetables observed in the real "currently closed" rejections
 // (data/demo_executions.jsonl 2026-12-20, ClickUp 1an339rm382).

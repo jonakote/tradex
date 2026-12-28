@@ -251,6 +251,13 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 		return 1
 	}
 	timeframe := feed.IntervalDuration(source.Interval())
+	// ownSymbols is this process's own symbol set -- see ownsSymbol's
+	// doc comment for why trade MANAGEMENT (not reconciliation) must be
+	// scoped to it.
+	ownSymbols := map[string]bool{}
+	for _, s := range source.Symbols() {
+		ownSymbols[s] = true
+	}
 	pollInterval, err := parseDurationOr(cfg.PollInterval, timeframe)
 	if err != nil {
 		fmt.Fprintf(stderr, "tradex execute: poll_interval: %v\n", err)
@@ -531,7 +538,34 @@ func runExecute(args []string, stdout, stderr io.Writer) int {
 		}
 
 		// Manage existing positions: exit-on-condition or max-hold.
+		//
+		// trades.Trades is data/demo_open_trades.json, ONE file shared by
+		// every execute process against the single demo account -- that
+		// sharing is deliberate for broker reconciliation above (one
+		// account, one position list), but this loop additionally
+		// evaluates each trade's hold-exit rule against `window`, fetched
+		// via THIS process's OWN feed at THIS process's OWN configured
+		// interval/timeframe. Before this fix, a 15m-interval process
+		// (e.g. intraday_rsi2_v1) would also iterate every OTHER
+		// process's open symbols (e.g. confluence_both's daily US100/
+		// PLATINUM) and run evaluateHoldExit on them using 15-minute
+		// candles instead of the daily candles the position was opened
+		// under: a fresh 15m bar closes minutes after entry, its noisy
+		// single-bar IBS/RSI2 reading routinely already satisfies the
+		// confluence exit threshold, and the trade closes as
+		// "strategy_exit" within 30 minutes. Confirmed in
+		// data/demo_executions.jsonl 2026-12-24: daily_confluence_both_v2
+		// sold US100 and PLATINUM via IBS at 00:01:24/26Z, both closed
+		// strategy_exit at 00:31:41/43Z -- a ~30 minute round trip no
+		// daily-hold strategy should ever produce. ClickUp 1an339rmkna.
+		// Restricting management to symbols THIS process actually trades
+		// (source.Symbols(), the same list used for scanning/entries)
+		// ensures a symbol is only ever managed at the interval it was
+		// opened under.
 		for symbol, t := range trades.Trades {
+			if !ownsSymbol(ownSymbols, symbol) {
+				continue
+			}
 			_, ok := instrument.Lookup(symbol)
 			if !ok {
 				continue
@@ -1146,6 +1180,21 @@ func currentOscillatorBps(holdExitRule string, window []domain.Candle) (int64, b
 		return features.RSI2Bps(window)
 	}
 	return 0, false
+}
+
+// ownsSymbol reports whether this execute process's own configured
+// symbol set (source.Symbols(), built once into ownSymbols) includes
+// symbol. The exit-management loop must call this before touching a
+// trade in the shared data/demo_open_trades.json file: that file is
+// deliberately shared across all execute processes for ONE thing --
+// broker reconciliation against the single demo account -- but a
+// hold-exit decision additionally depends on the candle interval the
+// position was opened under (daily IBS/RSI2 bars vs. 15m/1h scalp
+// bars), which only the owning process's feed actually fetches.
+// Letting every process manage every symbol caused a real incident:
+// see the comment at this function's call site. ClickUp 1an339rmkna.
+func ownsSymbol(ownSymbols map[string]bool, symbol string) bool {
+	return ownSymbols[symbol]
 }
 
 // evaluateHoldExit decides whether an open trade should exit on this
