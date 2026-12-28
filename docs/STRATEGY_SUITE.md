@@ -2029,6 +2029,95 @@ and is reusable for any future daily-bar instrument), and the same
 untested-instrument list has now been measured for Stochastic exactly as
 it was for IBS/RSI2.
 
+## Raise trade frequency without lowering profit factor: survey, 2026-12-28 (ClickUp 1an339rmknb)
+
+Joshua's standing request (comment on 1an339rm7zx): more signals/week or
+/day, profit factor held at or above current levels. Surveyed every
+candidate class the task named (promoted strategies on more instruments,
+intraday variants, already-robust parameter regions already shown
+elsewhere in this doc) against the live book's actual configs
+(`docs/examples_watch_forward_*.json`) and `internal/execution/sizing.go`'s
+`Measured*Stats` tables, rather than re-running breadth from scratch —
+breadth rounds 1-8 plus two Stochastic passes (above) already covered
+every registered instrument for IBS/RSI2/Stochastic as of 2026-12-08's
+full coverage audit.
+
+**Apparent "gaps" checked and found to be deliberate, not missed breadth:**
+- `EURUSD` IBS and the FX-cross RSI2 set (`US30`, `USDCAD`, `AUDJPY`,
+  `EURJPY`, `EURGBP`, `GBPJPY`) were REMOVED from `daily_ibs_longonly_v2`/
+  `daily_standalone_v2` by commit `ac94aa4`, a deliberate capital-
+  concentration decision (cut the weakest-measured cluster, 2.55-8.58bp/
+  trade, to concentrate risk on higher-edge instruments, ~51bp/trade
+  average for high-vol names). Several of these (`USDCAD`, `AUDJPY`,
+  `EURGBP`, `GBPJPY`, `AUDCAD`) were later redeployed specifically under
+  RSI2 in `daily_rsi2_fxcomm_v2` (breadth round 7), but `GBPJPY` and
+  `JPM` IBS alone (confirmed in `MeasuredIBSStats`, same bar, same
+  evidence as their RSI2 entries) were never redeployed. Re-adding them
+  would directly re-litigate the concentration decision Joshua already
+  made for being too weak a cluster — not recommended here without his
+  sign-off, since it's a capital-allocation call, not a measurement gap.
+- `shares_v2` (`AAPL`/`MSFT`/`TSLA`/`NVDA`/`AMZN`/`META`/`GOOGL`/`JPM`/
+  `JNJ`/`XOM`/`WMT`/`V`/`KO`) runs `pause_new_entries: true` (2026-12-03,
+  Joshua's own business decision per the earlier section). Several of
+  these symbols also confirm RSI2 alone or confluence (per
+  `MeasuredRSI2Stats`/`MeasuredConfluenceStats`), which would add real
+  independent trade frequency on an already-live instrument set — but
+  deploying a NEW RSI2/confluence config for a universe currently paused
+  for new entries would conflict with that explicit pause. Left for
+  Joshua: lift the pause (his call), or re-ask this once it's lifted.
+
+**New measurement this session: re-tested XAUUSD Donchian Breakout with
+today's data**, closing the "flagged for a future re-check with more
+data" note left twice in this doc (2026-11-20, then again in the
+2026-12-08 coverage audit). Added `-strategy breakout` to `cmd/stratlab`
+(previously only wired into `execute.go`/`watch.go`, not the measurement
+CLI) so this didn't need a throwaway script — real `scan.Breakout`, same
+backtest path as every other strategy in this table.
+
+| Window | Trades | Win% | PF | Verdict |
+|---|---|---|---|---|
+| 2022-01-01..2025-01-01 | 10 | 80.0% | 4.24 (4.10 @ 2x cost) | nominally positive, **not measurable (<30 trades)** |
+| 2025-01-01..2026-12 (forward) | 5 | 60.0% | 2.48 (2.44 @ 2x cost) | nominally positive, **not measurable (<30 trades)** |
+
+Fresh ~2015-2026 data (3,514 daily bars) still only produces 15 Breakout
+signals total in the last 5 years on XAUUSD (10-bar entry/5-bar exit/90-
+bar cap) — about 1 trade per 4-5 months, consistent with this project's
+own prior characterization of Breakout as "a ~10-trades/year strategy by
+construction." More calendar time did not change the verdict: still well
+under the 30-trades/half floor, on both the 2022-24 backtest window and
+the 2025-26 forward window. **Verdict unchanged: not deployable, same as
+2026-11-20 and 2026-12-08. This closes the open re-check item; do not
+re-test XAUUSD Breakout again without a parameter change or materially
+longer history.**
+
+**Overall conclusion: no candidate in this survey raises trade frequency
+without either (a) re-litigating a deliberate capital-concentration cut
+Joshua already made, (b) conflicting with his explicit `shares_v2`
+new-entry pause, or (c) failing the trades/half floor on fresh data.**
+This project's breadth has been searched thoroughly (8 IBS/RSI2 rounds +
+2 Stochastic rounds + this Breakout re-check) and the frequency lever
+that remains genuinely available is either a business decision only
+Joshua can make (lift the shares pause, or accept a thinner-edge FX
+cross back into a config) or a new mechanism/instrument this doc hasn't
+tried yet — not a free re-deployment of already-measured, already-
+rejected-for-frequency breadth.
+
+**Current measured live frequency, for context** (from each
+`Measured*Stats` entry's own trade count over its measured history,
+`internal/execution/sizing.go`): the live book spans ~12 strategy/
+instrument-group configs covering roughly 35 confirmed instrument/
+strategy pairs (IBS, RSI2, Confluence-as-independent, Breakout,
+MondayGap). Individual signal rates range from sub-weekly (Breakout,
+MondayGap-gated instruments, ~0.1-0.3 trades/week each) to several per
+week for the higher-frequency daily oscillators (IBS/RSI2 on volatile
+instruments fire roughly every 1-3 weeks per instrument at their current
+thresholds) — consistent with the standing note elsewhere in this doc
+that IBS/RSI2 are fundamentally extreme-reading, low-frequency-per-
+instrument signals whose aggregate frequency comes from breadth (more
+instruments), not from loosening any one instrument's threshold (shown
+to dilute edge when tried, see "A request for MORE FREQUENT signals"
+in the tradex-mcp skill).
+
 ## Sources
 
 [2] Multiple published "Opening Range Breakout" / "London breakout" guides (velotrade.com, patternswizard.com, tesseratrades.com, onforex.co) -- converge on the same rule set, cross-checked rather than cited to one source.
