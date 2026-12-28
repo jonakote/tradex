@@ -122,3 +122,13 @@ evaluated against, the promotion bar.** `Validated()` is hardcoded `false`.
 3. **If a measurable sample does appear, re-run with the same
    crypto-cost caveat as `STRUCTURETREND_SPEC.md`** before trusting any
    crypto cell.
+
+## Follow-up: a single trendline, tested independently (2026-12-28)
+
+A single trendline (one boundary, not two) has since been built and
+measured separately — see `docs/TRENDLINE_SPEC.md` (ClickUp 1an339rmnfh).
+It reaches the same REJECTED conclusion by a different, cleaner mechanism:
+not too few setups to measure (this file's failure mode) but measurable
+samples that are flat-to-negative after realistic cost, worse at 2x cost,
+and inconsistent between a 2022-24 build period and a 2025-26 forward
+period.

@@ -43,7 +43,7 @@ func TestParseSignalTimeAcceptsUTCDateAndRFC3339(t *testing.T) {
 }
 
 func TestStratlabBuildsEBPAsUnvalidated(t *testing.T) {
-	detector, err := buildDetector("ebp", 1, 2000, 0, 0, 0)
+	detector, err := buildDetector("ebp", 1, 2000, 0, 0, 0, 15, 3)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -53,7 +53,7 @@ func TestStratlabBuildsEBPAsUnvalidated(t *testing.T) {
 }
 
 func TestConfigureEBPRejectsInvalidParameters(t *testing.T) {
-	detector, err := buildDetector("ebp", 1, 2000, 0, 0, 0)
+	detector, err := buildDetector("ebp", 1, 2000, 0, 0, 0, 15, 3)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -63,7 +63,7 @@ func TestConfigureEBPRejectsInvalidParameters(t *testing.T) {
 }
 
 func TestConfigureEBPChangesOnlyEBPDetector(t *testing.T) {
-	detector, err := buildDetector("ebp", 1, 2000, 0, 0, 0)
+	detector, err := buildDetector("ebp", 1, 2000, 0, 0, 0, 15, 3)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -75,7 +75,7 @@ func TestConfigureEBPChangesOnlyEBPDetector(t *testing.T) {
 	if !ok || ebp.Config.EntryRetracementBps != 2500 || ebp.Config.StopBufferATRBps != 5000 {
 		t.Fatalf("unexpected EBP configuration: %#v", configured)
 	}
-	other, err := buildDetector("ibs", 1, 2000, 0, 0, 0)
+	other, err := buildDetector("ibs", 1, 2000, 0, 0, 0, 15, 3)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -86,7 +86,7 @@ func TestConfigureEBPChangesOnlyEBPDetector(t *testing.T) {
 }
 
 func TestStratlabBuildsVWAPBounceAsUnvalidated(t *testing.T) {
-	detector, err := buildDetector("vwapbounce", 1, 2000, 0, 0, 0)
+	detector, err := buildDetector("vwapbounce", 1, 2000, 0, 0, 0, 15, 3)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -123,7 +123,7 @@ func TestFilterForStrategyDropsIncompleteSessionOpenMomentumSessions(t *testing.
 }
 
 func TestStratlabBuildsSessionOpenMomentumAsUnvalidated(t *testing.T) {
-	detector, err := buildDetector("sessionopenmomentum", 1, 2000, 0, 0, 0)
+	detector, err := buildDetector("sessionopenmomentum", 1, 2000, 0, 0, 0, 15, 3)
 	if err != nil {
 		t.Fatal(err)
 	}
