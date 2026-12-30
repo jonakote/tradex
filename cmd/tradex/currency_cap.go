@@ -27,11 +27,33 @@ import (
 
 // CurrencyExposureCapR is the maximum combined directional risk (in R,
 // ~1 open FX position each) any single ISO currency may carry, long or
-// short, across every open position system-wide. Chosen as the
-// smallest cap that still allows the common "two independent pairs
-// sharing a currency" case (e.g. EURUSD + GBPUSD both carry USD risk)
-// while blocking the 4-into-one-bet case that triggered this change.
-const CurrencyExposureCapR = 2.0
+// short, across every open position system-wide.
+//
+// Tightened 2026-12-30 from 2.0 to 1.0 (ClickUp 1an339rm7zx), after
+// Joshua reviewed the 2.0 vs 1.0/1.5 backtest and decided by profit
+// factor. Replaying data/demo_executions.jsonl since 2026-12-01 (n=75
+// FX entries, up from 62 at the original 2026-12-22 backtest):
+//   - 2.0 (old): blocks 1/75 entries, PF 0.875, net -$9.26 -- almost no
+//     effect, and would NOT have caught the motivating incident (risk
+//     was spread across 5 currencies, each individually <=2R).
+//   - 1.0 and 1.5 tie exactly (risk only ever moves in whole-R steps,
+//     so there is no real level between them): block 19/75 entries,
+//     PF 1.11, net +$5.91.
+//
+// Important behavior change: at any cap below 2.0, a SECOND FX position
+// sharing either currency leg with an already-open one is blocked, not
+// just a third-or-later one. This removes the "two independent pairs
+// sharing a currency" allowance the 2.0 cap was originally designed to
+// preserve (e.g. EURUSD + GBPUSD both carry USD risk) -- that case is
+// now treated the same as correlated stacking, because the per-currency
+// risk model can't distinguish the two: two 1R positions sharing a
+// currency already sum to 2R on that currency either way. This directly
+// trades off against Joshua's standing goal to increase trade frequency
+// (19/75 ~= 25% of FX entries over this sample would be blocked), which
+// he weighed and accepted in favor of profit factor. Revisit once more
+// live STOCHASTIC/RSI2/STOCHASTICNY history accumulates past this
+// ~1-month sample.
+const CurrencyExposureCapR = 1.0
 
 // isoCurrency lists the 3-letter currency codes this system actually
 // trades (per marginFactorPct's FX entries). Used only to recognize a

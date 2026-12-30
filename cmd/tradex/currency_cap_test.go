@@ -25,43 +25,46 @@ func TestCurrencyLegsRecognizesFXPairsOnly(t *testing.T) {
 	}
 }
 
-func TestCurrencyExposureBlockReasonAllowsTwoIndependentPairs(t *testing.T) {
-	// EURUSD long + GBPUSD long: both carry USD short risk (-2R) and
-	// each carries its own base long (+1R each) -- no single currency
-	// exceeds the 2R cap, so this must NOT block.
+func TestCurrencyExposureBlockReasonBlocksSecondPairSharingACurrency(t *testing.T) {
+	// At the 1.0R cap (tightened 2026-12-30, ClickUp 1an339rm7zx):
+	// EURUSD long + GBPUSD long both carry USD short risk, which sums
+	// to -2R on USD -- over the 1.0R cap, so the second entry is now
+	// blocked. This is a deliberate behavior change from the original
+	// 2.0R cap, which allowed this case; see the CurrencyExposureCapR
+	// doc comment for the backtest and tradeoff.
 	open := map[string]string{"EURUSD": "buy"}
-	if reason := currencyExposureBlockReason("GBPUSD", "buy", open); reason != "" {
-		t.Fatalf("expected no block for two independent USD-quoted longs, got %q", reason)
+	if reason := currencyExposureBlockReason("GBPUSD", "buy", open); reason == "" {
+		t.Fatalf("expected the 1.0R cap to block a second USD-quoted long sharing USD risk")
+	}
+}
+
+func TestCurrencyExposureBlockReasonAllowsPairsSharingNoCurrency(t *testing.T) {
+	// EURUSD long + GBPJPY long share no currency leg at all, so even
+	// the tightened 1.0R cap must not block this.
+	open := map[string]string{"EURUSD": "buy"}
+	if reason := currencyExposureBlockReason("GBPJPY", "buy", open); reason != "" {
+		t.Fatalf("expected no block for pairs sharing no currency, got %q", reason)
 	}
 }
 
 func TestCurrencyExposureBlockReasonCatchesTheRealIncident(t *testing.T) {
 	// Reproduces ClickUp 1an339rm7eb: EURCAD, GBPCAD, GBPAUD already
 	// open long; EURNZD would be the 4th long, pushing combined
-	// commodity-currency-vs-EUR/GBP risk past the cap. CAD alone
-	// already sees 2 shorts from the first two legs; EURNZD doesn't
-	// touch CAD, but check that a repeat pair DOES get blocked, and
-	// also exercise the exact incident step-by-step.
+	// commodity-currency-vs-EUR/GBP risk past the cap. At the current
+	// 1.0R cap (tightened 2026-12-30, ClickUp 1an339rm7zx) the second
+	// leg alone (GBPCAD, both short CAD) already trips it -- a stronger
+	// catch than the original 2.0R cap, which only tripped on a 3rd
+	// same-currency entry. Step through only the first leg, then
+	// confirm the second leg blocks.
 	open := map[string]string{}
-	steps := []struct {
-		symbol string
-		side   string
-	}{
-		{"EURCAD", "buy"},
-		{"GBPCAD", "buy"},
-		{"GBPAUD", "buy"},
+	if reason := currencyExposureBlockReason("EURCAD", "buy", open); reason != "" {
+		t.Fatalf("first leg should not itself be blocked yet, got %q", reason)
 	}
-	for _, s := range steps {
-		if reason := currencyExposureBlockReason(s.symbol, s.side, open); reason != "" {
-			t.Fatalf("setup step %s should not itself be blocked yet, got %q", s.symbol, reason)
-		}
-		open[s.symbol] = s.side
-	}
-	// CAD directional risk is now -2R (EURCAD, GBPCAD both short CAD
-	// as the quote currency of a buy). A 3rd CAD-short-pushing entry
-	// (USDCAD buy = long USD, short CAD) must trip the cap.
-	if reason := currencyExposureBlockReason("USDCAD", "buy", open); reason == "" {
-		t.Fatalf("expected CAD exposure cap to block a 3rd CAD-short-pushing entry, got no block")
+	open["EURCAD"] = "buy"
+	// CAD directional risk is now -1R (EURCAD short CAD as the buy's
+	// quote currency). GBPCAD buy pushes it to -2R, over the 1.0R cap.
+	if reason := currencyExposureBlockReason("GBPCAD", "buy", open); reason == "" {
+		t.Fatalf("expected the 1.0R CAD exposure cap to block the 2nd CAD-short-pushing entry, got no block")
 	}
 }
 
