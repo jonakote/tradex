@@ -6224,3 +6224,9 @@
 {"at":"2027-01-01T00:31:08Z","event":"new_entries_paused","heartbeat":true,"reason":"config_pause_new_entries"}
 {"at":"2027-01-01T00:31:20Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":5.031619152172173,"symbol":"USDCHF"}
 {"at":"2027-01-01T00:46:20Z","event":"entry_blocked","max_spread_bps":5,"reason":"real-time spread too wide for this edge","spread_bps":5.031619152172173,"symbol":"USDCHF"}
+{"at":"2027-01-01T02:30:59Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2027-01-01T02:31:05Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2027-01-01T08:16:00Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2027-01-01T08:16:06Z","event":"new_entries_paused","reason":"config_pause_new_entries"}
+{"at":"2027-01-02T00:01:07Z","event":"new_entries_paused","heartbeat":true,"reason":"config_pause_new_entries"}
+{"at":"2027-01-02T00:16:01Z","event":"new_entries_paused","heartbeat":true,"reason":"config_pause_new_entries"}
