@@ -43,7 +43,7 @@ func TestParseSignalTimeAcceptsUTCDateAndRFC3339(t *testing.T) {
 }
 
 func TestStratlabBuildsEBPAsUnvalidated(t *testing.T) {
-	detector, err := buildDetector("ebp", 1, 2000, 0, 0, 0)
+	detector, err := buildDetector("ebp", 1, 2000, 0, 0, 0, 10, 5, 90)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -53,7 +53,7 @@ func TestStratlabBuildsEBPAsUnvalidated(t *testing.T) {
 }
 
 func TestConfigureEBPRejectsInvalidParameters(t *testing.T) {
-	detector, err := buildDetector("ebp", 1, 2000, 0, 0, 0)
+	detector, err := buildDetector("ebp", 1, 2000, 0, 0, 0, 10, 5, 90)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -63,7 +63,7 @@ func TestConfigureEBPRejectsInvalidParameters(t *testing.T) {
 }
 
 func TestConfigureEBPChangesOnlyEBPDetector(t *testing.T) {
-	detector, err := buildDetector("ebp", 1, 2000, 0, 0, 0)
+	detector, err := buildDetector("ebp", 1, 2000, 0, 0, 0, 10, 5, 90)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -75,7 +75,7 @@ func TestConfigureEBPChangesOnlyEBPDetector(t *testing.T) {
 	if !ok || ebp.Config.EntryRetracementBps != 2500 || ebp.Config.StopBufferATRBps != 5000 {
 		t.Fatalf("unexpected EBP configuration: %#v", configured)
 	}
-	other, err := buildDetector("ibs", 1, 2000, 0, 0, 0)
+	other, err := buildDetector("ibs", 1, 2000, 0, 0, 0, 10, 5, 90)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -86,12 +86,26 @@ func TestConfigureEBPChangesOnlyEBPDetector(t *testing.T) {
 }
 
 func TestStratlabBuildsVWAPBounceAsUnvalidated(t *testing.T) {
-	detector, err := buildDetector("vwapbounce", 1, 2000, 0, 0, 0)
+	detector, err := buildDetector("vwapbounce", 1, 2000, 0, 0, 0, 10, 5, 90)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if detector.Name() != "VWAPBounce" || detector.Validated() {
 		t.Fatalf("unexpected detector: name=%s validated=%t", detector.Name(), detector.Validated())
+	}
+}
+
+func TestStratlabBuildsBreakoutWithFlagsAndUnvalidated(t *testing.T) {
+	detector, err := buildDetector("breakout", 1, 2000, 0, 0, 0, 15, 7, 45)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if detector.Name() != "Breakout" || detector.Validated() {
+		t.Fatalf("unexpected detector: name=%s validated=%t", detector.Name(), detector.Validated())
+	}
+	bo, ok := detector.(scan.Breakout)
+	if !ok || bo.EntryWindow != 15 || bo.ExitWindow != 7 || bo.MaxHoldBars != 45 {
+		t.Fatalf("breakout flags not applied: %#v", detector)
 	}
 }
 
@@ -123,7 +137,7 @@ func TestFilterForStrategyDropsIncompleteSessionOpenMomentumSessions(t *testing.
 }
 
 func TestStratlabBuildsSessionOpenMomentumAsUnvalidated(t *testing.T) {
-	detector, err := buildDetector("sessionopenmomentum", 1, 2000, 0, 0, 0)
+	detector, err := buildDetector("sessionopenmomentum", 1, 2000, 0, 0, 0, 10, 5, 90)
 	if err != nil {
 		t.Fatal(err)
 	}

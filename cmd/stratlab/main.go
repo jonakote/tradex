@@ -23,7 +23,7 @@ import (
 
 func main() {
 	var (
-		strategy      = flag.String("strategy", "", "continuation | ict | amn | structuretrend | trianglebreakout | asianrange | sessionopenmomentum | ebp | ibs | vwapbounce | tradewinkvwapbounce (required)")
+		strategy      = flag.String("strategy", "", "continuation | ict | amn | structuretrend | trianglebreakout | asianrange | sessionopenmomentum | ebp | ibs | vwapbounce | tradewinkvwapbounce | breakout (required)")
 		symbol        = flag.String("symbol", "", "instrument symbol (required)")
 		path          = flag.String("candles", "", "CSV candle file (required)")
 		tf            = flag.String("tf", "1h", "candle interval")
@@ -43,6 +43,9 @@ func main() {
 		ibsShort      = flag.Int64("ibs-short-above-bps", 0, "IBS short threshold")
 		ibsTrend      = flag.Int("ibs-trend-filter-bars", 0, "IBS SMA trend filter window (0 disables)")
 		ibsExit       = flag.Int64("ibs-strength-exit-bps", 0, "IBS exit-on-strength threshold (0 disables, uses fixed hold)")
+		boEntry       = flag.Int("breakout-entry-window", 10, "Breakout: bars for the entry high/low channel")
+		boExit        = flag.Int("breakout-exit-window", 5, "Breakout: bars for the trailing exit channel")
+		boMaxHold     = flag.Int("breakout-max-hold-bars", 90, "Breakout: time-stop bars")
 	)
 	flag.Parse()
 	if *strategy == "" || *symbol == "" || *path == "" {
@@ -78,7 +81,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	det, err := buildDetector(*strategy, *ibsHold, *ibsLong, *ibsShort, *ibsTrend, *ibsExit)
+	det, err := buildDetector(*strategy, *ibsHold, *ibsLong, *ibsShort, *ibsTrend, *ibsExit, *boEntry, *boExit, *boMaxHold)
 	if err == nil {
 		det, err = configureEBP(det, *ebpRetraceBps, *ebpStopBps)
 	}
@@ -218,7 +221,7 @@ func row(label string, r scan.BTResult, err error) {
 		label, r.Armed, r.Filled, r.Report.Trades, r.Wins, losses, rr(r.NetRBps), rr(r.ExpectancyRBps), pf, win, rr(r.MaxDrawdownRBps))
 }
 
-func buildDetector(name string, ibsHold int, ibsLong, ibsShort int64, ibsTrend int, ibsExit int64) (scan.Detector, error) {
+func buildDetector(name string, ibsHold int, ibsLong, ibsShort int64, ibsTrend int, ibsExit int64, boEntry, boExit, boMaxHold int) (scan.Detector, error) {
 	switch strings.ToLower(name) {
 	case "continuation":
 		return scan.Continuation{Config: features.DefaultContinuationConfig()}, nil
@@ -243,6 +246,8 @@ func buildDetector(name string, ibsHold int, ibsLong, ibsShort int64, ibsTrend i
 		return scan.VWAPBounce{Config: features.DefaultVWAPBounceConfig()}, nil
 	case "tradewinkvwapbounce", "tradewink-vwap-bounce":
 		return scan.TradewinkVWAPBounce{}, nil
+	case "breakout":
+		return scan.Breakout{EntryWindow: boEntry, ExitWindow: boExit, MaxHoldBars: boMaxHold}, nil
 	}
 	return nil, fmt.Errorf("unknown strategy %q", name)
 }
