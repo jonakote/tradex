@@ -23,7 +23,7 @@ import (
 
 func main() {
 	var (
-		strategy      = flag.String("strategy", "", "continuation | ict | amn | structuretrend | trianglebreakout | asianrange | sessionopenmomentum | ebp | ibs | vwapbounce | tradewinkvwapbounce (required)")
+		strategy      = flag.String("strategy", "", "continuation | ict | amn | structuretrend | trianglebreakout | trendlinebreak | trendlinebounce | asianrange | sessionopenmomentum | ebp | ibs | vwapbounce | tradewinkvwapbounce (required)")
 		symbol        = flag.String("symbol", "", "instrument symbol (required)")
 		path          = flag.String("candles", "", "CSV candle file (required)")
 		tf            = flag.String("tf", "1h", "candle interval")
@@ -43,6 +43,8 @@ func main() {
 		ibsShort      = flag.Int64("ibs-short-above-bps", 0, "IBS short threshold")
 		ibsTrend      = flag.Int("ibs-trend-filter-bars", 0, "IBS SMA trend filter window (0 disables)")
 		ibsExit       = flag.Int64("ibs-strength-exit-bps", 0, "IBS exit-on-strength threshold (0 disables, uses fixed hold)")
+		trendTol      = flag.Int64("trendline-tolerance-ticks", 15, "trendline touch tolerance in ticks")
+		trendTouches  = flag.Int("trendline-min-touches", 3, "trendline minimum touches (N swings)")
 	)
 	flag.Parse()
 	if *strategy == "" || *symbol == "" || *path == "" {
@@ -78,7 +80,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	det, err := buildDetector(*strategy, *ibsHold, *ibsLong, *ibsShort, *ibsTrend, *ibsExit)
+	det, err := buildDetector(*strategy, *ibsHold, *ibsLong, *ibsShort, *ibsTrend, *ibsExit, *trendTol, *trendTouches)
 	if err == nil {
 		det, err = configureEBP(det, *ebpRetraceBps, *ebpStopBps)
 	}
@@ -218,7 +220,8 @@ func row(label string, r scan.BTResult, err error) {
 		label, r.Armed, r.Filled, r.Report.Trades, r.Wins, losses, rr(r.NetRBps), rr(r.ExpectancyRBps), pf, win, rr(r.MaxDrawdownRBps))
 }
 
-func buildDetector(name string, ibsHold int, ibsLong, ibsShort int64, ibsTrend int, ibsExit int64) (scan.Detector, error) {
+func buildDetector(name string, ibsHold int, ibsLong, ibsShort int64, ibsTrend int, ibsExit int64,
+	trendTol int64, trendTouches int) (scan.Detector, error) {
 	switch strings.ToLower(name) {
 	case "continuation":
 		return scan.Continuation{Config: features.DefaultContinuationConfig()}, nil
@@ -230,6 +233,16 @@ func buildDetector(name string, ibsHold int, ibsLong, ibsShort int64, ibsTrend i
 		return scan.StructureTrend{Config: features.DefaultStructureTrendConfig()}, nil
 	case "trianglebreakout":
 		return scan.TriangleBreakout{Config: features.DefaultTriangleBreakoutConfig()}, nil
+	case "trendlinebreak", "trendline-break":
+		cfg := features.DefaultTrendlineBreakBounceConfig(features.TrendlineModeBreak)
+		cfg.Trendline.ToleranceTicks = trendTol
+		cfg.Trendline.MinTouches = trendTouches
+		return scan.TrendlineBreak{Config: cfg}, nil
+	case "trendlinebounce", "trendline-bounce":
+		cfg := features.DefaultTrendlineBreakBounceConfig(features.TrendlineModeBounce)
+		cfg.Trendline.ToleranceTicks = trendTol
+		cfg.Trendline.MinTouches = trendTouches
+		return scan.TrendlineBounce{Config: cfg}, nil
 	case "asianrange", "asian-range":
 		return scan.AsianRangeBreakout{Config: features.DefaultAsianRangeBreakoutConfig()}, nil
 	case "sessionopenmomentum", "session-open-momentum":

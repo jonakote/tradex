@@ -156,6 +156,73 @@ func (c TriangleBreakout) Detect(_ instrument.Spec, window []domain.Candle, spre
 	}, true
 }
 
+// --- Trendline break / bounce (ClickUp 1an339rmnfh) ---
+//
+// A deterministic trendline fitted through >=3 confirmed swing lows
+// (support, uptrend) or highs (resistance, downtrend), reusing the
+// existing features.NewSwingDetector/DetectTrendline. Two SEPARATE
+// detectors test two independent, predeclared rules on the same
+// geometry: BREAK (confirming close through the line) and BOUNCE (a
+// third-or-later touch that holds, entering on the rejection close).
+// See internal/features/trendlinebreakbounce.go and
+// docs/TRENDLINE_SPEC.md.
+
+type TrendlineBreak struct {
+	Config features.TrendlineBreakBounceConfig
+}
+
+func (c TrendlineBreak) Name() string      { return "TrendlineBreak" }
+func (c TrendlineBreak) Spec() string      { return features.TrendlineBreakBounceSpecVersion }
+func (c TrendlineBreak) Validated() bool   { return false } // unmeasured until stratlab says otherwise
+func (c TrendlineBreak) RequiredBars() int { return c.Config.RequiredBars() }
+
+func (c TrendlineBreak) Detect(_ instrument.Spec, window []domain.Candle, spread int64) (Setup, bool) {
+	cfg := c.Config
+	cfg.Mode = features.TrendlineModeBreak
+	p, ok := features.DetectTrendlineBreakBounce(window, spread, cfg)
+	if !ok {
+		return Setup{}, false
+	}
+	return Setup{
+		Side: p.Side, EntryType: "MARKET", Entry: p.Entry, Stop: p.Stop, Target: p.Target,
+		DetectedAt: p.DetectedAt, RiskTicks: p.RiskTicks, Reward: p.RewardTicks,
+		Reason: fmt.Sprintf("confirmed close broke the %s trendline (%d touches); market entry",
+			p.Kind, p.Touches),
+		Diagnostics: map[string]any{
+			"risk_ticks": p.RiskTicks, "reward_ticks": p.RewardTicks, "spread_ticks": spread,
+			"trendline_kind": string(p.Kind), "touches": p.Touches, "mode": string(p.Mode),
+		},
+	}, true
+}
+
+type TrendlineBounce struct {
+	Config features.TrendlineBreakBounceConfig
+}
+
+func (c TrendlineBounce) Name() string      { return "TrendlineBounce" }
+func (c TrendlineBounce) Spec() string      { return features.TrendlineBreakBounceSpecVersion }
+func (c TrendlineBounce) Validated() bool   { return false } // unmeasured until stratlab says otherwise
+func (c TrendlineBounce) RequiredBars() int { return c.Config.RequiredBars() }
+
+func (c TrendlineBounce) Detect(_ instrument.Spec, window []domain.Candle, spread int64) (Setup, bool) {
+	cfg := c.Config
+	cfg.Mode = features.TrendlineModeBounce
+	p, ok := features.DetectTrendlineBreakBounce(window, spread, cfg)
+	if !ok {
+		return Setup{}, false
+	}
+	return Setup{
+		Side: p.Side, EntryType: "MARKET", Entry: p.Entry, Stop: p.Stop, Target: p.Target,
+		DetectedAt: p.DetectedAt, RiskTicks: p.RiskTicks, Reward: p.RewardTicks,
+		Reason: fmt.Sprintf("rejection close off the %s trendline's %d-th touch; market entry",
+			p.Kind, p.Touches),
+		Diagnostics: map[string]any{
+			"risk_ticks": p.RiskTicks, "reward_ticks": p.RewardTicks, "spread_ticks": spread,
+			"trendline_kind": string(p.Kind), "touches": p.Touches, "mode": string(p.Mode),
+		},
+	}, true
+}
+
 // --- IBS (internal bar strength mean reversion) ---
 //
 // v0.2: adds a trend filter (long-only above the TrendFilterBars SMA,

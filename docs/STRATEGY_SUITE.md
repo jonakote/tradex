@@ -21,7 +21,7 @@ same detectors, so nothing is measured one way and traded another.
   both stop and target resolves to the STOP; costs charged per trade; results
   in R; full sample + both halves. Validated equivalent to `contlab` on
   continuation (EURUSD 1h: −0.172R, 199 trades, identical).
-- `cmd/stratlab` — `-strategy {continuation|ict|amn|structuretrend|trianglebreakout|asianrange|ibs}` measurement CLI.
+- `cmd/stratlab` — `-strategy {continuation|ict|amn|structuretrend|trianglebreakout|trendlinebreak|trendlinebounce|asianrange|ibs}` measurement CLI.
 - `cmd/tradex watch` — runs every enabled strategy against every instrument;
   each signal carries `Strategy` + `SpecVersion` + a `Validated` flag.
 - Gate (`internal/notify/gate.go`) dedupe and symbol-cooldown keys include the
@@ -2028,6 +2028,42 @@ breadth-expansion ask: the tool gap is filled (`cmd/stochv2` now exists
 and is reusable for any future daily-bar instrument), and the same
 untested-instrument list has now been measured for Stochastic exactly as
 it was for IBS/RSI2.
+
+## Trendline break/bounce: a single line, tested on its own (2026-12-28, ClickUp 1an339rmnfh)
+
+The only trendline-adjacent work before this task was the triangle
+detector (two simultaneous boundaries, `TRIANGLEBREAKOUT_SPEC.md`), which
+produced 0-2 armed setups across 14 cells — unmeasurable. Built and
+measured a single deterministic trendline (support through rising swing
+lows, resistance through falling swing highs, ≥3 confirmed touches within
+tolerance, no close beyond it between touches, a maximum age), tested as
+two separate, predeclared rules: **BREAK** (confirmed close through the
+line) and **BOUNCE** (a held touch, entering on the rejection close). Full
+methodology, every measured cell, the parameter-robustness sweep and the
+verdict are in `docs/TRENDLINE_SPEC.md`.
+
+**Result: REJECTED on every instrument/timeframe/mode combination.**
+EURUSD/GBPUSD/USDJPY/AUDUSD/EURJPY/GBPJPY/XAUUSD/US100 at 1h (genuine
+2022-24 build / 2025-26 forward, Dukascopy + Capital.com) and 15m
+(Capital.com-only 2024-2026 — Dukascopy has no native 15m and US100 isn't
+in this project's Dukascopy registry at all, both flagged explicitly, not
+silently narrowed). FX/XAU 1h is flat-to-negative in build and forward,
+with the one near-miss (AUDUSD Break, positive both halves on build only)
+failing 2× cost stress; two cells (USDJPY/EURJPY Bounce) disagree in sign
+between build and forward and are rejected per the CRT lesson, not
+credited as a partial pass. 15m is net negative on every instrument over
+hundreds of trades, both halves, getting worse at 2× cost (spread is a
+much larger share of risk at 15m, as expected). XAUUSD is unmeasurable
+everywhere (the 500+100-tick cost floor rarely clears on a 3-touch line).
+A parameter-robustness sweep (touch tolerance 8/15/30 ticks, N swings
+3/4) on EURUSD 1h confirms the rejection is not an artifact of the
+stated-prior configuration — it holds at every tolerance tried, and
+`MinTouches=4` just collapses the sample further. Unlike the triangle's
+failure mode (too few setups to measure at all), this is a measurable,
+negative-to-flat result — a cleaner, more informative failure. No live
+code change: `scan.TrendlineBreak`/`TrendlineBounce` are wired in as
+research-only `scan.Detector`s (`Validated() == false`), same convention
+as TriangleBreakout, for future reuse by `cmd/stratlab`.
 
 ## Sources
 
